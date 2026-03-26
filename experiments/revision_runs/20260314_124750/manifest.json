@@ -1,0 +1,93 @@
+{
+  "timestamp": "20260314_124750",
+  "root": "C:/Users/58dya/OneDrive/\u6587\u6863/Neural Hilbert",
+  "files": {
+    "relu_width_sweep_2d": "experiments/fairness_sweeps_2d/relu_width_sweep.json",
+    "relu_depth_sweep_2d": "experiments/fairness_sweeps_2d/relu_depth_sweep.json",
+    "relu_ftlr_sweep_2d": "experiments/fairness_sweeps_2d/relu_ftlr_sweep.json"
+  },
+  "headline_metrics": {
+    "fairness_sweeps_2d": {
+      "relu_width": {
+        "ReLU width=64": {
+          "macro_geometric_mean": 4.1362239119015065,
+          "macro_random_mean": 0.38478981270551493,
+          "macro_ratio_mean": 2248.4812993279984,
+          "macro_curve_geometric_mean": 12.677664442096258,
+          "macro_curve_random_mean": 1.8942390623630736
+        },
+        "ReLU width=128": {
+          "macro_geometric_mean": 25.876013310591464,
+          "macro_random_mean": 3.50703343222402,
+          "macro_ratio_mean": 7009.575606075729,
+          "macro_curve_geometric_mean": 26.81214383639095,
+          "macro_curve_random_mean": 3.540814540089444
+        },
+        "ReLU width=256": {
+          "macro_geometric_mean": 29.49231469215391,
+          "macro_random_mean": 9.742822992906635,
+          "macro_ratio_mean": 470.2446641667524,
+          "macro_curve_geometric_mean": 47.715609696870764,
+          "macro_curve_random_mean": 8.039996958435967
+        }
+      },
+      "relu_depth": {
+        "ReLU depth=2": {
+          "macro_geometric_mean": 10.38833169420206,
+          "macro_random_mean": 1.2903625978032356,
+          "macro_ratio_mean": 3978.314261136912,
+          "macro_curve_geometric_mean": 20.579006835956456,
+          "macro_curve_random_mean": 2.8051048979840973
+        },
+        "ReLU depth=3": {
+          "macro_geometric_mean": 25.876013310591464,
+          "macro_random_mean": 3.50703343222402,
+          "macro_ratio_mean": 7009.575606075729,
+          "macro_curve_geometric_mean": 26.81214383639095,
+          "macro_curve_random_mean": 3.540814540089444
+        },
+        "ReLU depth=4": {
+          "macro_geometric_mean": 35.87095796468945,
+          "macro_random_mean": 2.119544527389485,
+          "macro_ratio_mean": 3646.9522957720537,
+          "macro_curve_geometric_mean": 24.160109127816227,
+          "macro_curve_random_mean": 5.0737237027731865
+        },
+        "ReLU depth=5": {
+          "macro_geometric_mean": 366.9356364713195,
+          "macro_random_mean": 24.28280935353522,
+          "macro_ratio_mean": 6904.578483178897,
+          "macro_curve_geometric_mean": 19.82846273211992,
+          "macro_curve_random_mean": 3.692692792519735
+        }
+      },
+      "relu_ftlr": {
+        "ReLU ft-lr=3e-05": {
+          "macro_geometric_mean": 20.548377725146274,
+          "macro_random_mean": 0.5423935105357452,
+          "macro_ratio_mean": 11997.491657271674,
+          "macro_curve_geometric_mean": 5.578360763944767,
+          "macro_curve_random_mean": 0.41293050405033255
+        },
+        "ReLU ft-lr=0.0001": {
+          "macro_geometric_mean": 25.876013310591464,
+          "macro_random_mean": 3.50703343222402,
+          "macro_ratio_mean": 7009.575606075729,
+          "macro_curve_geometric_mean": 26.81214383639095,
+          "macro_curve_random_mean": 3.540814540089444
+        },
+        "ReLU ft-lr=0.0003": {
+          "macro_geometric_mean": 24.48807234865179,
+          "macro_random_mean": 5.703312400194318,
+          "macro_ratio_mean": 897.0192836917449,
+          "macro_curve_geometric_mean": 42.18008424244412,
+          "macro_curve_random_mean": 4.431656467256937
+        }
+      }
+    }
+  },
+  "provenance": {
+    "source": "run_revision_experiments",
+    "description": "Master runner for reviewer-facing revision experiments"
+  }
+}

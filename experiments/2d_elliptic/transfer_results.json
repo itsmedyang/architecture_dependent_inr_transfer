@@ -1,0 +1,122 @@
+{
+  "device": "cuda",
+  "source": [
+    0.0,
+    0.5
+  ],
+  "targets": [
+    [
+      0.1,
+      0.5
+    ],
+    [
+      0.0,
+      0.6
+    ],
+    [
+      0.1,
+      0.6
+    ]
+  ],
+  "geometric_results": [
+    {
+      "target": [
+        0.1,
+        0.5
+      ],
+      "advantage": 15.91932153087381,
+      "delta_x": 0.1,
+      "delta_y": 0.0
+    },
+    {
+      "target": [
+        0.0,
+        0.6
+      ],
+      "advantage": 24.62486547432282,
+      "delta_x": 0.0,
+      "delta_y": 0.09999999999999998
+    },
+    {
+      "target": [
+        0.1,
+        0.6
+      ],
+      "advantage": 14.863678470276621,
+      "delta_x": 0.1,
+      "delta_y": 0.09999999999999998
+    }
+  ],
+  "random_results": [
+    {
+      "target": [
+        0.1,
+        0.5
+      ],
+      "advantage": 8.543749694363568
+    },
+    {
+      "target": [
+        0.0,
+        0.6
+      ],
+      "advantage": 12.461785971659406
+    },
+    {
+      "target": [
+        0.1,
+        0.6
+      ],
+      "advantage": 18.360205452553082
+    }
+  ],
+  "summary": [
+    {
+      "target": [
+        0.1,
+        0.5
+      ],
+      "delta_x": 0.1,
+      "delta_y": 0.0,
+      "geometric_advantage": 15.91932153087381,
+      "random_advantage": 8.543749694363568,
+      "ratio": 1.8632710578107976,
+      "base_seed": 42,
+      "random_source_target_seed": 42,
+      "random_target_seed": 10042
+    },
+    {
+      "target": [
+        0.0,
+        0.6
+      ],
+      "delta_x": 0.0,
+      "delta_y": 0.09999999999999998,
+      "geometric_advantage": 24.62486547432282,
+      "random_advantage": 12.461785971659406,
+      "ratio": 1.976030203867013,
+      "base_seed": 42,
+      "random_source_target_seed": 42,
+      "random_target_seed": 10043
+    },
+    {
+      "target": [
+        0.1,
+        0.6
+      ],
+      "delta_x": 0.1,
+      "delta_y": 0.09999999999999998,
+      "geometric_advantage": 14.863678470276621,
+      "random_advantage": 18.360205452553082,
+      "ratio": 0.8095594849745429,
+      "base_seed": 42,
+      "random_source_target_seed": 42,
+      "random_target_seed": 10044
+    }
+  ],
+  "provenance": {
+    "source": "experiment_2d_elliptic.experiment_transfer_2d",
+    "description": "Single-seed pilot 2D transfer and random-control experiment",
+    "base_seed": 42
+  }
+}

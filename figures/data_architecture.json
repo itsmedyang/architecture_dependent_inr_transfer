@@ -1,0 +1,21 @@
+{
+  "geometric": {
+    "SIREN": 17.42316569628967,
+    "ReLU MLP": 13.090077018473758,
+    "Fourier Features": 49.022437981423685
+  },
+  "random": {
+    "SIREN": 12.191046878658412,
+    "ReLU MLP": 0.10018625059478142,
+    "Fourier Features": 0.19291605473510406
+  },
+  "provenance": {
+    "source": "experiment_architecture_comparison",
+    "t_source": 0.5,
+    "t_target": 0.55,
+    "pre_epochs": 1500,
+    "ft_epochs": 300,
+    "seed": 42,
+    "note": "Regenerated on 2026-03-10 after fixing SIREN initialization."
+  }
+}

@@ -1,0 +1,4909 @@
+{
+  "seeds": [
+    42,
+    7961,
+    15880,
+    314,
+    2718,
+    1618,
+    8086,
+    5555,
+    9999,
+    31415
+  ],
+  "architectures": [
+    "ReLU depth=2",
+    "ReLU depth=3",
+    "ReLU depth=4",
+    "ReLU depth=5"
+  ],
+  "variants": [
+    {
+      "name": "ReLU depth=2",
+      "family": "ReLU MLP",
+      "train": {
+        "pre_lr": 0.001,
+        "ft_lr": 0.0001,
+        "scratch_lr": 0.001
+      },
+      "metadata": {
+        "sweep": "relu_depth",
+        "hidden": 128,
+        "depth": 2
+      }
+    },
+    {
+      "name": "ReLU depth=3",
+      "family": "ReLU MLP",
+      "train": {
+        "pre_lr": 0.001,
+        "ft_lr": 0.0001,
+        "scratch_lr": 0.001
+      },
+      "metadata": {
+        "sweep": "relu_depth",
+        "hidden": 128,
+        "depth": 3
+      }
+    },
+    {
+      "name": "ReLU depth=4",
+      "family": "ReLU MLP",
+      "train": {
+        "pre_lr": 0.001,
+        "ft_lr": 0.0001,
+        "scratch_lr": 0.001
+      },
+      "metadata": {
+        "sweep": "relu_depth",
+        "hidden": 128,
+        "depth": 4
+      }
+    },
+    {
+      "name": "ReLU depth=5",
+      "family": "ReLU MLP",
+      "train": {
+        "pre_lr": 0.001,
+        "ft_lr": 0.0001,
+        "scratch_lr": 0.001
+      },
+      "metadata": {
+        "sweep": "relu_depth",
+        "hidden": 128,
+        "depth": 5
+      }
+    }
+  ],
+  "source": [
+    0.0,
+    0.5
+  ],
+  "targets": {
+    "dx_only": [
+      0.1,
+      0.5
+    ],
+    "dy_only": [
+      0.0,
+      0.6
+    ],
+    "both": [
+      0.1,
+      0.6
+    ]
+  },
+  "raw": {
+    "42": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 13.842373872017335,
+          "random": 0.0020526033325378155,
+          "curve_geometric": 28.670900917661278,
+          "curve_random": 0.0050342369828663015,
+          "ratio": 6743.813077864135,
+          "random_source_seed": 42,
+          "random_target_seed": 10042,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.402254724780505e-06,
+              "scratch_final": 1.9411918401601724e-05
+            },
+            "random": {
+              "transfer_final": 0.0036203558556735516,
+              "scratch_final": 7.43115469958866e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 11.66521471276132,
+          "random": 0.012240749252351375,
+          "curve_geometric": 12.890623885849083,
+          "curve_random": 0.015142316147558897,
+          "ratio": 952.9820746244186,
+          "random_source_seed": 42,
+          "random_target_seed": 10043,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.0323470835137414e-06,
+              "scratch_final": 2.370893162151333e-05
+            },
+            "random": {
+              "transfer_final": 0.002653309376910329,
+              "scratch_final": 3.2478495995746925e-05
+            }
+          }
+        },
+        "both": {
+          "geometric": 8.458955805563152,
+          "random": 3.039175371391113,
+          "curve_geometric": 15.509826015175797,
+          "curve_random": 3.18874007652009,
+          "ratio": 2.783306249751862,
+          "random_source_seed": 42,
+          "random_target_seed": 10044,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.7038292955694487e-06,
+              "scratch_final": 2.2872418412589468e-05
+            },
+            "random": {
+              "transfer_final": 1.0393953743914608e-05,
+              "scratch_final": 3.158935214742087e-05
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 192.79939219946016,
+          "random": 0.09578120466304142,
+          "curve_geometric": 68.30241000204786,
+          "curve_random": 0.018622755110891377,
+          "ratio": 2012.9146702261426,
+          "random_source_seed": 42,
+          "random_target_seed": 10042,
+          "losses": {
+            "geometric": {
+              "transfer_final": 4.795378458766208e-07,
+              "scratch_final": 9.247388516087085e-05
+            },
+            "random": {
+              "transfer_final": 0.00034446874633431435,
+              "scratch_final": 3.2993641070788726e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 15.962225120670691,
+          "random": 0.007700590076959845,
+          "curve_geometric": 26.315288912769542,
+          "curve_random": 0.0049347332178059965,
+          "ratio": 2072.8573724686257,
+          "random_source_seed": 42,
+          "random_target_seed": 10043,
+          "losses": {
+            "geometric": {
+              "transfer_final": 6.389251439031796e-07,
+              "scratch_final": 1.0200263204751536e-05
+            },
+            "random": {
+              "transfer_final": 0.0002422206598566845,
+              "scratch_final": 1.8652427797860582e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 14.130307632554176,
+          "random": 0.664027181059517,
+          "curve_geometric": 5.173533265469026,
+          "curve_random": 1.4781959224629972,
+          "ratio": 21.279712688688416,
+          "random_source_seed": 42,
+          "random_target_seed": 10044,
+          "losses": {
+            "geometric": {
+              "transfer_final": 7.649139206478139e-07,
+              "scratch_final": 1.080988204194e-05
+            },
+            "random": {
+              "transfer_final": 1.443806354473054e-06,
+              "scratch_final": 9.587930662746658e-07
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 2.4706374120134185,
+          "random": 0.0016070735786997332,
+          "curve_geometric": 17.825137764960715,
+          "curve_random": 0.0030411054771016625,
+          "ratio": 1537.3516751343882,
+          "random_source_seed": 42,
+          "random_target_seed": 10042,
+          "losses": {
+            "geometric": {
+              "transfer_final": 4.332145522312203e-07,
+              "scratch_final": 1.0705631439122953e-06
+            },
+            "random": {
+              "transfer_final": 0.0007893777801655233,
+              "scratch_final": 1.2685883348240168e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 82.61340637190135,
+          "random": 0.5714745801413386,
+          "curve_geometric": 15.715595275826583,
+          "curve_random": 0.0039701250957407015,
+          "ratio": 144.561821694699,
+          "random_source_seed": 42,
+          "random_target_seed": 10043,
+          "losses": {
+            "geometric": {
+              "transfer_final": 5.610558559965284e-07,
+              "scratch_final": 4.635899676941335e-05
+            },
+            "random": {
+              "transfer_final": 0.00020766485249623656,
+              "scratch_final": 0.0001186752415378578
+            }
+          }
+        },
+        "both": {
+          "geometric": 2.203256701789315,
+          "random": 4.139373599892436,
+          "curve_geometric": 6.829454079509266,
+          "curve_random": 9.479665962326067,
+          "ratio": 0.5322681436131643,
+          "random_source_seed": 42,
+          "random_target_seed": 10044,
+          "losses": {
+            "geometric": {
+              "transfer_final": 5.907577360630967e-07,
+              "scratch_final": 1.30181126678508e-06
+            },
+            "random": {
+              "transfer_final": 3.9426703324352275e-07,
+              "scratch_final": 1.6324324860761408e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 31.799626536170745,
+          "random": 0.0755745354279461,
+          "curve_geometric": 97.776969346467,
+          "curve_random": 0.01797685320998805,
+          "ratio": 420.7717098626669,
+          "random_source_seed": 42,
+          "random_target_seed": 10042,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.3935134290932183e-07,
+              "scratch_final": 4.434500624483917e-06
+            },
+            "random": {
+              "transfer_final": 3.764314533327706e-05,
+              "scratch_final": 2.8448707780626137e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 8.149510078854606,
+          "random": 0.0537490307369925,
+          "curve_geometric": 10.88012563232535,
+          "curve_random": 0.008310042404290865,
+          "ratio": 151.62152604332627,
+          "random_source_seed": 42,
+          "random_target_seed": 10043,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.6643818412376277e-07,
+              "scratch_final": 1.3572046100307489e-06
+            },
+            "random": {
+              "transfer_final": 2.7826146833831444e-05,
+              "scratch_final": 1.4956337963667465e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 17.181895642967046,
+          "random": 2.84982127181603,
+          "curve_geometric": 6.375456603780355,
+          "curve_random": 5.637957476320653,
+          "ratio": 6.029113408720921,
+          "random_source_seed": 42,
+          "random_target_seed": 10044,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.7719924017001176e-07,
+              "scratch_final": 3.046337042178493e-06
+            },
+            "random": {
+              "transfer_final": 5.487398766490514e-07,
+              "scratch_final": 1.5640955552953528e-06
+            }
+          }
+        }
+      }
+    },
+    "7961": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 11.117575407724104,
+          "random": 0.009717961800227505,
+          "curve_geometric": 17.560625850800893,
+          "curve_random": 0.026691828532604638,
+          "ratio": 1144.0233581759394,
+          "random_source_seed": 7961,
+          "random_target_seed": 17961,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.7458146430726629e-06,
+              "scratch_final": 1.9410337699810043e-05
+            },
+            "random": {
+              "transfer_final": 0.0031543488148599863,
+              "scratch_final": 3.065384225919843e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 7.261294470225046,
+          "random": 0.00036645246092345974,
+          "curve_geometric": 20.02188574092669,
+          "curve_random": 0.004607748701770924,
+          "ratio": 19815.100901264268,
+          "random_source_seed": 7961,
+          "random_target_seed": 17962,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.2319086383504327e-06,
+              "scratch_final": 1.620727198314853e-05
+            },
+            "random": {
+              "transfer_final": 0.005361910443753004,
+              "scratch_final": 1.9648853140097344e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 4.093049150477585,
+          "random": 3.7074766616648147,
+          "curve_geometric": 2.7763077498851856,
+          "curve_random": 0.4466418554079732,
+          "ratio": 1.1039986286870467,
+          "random_source_seed": 7961,
+          "random_target_seed": 17963,
+          "losses": {
+            "geometric": {
+              "transfer_final": 4.99600082548568e-06,
+              "scratch_final": 2.0449286239454523e-05
+            },
+            "random": {
+              "transfer_final": 9.904958460538182e-06,
+              "scratch_final": 3.672277307487093e-05
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 8.73724654041107,
+          "random": 0.009620102286979685,
+          "curve_geometric": 39.420496351249675,
+          "curve_random": 0.02647136025898605,
+          "ratio": 908.228019718011,
+          "random_source_seed": 7961,
+          "random_target_seed": 17961,
+          "losses": {
+            "geometric": {
+              "transfer_final": 4.234420316606702e-07,
+              "scratch_final": 3.7005911508458667e-06
+            },
+            "random": {
+              "transfer_final": 0.00031489148386754096,
+              "scratch_final": 3.0292892461147858e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 4.755387670634573,
+          "random": 0.0008417461106503288,
+          "curve_geometric": 13.65527174094278,
+          "curve_random": 0.006058943110950928,
+          "ratio": 5649.431634459731,
+          "random_source_seed": 7961,
+          "random_target_seed": 17962,
+          "losses": {
+            "geometric": {
+              "transfer_final": 5.528538054022647e-07,
+              "scratch_final": 2.6295097086403985e-06
+            },
+            "random": {
+              "transfer_final": 0.0009447144693695009,
+              "scratch_final": 7.952098144414776e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 3.886291996756694,
+          "random": 3.284227943519022,
+          "curve_geometric": 4.948834540858884,
+          "curve_random": 14.464826323265696,
+          "ratio": 1.1833198132021963,
+          "random_source_seed": 7961,
+          "random_target_seed": 17963,
+          "losses": {
+            "geometric": {
+              "transfer_final": 7.757699904686888e-07,
+              "scratch_final": 3.0152573344821576e-06
+            },
+            "random": {
+              "transfer_final": 4.0032398374023614e-07,
+              "scratch_final": 1.3150836366548901e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 5.675898699138602,
+          "random": 0.06949418210510101,
+          "curve_geometric": 28.053611851026066,
+          "curve_random": 0.09447418910374919,
+          "ratio": 81.67444409068793,
+          "random_source_seed": 7961,
+          "random_target_seed": 17961,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.9777538657072e-07,
+              "scratch_final": 1.6907105191421579e-06
+            },
+            "random": {
+              "transfer_final": 2.9346188966883346e-05,
+              "scratch_final": 2.039396349573508e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 8.541963165950625,
+          "random": 0.004896175956893111,
+          "curve_geometric": 22.922088733230456,
+          "curve_random": 0.017876927615832965,
+          "ratio": 1744.6192838439238,
+          "random_source_seed": 7961,
+          "random_target_seed": 17962,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.2874896760404226e-07,
+              "scratch_final": 2.8090157684346195e-06
+            },
+            "random": {
+              "transfer_final": 0.00018335081404075027,
+              "scratch_final": 8.977183370006969e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 2.4122242295524776,
+          "random": 1.164633764782034,
+          "curve_geometric": 6.492878130530618,
+          "curve_random": 2.740128696109759,
+          "ratio": 2.0712298597978673,
+          "random_source_seed": 7961,
+          "random_target_seed": 17963,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.078860117966542e-07,
+              "scratch_final": 7.429313200191245e-07
+            },
+            "random": {
+              "transfer_final": 8.935355140238244e-07,
+              "scratch_final": 1.0407580930404947e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 20.57559956351892,
+          "random": 0.11897320723802607,
+          "curve_geometric": 32.92552978613829,
+          "curve_random": 0.07901870382828154,
+          "ratio": 172.94313588654992,
+          "random_source_seed": 7961,
+          "random_target_seed": 17961,
+          "losses": {
+            "geometric": {
+              "transfer_final": 8.248834859614362e-08,
+              "scratch_final": 1.6993047893265611e-06
+            },
+            "random": {
+              "transfer_final": 5.97617099629133e-06,
+              "scratch_final": 7.11016127752373e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 9.387418519545484,
+          "random": 0.31154633361526457,
+          "curve_geometric": 15.762016605740849,
+          "curve_random": 0.018591576412704258,
+          "ratio": 30.13169311799716,
+          "random_source_seed": 7961,
+          "random_target_seed": 17962,
+          "losses": {
+            "geometric": {
+              "transfer_final": 9.366876696503823e-08,
+              "scratch_final": 8.802466595625447e-07
+            },
+            "random": {
+              "transfer_final": 8.245847129728645e-05,
+              "scratch_final": 2.5689665562822483e-05
+            }
+          }
+        },
+        "both": {
+          "geometric": 8.269514443218917,
+          "random": 0.5373666539107946,
+          "curve_geometric": 7.429590945581403,
+          "curve_random": 3.9932283428801525,
+          "ratio": 15.388960929184858,
+          "random_source_seed": 7961,
+          "random_target_seed": 17963,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.0217813439794554e-07,
+              "scratch_final": 8.457905096292961e-07
+            },
+            "random": {
+              "transfer_final": 1.4701170414355147e-07,
+              "scratch_final": 7.905292420673504e-08
+            }
+          }
+        }
+      }
+    },
+    "15880": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 4.472562734450036,
+          "random": 0.009436789996036001,
+          "curve_geometric": 22.42077173958777,
+          "curve_random": 0.0196475300602868,
+          "ratio": 473.9495833788622,
+          "random_source_seed": 15880,
+          "random_target_seed": 25880,
+          "losses": {
+            "geometric": {
+              "transfer_final": 7.749877113383263e-07,
+              "scratch_final": 3.466628413661965e-06
+            },
+            "random": {
+              "transfer_final": 0.005685111507773399,
+              "scratch_final": 5.3649204346584156e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 1.9672878883967275,
+          "random": 0.027344373648076386,
+          "curve_geometric": 7.087136907817007,
+          "curve_random": 0.03110693745167886,
+          "ratio": 71.94488732934035,
+          "random_source_seed": 15880,
+          "random_target_seed": 25881,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.2390837582643144e-06,
+              "scratch_final": 2.437831199131324e-06
+            },
+            "random": {
+              "transfer_final": 0.0012016675900667906,
+              "scratch_final": 3.285885031800717e-05
+            }
+          }
+        },
+        "both": {
+          "geometric": 1.432902579624511,
+          "random": 0.02269291098309005,
+          "curve_geometric": 4.3088110536684425,
+          "curve_random": 0.0571037657308564,
+          "ratio": 63.14318045745391,
+          "random_source_seed": 15880,
+          "random_target_seed": 25882,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.871889475703938e-06,
+              "scratch_final": 5.548183708015131e-06
+            },
+            "random": {
+              "transfer_final": 0.0005810774746350944,
+              "scratch_final": 1.3186341675464064e-05
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 16.315082253402537,
+          "random": 0.032017540700513984,
+          "curve_geometric": 43.659042046341064,
+          "curve_random": 0.007074382710886275,
+          "ratio": 509.5670012589045,
+          "random_source_seed": 15880,
+          "random_target_seed": 25880,
+          "losses": {
+            "geometric": {
+              "transfer_final": 6.734569524269318e-07,
+              "scratch_final": 1.0989137081196532e-05
+            },
+            "random": {
+              "transfer_final": 0.001227643107995391,
+              "scratch_final": 3.930611637770198e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 5.772549848724643,
+          "random": 0.008442089222923652,
+          "curve_geometric": 12.047227665407167,
+          "curve_random": 0.027568825207554874,
+          "ratio": 683.7821335353394,
+          "random_source_seed": 15880,
+          "random_target_seed": 25881,
+          "losses": {
+            "geometric": {
+              "transfer_final": 5.392884077082272e-07,
+              "scratch_final": 3.113646471319953e-06
+            },
+            "random": {
+              "transfer_final": 0.00013695500092580914,
+              "scratch_final": 1.1561871815501945e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 0.7041272357152781,
+          "random": 0.01954192378863238,
+          "curve_geometric": 2.4961470762124462,
+          "curve_random": 0.03695742631298421,
+          "ratio": 36.031623074986584,
+          "random_source_seed": 15880,
+          "random_target_seed": 25882,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.7678944459476043e-06,
+              "scratch_final": 1.2448930419850512e-06
+            },
+            "random": {
+              "transfer_final": 5.76919483137317e-05,
+              "scratch_final": 1.127413611357042e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 7.249673602784903,
+          "random": 0.010442461604194443,
+          "curve_geometric": 37.33817776941753,
+          "curve_random": 0.030409779785453887,
+          "ratio": 694.249479495138,
+          "random_source_seed": 15880,
+          "random_target_seed": 25880,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.8894819220349746e-07,
+              "scratch_final": 1.3705376886719023e-06
+            },
+            "random": {
+              "transfer_final": 6.300125096458942e-05,
+              "scratch_final": 6.578891884601035e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 5.24858164621746,
+          "random": 0.23925393659775815,
+          "curve_geometric": 18.235758003256024,
+          "curve_random": 0.353088545999097,
+          "ratio": 21.937284370989577,
+          "random_source_seed": 15880,
+          "random_target_seed": 25881,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.3386564862448722e-07,
+              "scratch_final": 1.227987809215847e-06
+            },
+            "random": {
+              "transfer_final": 1.1172310223628301e-05,
+              "scratch_final": 2.6730431272881106e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 106.60058364793765,
+          "random": 0.07180990429967625,
+          "curve_geometric": 6.3808384149334945,
+          "curve_random": 0.135219688514276,
+          "ratio": 1484.4830185906537,
+          "random_source_seed": 15880,
+          "random_target_seed": 25882,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.663713243895472e-07,
+              "scratch_final": 3.906605707015842e-05
+            },
+            "random": {
+              "transfer_final": 1.48677881952608e-05,
+              "scratch_final": 1.0676616284399643e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 2.4387459641308884,
+          "random": 0.03217202966178884,
+          "curve_geometric": 11.004543361825993,
+          "curve_random": 0.07970270238009737,
+          "ratio": 75.80329815022802,
+          "random_source_seed": 15880,
+          "random_target_seed": 25880,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.053323212043324e-07,
+              "scratch_final": 7.448718406521948e-07
+            },
+            "random": {
+              "transfer_final": 2.8165895855636336e-05,
+              "scratch_final": 9.061572541213536e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 1.6075061789300877,
+          "random": 0.4961725802261749,
+          "curve_geometric": 13.77725794830938,
+          "curve_random": 0.4732546151498825,
+          "ratio": 3.239812602851496,
+          "random_source_seed": 15880,
+          "random_target_seed": 25881,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.9855067396056256e-07,
+              "scratch_final": 4.800828037332394e-07
+            },
+            "random": {
+              "transfer_final": 3.717583695106441e-06,
+              "scratch_final": 1.844612711465743e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 2.2876862112930456,
+          "random": 170.73942772429905,
+          "curve_geometric": 3.2564872984607134,
+          "curve_random": 0.37155075354501027,
+          "ratio": 0.013398699069003206,
+          "random_source_seed": 15880,
+          "random_target_seed": 25882,
+          "losses": {
+            "geometric": {
+              "transfer_final": 4.7609691478101013e-07,
+              "scratch_final": 1.0893891158048064e-06
+            },
+            "random": {
+              "transfer_final": 1.5893051568127703e-06,
+              "scratch_final": 0.00027137412689626217
+            }
+          }
+        }
+      }
+    },
+    "314": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 27.11556836527142,
+          "random": 0.00865953914659815,
+          "curve_geometric": 45.52641111233943,
+          "curve_random": 0.02478458427926134,
+          "ratio": 3131.2945865940405,
+          "random_source_seed": 314,
+          "random_target_seed": 10314,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.2636139672395075e-06,
+              "scratch_final": 3.4266322472831234e-05
+            },
+            "random": {
+              "transfer_final": 0.0006220345385372639,
+              "scratch_final": 5.386533302953467e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 3.4748426237515293,
+          "random": 0.24355270123621237,
+          "curve_geometric": 10.344378200097065,
+          "curve_random": 0.25711955838292677,
+          "ratio": 14.267313007358856,
+          "random_source_seed": 314,
+          "random_target_seed": 10315,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.4700278825330315e-06,
+              "scratch_final": 5.108463028591359e-06
+            },
+            "random": {
+              "transfer_final": 3.964487768826075e-05,
+              "scratch_final": 9.655641406425275e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 1.7318858442113592,
+          "random": 0.020888884613874337,
+          "curve_geometric": 4.22126386768045,
+          "curve_random": 0.07268991177451822,
+          "ratio": 82.90944528316753,
+          "random_source_seed": 314,
+          "random_target_seed": 10316,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.498405137885129e-06,
+              "scratch_final": 4.327125679992605e-06
+            },
+            "random": {
+              "transfer_final": 0.0018819754477590322,
+              "scratch_final": 3.9312370063271374e-05
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 34.665622356463,
+          "random": 0.16157018356472322,
+          "curve_geometric": 43.90001971019181,
+          "curve_random": 0.14845644469188138,
+          "ratio": 214.55457665628555,
+          "random_source_seed": 314,
+          "random_target_seed": 10314,
+          "losses": {
+            "geometric": {
+              "transfer_final": 5.051469429417921e-07,
+              "scratch_final": 1.751469972077757e-05
+            },
+            "random": {
+              "transfer_final": 1.8262409867020324e-05,
+              "scratch_final": 2.9506770715670427e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 3.214265172917121,
+          "random": 0.756305948588109,
+          "curve_geometric": 9.548686225609229,
+          "curve_random": 0.4553591157229449,
+          "ratio": 4.2499535783006825,
+          "random_source_seed": 314,
+          "random_target_seed": 10315,
+          "losses": {
+            "geometric": {
+              "transfer_final": 8.834161349113856e-07,
+              "scratch_final": 2.8398551421560114e-06
+            },
+            "random": {
+              "transfer_final": 9.031466106534936e-06,
+              "scratch_final": 6.830627171439119e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 4.952408317999822,
+          "random": 0.04527685710329409,
+          "curve_geometric": 3.816766664070268,
+          "curve_random": 0.006830646889246838,
+          "ratio": 109.38056711320309,
+          "random_source_seed": 314,
+          "random_target_seed": 10316,
+          "losses": {
+            "geometric": {
+              "transfer_final": 9.709601727081463e-07,
+              "scratch_final": 4.809086476598168e-06
+            },
+            "random": {
+              "transfer_final": 0.0005908882012590766,
+              "scratch_final": 2.6753565180115402e-05
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 26.68204736951511,
+          "random": 0.41047321247872176,
+          "curve_geometric": 60.10082102635157,
+          "curve_random": 0.3039467892351553,
+          "ratio": 65.00313918633107,
+          "random_source_seed": 314,
+          "random_target_seed": 10314,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.4122903735369619e-07,
+              "scratch_final": 3.7709480693592923e-06
+            },
+            "random": {
+              "transfer_final": 1.2231493201397825e-05,
+              "scratch_final": 5.020741355110658e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 6.92142028256037,
+          "random": 0.35434422503794455,
+          "curve_geometric": 21.522139614483713,
+          "curve_random": 0.6657201432899202,
+          "ratio": 19.533041013624235,
+          "random_source_seed": 314,
+          "random_target_seed": 10315,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.6356035814624192e-07,
+              "scratch_final": 1.1327621223244932e-06
+            },
+            "random": {
+              "transfer_final": 5.9574081205937546e-06,
+              "scratch_final": 2.1110085981490556e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 5.922957947722232,
+          "random": 0.0015737832359190864,
+          "curve_geometric": 8.884860244439198,
+          "curve_random": 0.013107779784253858,
+          "ratio": 3763.51548052403,
+          "random_source_seed": 314,
+          "random_target_seed": 10316,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.776279757199518e-07,
+              "scratch_final": 1.6449711210952955e-06
+            },
+            "random": {
+              "transfer_final": 0.00024132346152327955,
+              "scratch_final": 3.7979097555762564e-07
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 4.723153588071662,
+          "random": 6.249694566647595,
+          "curve_geometric": 12.836771195134544,
+          "curve_random": 0.30488245898296396,
+          "ratio": 0.7557415066652833,
+          "random_source_seed": 314,
+          "random_target_seed": 10314,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.9708982651754923e-07,
+              "scratch_final": 1.4036731954547577e-06
+            },
+            "random": {
+              "transfer_final": 5.197716291149845e-06,
+              "scratch_final": 3.2484764233231544e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 3.425923895843701,
+          "random": 434.7980905205229,
+          "curve_geometric": 8.582991880872344,
+          "curve_random": 0.9873650226747352,
+          "ratio": 0.00787934439118979,
+          "random_source_seed": 314,
+          "random_target_seed": 10315,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.7572710337153694e-07,
+              "scratch_final": 9.449626645618991e-07
+            },
+            "random": {
+              "transfer_final": 1.6634742223686771e-06,
+              "scratch_final": 0.0007233188953250647
+            }
+          }
+        },
+        "both": {
+          "geometric": 2.0894273575169655,
+          "random": 0.005965792689765319,
+          "curve_geometric": 5.640044552986643,
+          "curve_random": 0.01244044076693114,
+          "ratio": 350.23465131097174,
+          "random_source_seed": 314,
+          "random_target_seed": 10316,
+          "losses": {
+            "geometric": {
+              "transfer_final": 5.759033570029715e-07,
+              "scratch_final": 1.20351717214362e-06
+            },
+            "random": {
+              "transfer_final": 9.835388482315466e-05,
+              "scratch_final": 5.867594836672652e-07
+            }
+          }
+        }
+      }
+    },
+    "2718": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 25.1322230261567,
+          "random": 0.019401511930478826,
+          "curve_geometric": 31.976083017140365,
+          "curve_random": 0.10122369053773227,
+          "ratio": 1295.3744526032408,
+          "random_source_seed": 2718,
+          "random_target_seed": 12718,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.789905468285724e-06,
+              "scratch_final": 4.4986816646996886e-05
+            },
+            "random": {
+              "transfer_final": 0.0003729578456841409,
+              "scratch_final": 7.235948032757733e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 1.105041458581613,
+          "random": 0.0005529483011296737,
+          "curve_geometric": 6.217569258462141,
+          "curve_random": 0.008106254858719516,
+          "ratio": 1998.453122070727,
+          "random_source_seed": 2718,
+          "random_target_seed": 12719,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.9571073153201723e-06,
+              "scratch_final": 2.162795226468006e-06
+            },
+            "random": {
+              "transfer_final": 0.004346722736954689,
+              "scratch_final": 2.4035130081756506e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 1.0058932823915072,
+          "random": 0.0011897676554198466,
+          "curve_geometric": 1.917496317808276,
+          "curve_random": 0.003665211844101599,
+          "ratio": 845.4534742677964,
+          "random_source_seed": 2718,
+          "random_target_seed": 12720,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.919745267921826e-06,
+              "scratch_final": 3.942946023016702e-06
+            },
+            "random": {
+              "transfer_final": 0.0023645751643925905,
+              "scratch_final": 2.8132951683801366e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 27.62968042354144,
+          "random": 0.0015671502785678398,
+          "curve_geometric": 80.64418023870245,
+          "curve_random": 0.011126633711876452,
+          "ratio": 17630.52276373833,
+          "random_source_seed": 2718,
+          "random_target_seed": 12718,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.51445328558475e-07,
+              "scratch_final": 6.950117040105397e-06
+            },
+            "random": {
+              "transfer_final": 0.00017350436246488243,
+              "scratch_final": 2.719075666846038e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 239.264812107374,
+          "random": 0.0018554970510992993,
+          "curve_geometric": 36.2511743113967,
+          "curve_random": 0.008135176376696229,
+          "ratio": 128949.1670551045,
+          "random_source_seed": 2718,
+          "random_target_seed": 12719,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.7232707111579657e-07,
+              "scratch_final": 6.518221198348328e-05
+            },
+            "random": {
+              "transfer_final": 0.0006980337202548981,
+              "scratch_final": 1.2951996950505418e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 5.199001310266491,
+          "random": 0.01046619126250126,
+          "curve_geometric": 10.603980726723405,
+          "curve_random": 0.011523793424945519,
+          "ratio": 496.7424280902895,
+          "random_source_seed": 2718,
+          "random_target_seed": 12720,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.585253125493182e-07,
+              "scratch_final": 1.864493469838635e-06
+            },
+            "random": {
+              "transfer_final": 0.00018356270447839051,
+              "scratch_final": 1.921203420351958e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 13.013582880192535,
+          "random": 0.0008042579292945921,
+          "curve_geometric": 65.56956368093162,
+          "curve_random": 0.011495850566168508,
+          "ratio": 16180.855404833992,
+          "random_source_seed": 2718,
+          "random_target_seed": 12718,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.64789042855773e-07,
+              "scratch_final": 2.145797225239221e-06
+            },
+            "random": {
+              "transfer_final": 0.00022057264868635684,
+              "scratch_final": 1.7739738211730582e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 5.390340806305393,
+          "random": 0.0004202268882412081,
+          "curve_geometric": 16.28232048104,
+          "curve_random": 0.0035418448777872757,
+          "ratio": 12827.212333186382,
+          "random_source_seed": 2718,
+          "random_target_seed": 12719,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.7025517706770188e-07,
+              "scratch_final": 9.182724625134142e-07
+            },
+            "random": {
+              "transfer_final": 0.0008504376746714115,
+              "scratch_final": 3.57376819692945e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 2.5611700602612433,
+          "random": 0.007663407958103916,
+          "curve_geometric": 6.537973601860839,
+          "curve_random": 0.0054719432019206486,
+          "ratio": 334.2077103088426,
+          "random_source_seed": 2718,
+          "random_target_seed": 12720,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.9829996606167697e-07,
+              "scratch_final": 7.642530590601382e-07
+            },
+            "random": {
+              "transfer_final": 8.574987441534176e-05,
+              "scratch_final": 6.571370363417373e-07
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 1641.119467250495,
+          "random": 0.013186913533616932,
+          "curve_geometric": 48.5274371251111,
+          "curve_random": 0.10099539095368867,
+          "ratio": 124450.61163264522,
+          "random_source_seed": 2718,
+          "random_target_seed": 12718,
+          "losses": {
+            "geometric": {
+              "transfer_final": 9.547130730425124e-08,
+              "scratch_final": 0.00015684393292758614
+            },
+            "random": {
+              "transfer_final": 1.1306495252938475e-05,
+              "scratch_final": 1.4909909396010335e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 7.5311237002164635,
+          "random": 0.534257731800427,
+          "curve_geometric": 14.972297679881395,
+          "curve_random": 0.011741263341773077,
+          "ratio": 14.096424348277072,
+          "random_source_seed": 2718,
+          "random_target_seed": 12719,
+          "losses": {
+            "geometric": {
+              "transfer_final": 9.916882248717229e-08,
+              "scratch_final": 7.476057817257242e-07
+            },
+            "random": {
+              "transfer_final": 1.232354679814307e-05,
+              "scratch_final": 6.584003585885512e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 6.591880974746836,
+          "random": 0.6117596445612445,
+          "curve_geometric": 10.907550964610795,
+          "curve_random": 0.022633309847979663,
+          "ratio": 10.775279200374554,
+          "random_source_seed": 2718,
+          "random_target_seed": 12720,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.1910307762263983e-07,
+              "scratch_final": 7.857724995119497e-07
+            },
+            "random": {
+              "transfer_final": 9.258343197871e-06,
+              "scratch_final": 5.663941919920035e-06
+            }
+          }
+        }
+      }
+    },
+    "1618": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 54.47515956370585,
+          "random": 0.0009494254445686547,
+          "curve_geometric": 146.58090752098687,
+          "curve_random": 0.011418459207789597,
+          "ratio": 57376.9684998892,
+          "random_source_seed": 1618,
+          "random_target_seed": 11618,
+          "losses": {
+            "geometric": {
+              "transfer_final": 9.43316933899041e-07,
+              "scratch_final": 5.13927880092524e-05
+            },
+            "random": {
+              "transfer_final": 0.0025057506281882524,
+              "scratch_final": 2.379023499088362e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 23.61812468538715,
+          "random": 0.013057957571245777,
+          "curve_geometric": 27.074344746589293,
+          "curve_random": 0.07816544689667285,
+          "ratio": 1808.7150594304153,
+          "random_source_seed": 1618,
+          "random_target_seed": 11619,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.1896427167812362e-06,
+              "scratch_final": 2.809949182847049e-05
+            },
+            "random": {
+              "transfer_final": 0.0009056686540134251,
+              "scratch_final": 1.1826184163510334e-05
+            }
+          }
+        },
+        "both": {
+          "geometric": 3.619996984368694,
+          "random": 0.14877724940295742,
+          "curve_geometric": 5.777079078383189,
+          "curve_random": 0.24110471303467876,
+          "ratio": 24.331656865969517,
+          "random_source_seed": 1618,
+          "random_target_seed": 11620,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.4573466816946166e-06,
+              "scratch_final": 8.895949576981366e-06
+            },
+            "random": {
+              "transfer_final": 1.5982150216586888e-05,
+              "scratch_final": 2.3777952264936175e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 7.433296624529184,
+          "random": 0.0017124398432038462,
+          "curve_geometric": 23.354339033855503,
+          "curve_random": 0.014335919813296568,
+          "ratio": 4340.763396713373,
+          "random_source_seed": 1618,
+          "random_target_seed": 11618,
+          "losses": {
+            "geometric": {
+              "transfer_final": 7.12762755483709e-07,
+              "scratch_final": 5.298920314089628e-06
+            },
+            "random": {
+              "transfer_final": 0.0004237733955960721,
+              "scratch_final": 7.256866183524835e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 11.26491293687892,
+          "random": 1.3898911176342592,
+          "curve_geometric": 19.566268843452644,
+          "curve_random": 0.033935819705434335,
+          "ratio": 8.104888788153778,
+          "random_source_seed": 1618,
+          "random_target_seed": 11619,
+          "losses": {
+            "geometric": {
+              "transfer_final": 8.799115107649413e-07,
+              "scratch_final": 9.913253052218352e-06
+            },
+            "random": {
+              "transfer_final": 9.921379387378693e-05,
+              "scratch_final": 0.00013789650984108448
+            }
+          }
+        },
+        "both": {
+          "geometric": 2.0118886528732474,
+          "random": 0.13204746627033712,
+          "curve_geometric": 7.37289636098,
+          "curve_random": 0.5660836251594844,
+          "ratio": 15.236101897106858,
+          "random_source_seed": 1618,
+          "random_target_seed": 11620,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.3145784123480553e-06,
+              "scratch_final": 2.6449865799804684e-06
+            },
+            "random": {
+              "transfer_final": 5.677454282704275e-06,
+              "scratch_final": 7.497066576434008e-07
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 7.6557142879532,
+          "random": 0.001829050370179472,
+          "curve_geometric": 34.07866575517183,
+          "curve_random": 0.011883496214152767,
+          "ratio": 4185.62221916271,
+          "random_source_seed": 1618,
+          "random_target_seed": 11618,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.081493673562363e-07,
+              "scratch_final": 2.359869085921673e-06
+            },
+            "random": {
+              "transfer_final": 0.0001601020194357261,
+              "scratch_final": 2.9283484082043287e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 8.978921736931465,
+          "random": 0.006766249522934483,
+          "curve_geometric": 19.71285559303147,
+          "curve_random": 0.015559990339789477,
+          "ratio": 1327.0160335937117,
+          "random_source_seed": 1618,
+          "random_target_seed": 11619,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.446494076797535e-07,
+              "scratch_final": 3.095477950409986e-06
+            },
+            "random": {
+              "transfer_final": 0.0001681419089436531,
+              "scratch_final": 1.1376907878002385e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 2.235759715538908,
+          "random": 2.8538066668431896,
+          "curve_geometric": 3.769464239134966,
+          "curve_random": 0.595781349363594,
+          "ratio": 0.7834306862607855,
+          "random_source_seed": 1618,
+          "random_target_seed": 11620,
+          "losses": {
+            "geometric": {
+              "transfer_final": 5.966730896034278e-07,
+              "scratch_final": 1.334241233053035e-06
+            },
+            "random": {
+              "transfer_final": 9.85099086392438e-06,
+              "scratch_final": 2.8113108783145435e-05
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 8634.080401925787,
+          "random": 0.27569659528078294,
+          "curve_geometric": 25.897528527319576,
+          "curve_random": 0.010814297072084878,
+          "ratio": 31317.326896985007,
+          "random_source_seed": 1618,
+          "random_target_seed": 11618,
+          "losses": {
+            "geometric": {
+              "transfer_final": 8.877196933099185e-08,
+              "scratch_final": 0.0007673277286812663
+            },
+            "random": {
+              "transfer_final": 6.482065509771928e-05,
+              "scratch_final": 1.7870861483970657e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 22.651885984899117,
+          "random": 0.004734242243714988,
+          "curve_geometric": 38.10824931078735,
+          "curve_random": 0.02982221709714064,
+          "ratio": 4784.690841813571,
+          "random_source_seed": 1618,
+          "random_target_seed": 11619,
+          "losses": {
+            "geometric": {
+              "transfer_final": 8.251063121633706e-08,
+              "scratch_final": 1.8712865994530148e-06
+            },
+            "random": {
+              "transfer_final": 0.00016906404925975949,
+              "scratch_final": 8.003906373232894e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 12.268769284079942,
+          "random": 0.13229040966100095,
+          "curve_geometric": 22.25840766211905,
+          "curve_random": 1.4606051407785523,
+          "ratio": 92.74118438551213,
+          "random_source_seed": 1618,
+          "random_target_seed": 11620,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.2520234210787748e-07,
+              "scratch_final": 2.7641824544843985e-06
+            },
+            "random": {
+              "transfer_final": 4.841440386371687e-06,
+              "scratch_final": 6.404893611033913e-07
+            }
+          }
+        }
+      }
+    },
+    "8086": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 16.429723353504308,
+          "random": 28.474849599293094,
+          "curve_geometric": 54.93993677961953,
+          "curve_random": 71.40044862189794,
+          "ratio": 0.5769906982706061,
+          "random_source_seed": 8086,
+          "random_target_seed": 18086,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.0167744903810672e-06,
+              "scratch_final": 1.6706966562196612e-05
+            },
+            "random": {
+              "transfer_final": 1.1715151231328491e-06,
+              "scratch_final": 3.336156441946514e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 2.6094540276878946,
+          "random": 0.023259448339405867,
+          "curve_geometric": 12.481797594171512,
+          "curve_random": 0.07604767689016581,
+          "ratio": 112.1889899705012,
+          "random_source_seed": 8086,
+          "random_target_seed": 18087,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.2566760005938704e-06,
+              "scratch_final": 3.279499196651159e-06
+            },
+            "random": {
+              "transfer_final": 0.00016894610598683357,
+              "scratch_final": 3.9295955502893776e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 3.2449387070962374,
+          "random": 0.004141745454075052,
+          "curve_geometric": 4.207140521259038,
+          "curve_random": 0.009198665675938104,
+          "ratio": 783.471283962278,
+          "random_source_seed": 8086,
+          "random_target_seed": 18088,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.5707703318621498e-06,
+              "scratch_final": 1.1587255357881077e-05
+            },
+            "random": {
+              "transfer_final": 0.0021070658694952726,
+              "scratch_final": 8.726930900593288e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 7.599750731863208,
+          "random": 66.81333492922259,
+          "curve_geometric": 39.35207228067589,
+          "curve_random": 27.790443389472646,
+          "ratio": 0.11374601701744841,
+          "random_source_seed": 8086,
+          "random_target_seed": 18086,
+          "losses": {
+            "geometric": {
+              "transfer_final": 6.075983378650562e-07,
+              "scratch_final": 4.618355887942016e-06
+            },
+            "random": {
+              "transfer_final": 8.450465429632459e-07,
+              "scratch_final": 5.6467059039277956e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 2.9938334452868305,
+          "random": 0.03575522871093709,
+          "curve_geometric": 14.771779912485231,
+          "curve_random": 0.18291893630866216,
+          "ratio": 83.73134629112074,
+          "random_source_seed": 8086,
+          "random_target_seed": 18087,
+          "losses": {
+            "geometric": {
+              "transfer_final": 6.928153197804932e-07,
+              "scratch_final": 2.07447305911046e-06
+            },
+            "random": {
+              "transfer_final": 1.1425308002799284e-05,
+              "scratch_final": 4.0851807625585934e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 1.3746621160370267,
+          "random": 0.008803816755996488,
+          "curve_geometric": 4.973527118010423,
+          "curve_random": 0.01334203621608114,
+          "ratio": 156.14387924263914,
+          "random_source_seed": 8086,
+          "random_target_seed": 18088,
+          "losses": {
+            "geometric": {
+              "transfer_final": 8.207200039578311e-07,
+              "scratch_final": 1.1283501635261928e-06
+            },
+            "random": {
+              "transfer_final": 0.00013283465523272753,
+              "scratch_final": 1.169452843896579e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 7.744404342138729,
+          "random": 16.13760272575478,
+          "curve_geometric": 30.46997597746643,
+          "curve_random": 96.37092163559818,
+          "ratio": 0.4798980662555952,
+          "random_source_seed": 8086,
+          "random_target_seed": 18086,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.002655830641743e-07,
+              "scratch_final": 2.3261525257112226e-06
+            },
+            "random": {
+              "transfer_final": 4.6155623323329564e-08,
+              "scratch_final": 7.464548730240494e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 4.987021731924864,
+          "random": 22.57881439937831,
+          "curve_geometric": 13.675071413462852,
+          "curve_random": 1.585450960210561,
+          "ratio": 0.22087172708413297,
+          "random_source_seed": 8086,
+          "random_target_seed": 18087,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.1022455004858784e-07,
+              "scratch_final": 1.547595275042113e-06
+            },
+            "random": {
+              "transfer_final": 1.6764576002969989e-06,
+              "scratch_final": 3.7854682886973023e-05
+            }
+          }
+        },
+        "both": {
+          "geometric": 3.772677706286234,
+          "random": 1.1368143652328968,
+          "curve_geometric": 4.88715196671956,
+          "curve_random": 0.06791432302909751,
+          "ratio": 3.318640071179492,
+          "random_source_seed": 8086,
+          "random_target_seed": 18088,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.4986780406143225e-07,
+              "scratch_final": 1.3203157323005144e-06
+            },
+            "random": {
+              "transfer_final": 9.878854143607896e-06,
+              "scratch_final": 1.1230536983930506e-05
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 2.331575813145761,
+          "random": 107.48412508552137,
+          "curve_geometric": 18.324595755126303,
+          "curve_random": 69.15516340374714,
+          "ratio": 0.021692280709252998,
+          "random_source_seed": 8086,
+          "random_target_seed": 18086,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.8036682781239506e-07,
+              "scratch_final": 8.870872534316732e-07
+            },
+            "random": {
+              "transfer_final": 5.2263924743556345e-08,
+              "scratch_final": 5.628290637105238e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 1.9264660267966165,
+          "random": 0.19297831594758844,
+          "curve_geometric": 4.930644732033662,
+          "curve_random": 0.4479775858287637,
+          "ratio": 9.982810847626787,
+          "random_source_seed": 8086,
+          "random_target_seed": 18087,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.4970952949843195e-07,
+              "scratch_final": 4.812495717487764e-07
+            },
+            "random": {
+              "transfer_final": 2.2344386252370896e-06,
+              "scratch_final": 4.3121750081809296e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 11.090560608220324,
+          "random": 0.06075230085651131,
+          "curve_geometric": 16.7229357299705,
+          "curve_random": 0.030354774446413216,
+          "ratio": 182.5537540736004,
+          "random_source_seed": 8086,
+          "random_target_seed": 18088,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.445852942400961e-07,
+              "scratch_final": 2.7136970857100096e-06
+            },
+            "random": {
+              "transfer_final": 1.0489769920241088e-05,
+              "scratch_final": 6.372837333401549e-07
+            }
+          }
+        }
+      }
+    },
+    "5555": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 37.72966879560419,
+          "random": 0.16604847802138908,
+          "curve_geometric": 16.833352343383922,
+          "curve_random": 0.5043478329525545,
+          "ratio": 227.2208045654117,
+          "random_source_seed": 5555,
+          "random_target_seed": 15555,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.395665316929808e-06,
+              "scratch_final": 0.00012812110071536154
+            },
+            "random": {
+              "transfer_final": 2.43263511947589e-05,
+              "scratch_final": 4.039370196551317e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 0.6056306883435734,
+          "random": 2.0958706041589092,
+          "curve_geometric": 3.932473942104667,
+          "curve_random": 6.2983757589703675,
+          "ratio": 0.28896377816116264,
+          "random_source_seed": 5555,
+          "random_target_seed": 15556,
+          "losses": {
+            "geometric": {
+              "transfer_final": 4.089853064215276e-06,
+              "scratch_final": 2.477001089573605e-06
+            },
+            "random": {
+              "transfer_final": 1.313857296736387e-06,
+              "scratch_final": 2.753884473349899e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 3.6717200109786456,
+          "random": 0.12025658533562657,
+          "curve_geometric": 5.177821234577936,
+          "curve_random": 0.31264829912649145,
+          "ratio": 30.532382053572608,
+          "random_source_seed": 5555,
+          "random_target_seed": 15557,
+          "losses": {
+            "geometric": {
+              "transfer_final": 4.098648787476122e-06,
+              "scratch_final": 1.504945794295054e-05
+            },
+            "random": {
+              "transfer_final": 0.00011407805868657306,
+              "scratch_final": 1.3718649825023022e-05
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 4.275233192712408,
+          "random": 0.8332854136237692,
+          "curve_geometric": 17.190249599409295,
+          "curve_random": 5.37473482958056,
+          "ratio": 5.130574857427699,
+          "random_source_seed": 5555,
+          "random_target_seed": 15555,
+          "losses": {
+            "geometric": {
+              "transfer_final": 9.920803449858795e-07,
+              "scratch_final": 4.2418023440404795e-06
+            },
+            "random": {
+              "transfer_final": 2.489403186700656e-06,
+              "scratch_final": 2.0744666926475475e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 1.375862397253486,
+          "random": 29.431794951146603,
+          "curve_geometric": 7.041367670548754,
+          "curve_random": 51.89960139910102,
+          "ratio": 0.04674748514430006,
+          "random_source_seed": 5555,
+          "random_target_seed": 15556,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.0756917845355929e-06,
+              "scratch_final": 1.4801414636167465e-06
+            },
+            "random": {
+              "transfer_final": 2.9005892088207474e-07,
+              "scratch_final": 8.539897862647194e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 17.98521547164951,
+          "random": 0.7171695009023482,
+          "curve_geometric": 3.3899140212394565,
+          "curve_random": 1.1995497797375767,
+          "ratio": 25.07805399771263,
+          "random_source_seed": 5555,
+          "random_target_seed": 15557,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.6285300716845086e-06,
+              "scratch_final": 2.9291262762853876e-05
+            },
+            "random": {
+              "transfer_final": 3.4488170967961196e-06,
+              "scratch_final": 2.4734581529628485e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 12.496344716404264,
+          "random": 2.998078226240436,
+          "curve_geometric": 28.794979096777148,
+          "curve_random": 1.3864521495408377,
+          "ratio": 4.16811829878694,
+          "random_source_seed": 5555,
+          "random_target_seed": 15555,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.2836377411294961e-07,
+              "scratch_final": 2.854962076526135e-06
+            },
+            "random": {
+              "transfer_final": 4.283524958736962e-06,
+              "scratch_final": 1.2842642718169373e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 17.005340161845755,
+          "random": 7.493263985247285,
+          "curve_geometric": 42.10531802386097,
+          "curve_random": 32.46661959875866,
+          "ratio": 2.2694169316734167,
+          "random_source_seed": 5555,
+          "random_target_seed": 15556,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.2077931305375387e-07,
+              "scratch_final": 3.7561278531939024e-06
+            },
+            "random": {
+              "transfer_final": 8.734489398420919e-08,
+              "scratch_final": 6.552476747856417e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 5.202693655670314,
+          "random": 0.257370609965579,
+          "curve_geometric": 14.640067007379548,
+          "curve_random": 0.6510778329996143,
+          "ratio": 20.214793190040805,
+          "random_source_seed": 5555,
+          "random_target_seed": 15557,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.005262385613605e-07,
+              "scratch_final": 1.5640662240912206e-06
+            },
+            "random": {
+              "transfer_final": 3.299277068435913e-06,
+              "scratch_final": 8.491626886097947e-07
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 8.573527640275666,
+          "random": 0.1093260823737776,
+          "curve_geometric": 18.687479034725275,
+          "curve_random": 2.058878751114114,
+          "ratio": 78.42161217413117,
+          "random_source_seed": 5555,
+          "random_target_seed": 15555,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.8473421903308918e-07,
+              "scratch_final": 1.5846812857489567e-06
+            },
+            "random": {
+              "transfer_final": 2.103789029206382e-06,
+              "scratch_final": 2.300099453123039e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 8.640411828228244,
+          "random": 1.2261495641171722,
+          "curve_geometric": 15.42341127287296,
+          "curve_random": 20.869403867379468,
+          "ratio": 7.046784568850426,
+          "random_source_seed": 5555,
+          "random_target_seed": 15556,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.378187105023244e-07,
+              "scratch_final": 2.055715640381095e-06
+            },
+            "random": {
+              "transfer_final": 8.665328010692974e-08,
+              "scratch_final": 1.0637249658884684e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 4.581770128533282,
+          "random": 0.03932738662411446,
+          "curve_geometric": 5.452309610431482,
+          "curve_random": 0.617557881687722,
+          "ratio": 116.50329478220499,
+          "random_source_seed": 5555,
+          "random_target_seed": 15557,
+          "losses": {
+            "geometric": {
+              "transfer_final": 4.4392882614374685e-07,
+              "scratch_final": 2.0344380118331173e-06
+            },
+            "random": {
+              "transfer_final": 3.286158289483865e-06,
+              "scratch_final": 1.29239950297233e-07
+            }
+          }
+        }
+      }
+    },
+    "9999": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 1.761411958207606,
+          "random": 0.5294530357029102,
+          "curve_geometric": 7.761858071794842,
+          "curve_random": 0.9013888888611086,
+          "ratio": 3.32685212681129,
+          "random_source_seed": 9999,
+          "random_target_seed": 19999,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.4247158333091647e-06,
+              "scratch_final": 2.5096876470342977e-06
+            },
+            "random": {
+              "transfer_final": 1.5158132555370685e-05,
+              "scratch_final": 8.025572242331691e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 7.148275613735376,
+          "random": 0.0011683413887497516,
+          "curve_geometric": 13.598928797232949,
+          "curve_random": 0.016661263326316428,
+          "ratio": 6118.310170928521,
+          "random_source_seed": 9999,
+          "random_target_seed": 20000,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.1090638711029897e-06,
+              "scratch_final": 1.5076884665177204e-05
+            },
+            "random": {
+              "transfer_final": 0.00454589631408453,
+              "scratch_final": 5.311158929544035e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 0.5259482159666502,
+          "random": 0.0009959892407032384,
+          "curve_geometric": 1.2688415179320114,
+          "curve_random": 0.008309798834453054,
+          "ratio": 528.0661092168856,
+          "random_source_seed": 9999,
+          "random_target_seed": 20001,
+          "losses": {
+            "geometric": {
+              "transfer_final": 6.382118499459466e-06,
+              "scratch_final": 3.3567164337000577e-06
+            },
+            "random": {
+              "transfer_final": 0.0032506496645510197,
+              "scratch_final": 3.237612190787331e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 49.47875408719278,
+          "random": 0.41396437405120257,
+          "curve_geometric": 107.22115254141798,
+          "curve_random": 2.3091160660672796,
+          "ratio": 119.52418414904568,
+          "random_source_seed": 9999,
+          "random_target_seed": 19999,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.4695242473171675e-07,
+              "scratch_final": 1.2223846169945318e-05
+            },
+            "random": {
+              "transfer_final": 6.688670055154944e-06,
+              "scratch_final": 2.768912509054644e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 15.743143309392035,
+          "random": 0.0010637309408998233,
+          "curve_geometric": 28.832819259579075,
+          "curve_random": 0.010915028094003307,
+          "ratio": 14799.928463190014,
+          "random_source_seed": 9999,
+          "random_target_seed": 20000,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.773770688691002e-07,
+              "scratch_final": 4.368361260276288e-06
+            },
+            "random": {
+              "transfer_final": 0.0008657785947434604,
+              "scratch_final": 9.209555855704821e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 8.498438102355513,
+          "random": 0.00034049235125003597,
+          "curve_geometric": 13.188152388956816,
+          "curve_random": 0.0024205662160028864,
+          "ratio": 24959.255546358065,
+          "random_source_seed": 9999,
+          "random_target_seed": 20001,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.4700087780947797e-07,
+              "scratch_final": 2.949815325337113e-06
+            },
+            "random": {
+              "transfer_final": 0.0007681325078010559,
+              "scratch_final": 2.6154327770200325e-07
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 6.431467815293284,
+          "random": 1.0724556775897567,
+          "curve_geometric": 32.63783876486126,
+          "curve_random": 5.043303523063736,
+          "ratio": 5.996954418804242,
+          "random_source_seed": 9999,
+          "random_target_seed": 19999,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.261304163335808e-07,
+              "scratch_final": 8.118468599604967e-07
+            },
+            "random": {
+              "transfer_final": 1.372926021758758e-06,
+              "scratch_final": 1.4725095525136567e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 52.74161894337844,
+          "random": 0.000874451059598824,
+          "curve_geometric": 73.62213225324696,
+          "curve_random": 0.011712004472603644,
+          "ratio": 60313.96764065698,
+          "random_source_seed": 9999,
+          "random_target_seed": 20000,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.2750497546676343e-07,
+              "scratch_final": 6.730092991347192e-06
+            },
+            "random": {
+              "transfer_final": 0.00029453952447511256,
+              "scratch_final": 2.575604867161019e-07
+            }
+          }
+        },
+        "both": {
+          "geometric": 11.332341833681673,
+          "random": 0.009145441046291721,
+          "curve_geometric": 15.999967202740752,
+          "curve_random": 0.0060786644785901355,
+          "ratio": 1239.1246799807675,
+          "random_source_seed": 9999,
+          "random_target_seed": 20001,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.8243981969590095e-07,
+              "scratch_final": 2.0686036350525683e-06
+            },
+            "random": {
+              "transfer_final": 0.00025962735526263714,
+              "scratch_final": 2.374407586103189e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 479.4513563927603,
+          "random": 1.4618735523537094,
+          "curve_geometric": 17.351610930765105,
+          "curve_random": 3.7893006022214055,
+          "ratio": 327.97047021475703,
+          "random_source_seed": 9999,
+          "random_target_seed": 19999,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.9836753040181065e-07,
+              "scratch_final": 9.515552665106952e-05
+            },
+            "random": {
+              "transfer_final": 1.4079408856559894e-06,
+              "scratch_final": 2.0583777313731844e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 3.3169628714768673,
+          "random": 0.0001120827458869563,
+          "curve_geometric": 7.280601565080109,
+          "curve_random": 0.0012479757303197018,
+          "ratio": 29593.84948899554,
+          "random_source_seed": 9999,
+          "random_target_seed": 20000,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.545957613619976e-07,
+              "scratch_final": 8.448163839602785e-07
+            },
+            "random": {
+              "transfer_final": 0.0003952622937504202,
+              "scratch_final": 4.430209443739841e-08
+            }
+          }
+        },
+        "both": {
+          "geometric": 2.611465870812518,
+          "random": 0.000542732041789622,
+          "curve_geometric": 6.600914925136545,
+          "curve_random": 0.00946744315364818,
+          "ratio": 4811.70299256902,
+          "random_source_seed": 9999,
+          "random_target_seed": 20001,
+          "losses": {
+            "geometric": {
+              "transfer_final": 5.760339831795136e-07,
+              "scratch_final": 1.5045542340885731e-06
+            },
+            "random": {
+              "transfer_final": 0.0003610867424868047,
+              "scratch_final": 1.9597339928623114e-07
+            }
+          }
+        }
+      }
+    },
+    "31415": {
+      "ReLU depth=2": {
+        "dx_only": {
+          "geometric": 8.215555893458085,
+          "random": 0.0045579150797981855,
+          "curve_geometric": 30.261858598095586,
+          "curve_random": 0.014107034329572006,
+          "ratio": 1802.481083867351,
+          "random_source_seed": 31415,
+          "random_target_seed": 41415,
+          "losses": {
+            "geometric": {
+              "transfer_final": 6.488044732577691e-07,
+              "scratch_final": 5.331110969564179e-06
+            },
+            "random": {
+              "transfer_final": 0.001211003283970058,
+              "scratch_final": 5.51965058548376e-06
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 22.610405956183065,
+          "random": 0.0018531130268134074,
+          "curve_geometric": 53.37758934007139,
+          "curve_random": 0.008253375535402958,
+          "ratio": 12201.309045316444,
+          "random_source_seed": 31415,
+          "random_target_seed": 41416,
+          "losses": {
+            "geometric": {
+              "transfer_final": 9.058896921487758e-07,
+              "scratch_final": 2.048479473160114e-05
+            },
+            "random": {
+              "transfer_final": 0.0019542742520570755,
+              "scratch_final": 3.621491259764298e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 1.507265150230499,
+          "random": 0.0008892192239301833,
+          "curve_geometric": 2.6461833575910028,
+          "curve_random": 0.010365596770521339,
+          "ratio": 1695.043179638369,
+          "random_source_seed": 31415,
+          "random_target_seed": 41417,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.06854531118006e-06,
+              "scratch_final": 4.625262135959929e-06
+            },
+            "random": {
+              "transfer_final": 0.005156384315341711,
+              "scratch_final": 4.585156148095848e-06
+            }
+          }
+        }
+      },
+      "ReLU depth=3": {
+        "dx_only": {
+          "geometric": 36.57836961640304,
+          "random": 0.2702716599243607,
+          "curve_geometric": 66.04705421374766,
+          "curve_random": 0.05145109739687157,
+          "ratio": 135.33927165395764,
+          "random_source_seed": 31415,
+          "random_target_seed": 41415,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.2316381748387357e-07,
+              "scratch_final": 1.182446339953458e-05
+            },
+            "random": {
+              "transfer_final": 7.957154593896121e-05,
+              "scratch_final": 2.1505960830836557e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 24.949421846594714,
+          "random": 0.06119116016827053,
+          "curve_geometric": 40.43700130033111,
+          "curve_random": 0.057219047678857486,
+          "ratio": 407.729184039214,
+          "random_source_seed": 31415,
+          "random_target_seed": 41416,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.435668247675494e-07,
+              "scratch_final": 8.574288585805334e-06
+            },
+            "random": {
+              "transfer_final": 0.0001646002783672884,
+              "scratch_final": 1.0072088116430677e-05
+            }
+          }
+        },
+        "both": {
+          "geometric": 6.729216599830314,
+          "random": 0.0011345358980321364,
+          "curve_geometric": 10.8426610690464,
+          "curve_random": 0.006226179659211987,
+          "ratio": 5931.249966067366,
+          "random_source_seed": 31415,
+          "random_target_seed": 41417,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.7895759419370734e-07,
+              "scratch_final": 2.5507606551400386e-06
+            },
+            "random": {
+              "transfer_final": 0.0007057881448417902,
+              "scratch_final": 8.007421001821058e-07
+            }
+          }
+        }
+      },
+      "ReLU depth=4": {
+        "dx_only": {
+          "geometric": 645.1251667265772,
+          "random": 1.9303770139433494,
+          "curve_geometric": 38.99904338511344,
+          "curve_random": 0.06308134526400432,
+          "ratio": 334.196461123055,
+          "random_source_seed": 31415,
+          "random_target_seed": 41415,
+          "losses": {
+            "geometric": {
+              "transfer_final": 1.785741829962717e-07,
+              "scratch_final": 0.00011526721209520474
+            },
+            "random": {
+              "transfer_final": 3.400215064175427e-05,
+              "scratch_final": 6.563716306118295e-05
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 4.744467365394853,
+          "random": 0.06014752165066012,
+          "curve_geometric": 25.953879323833174,
+          "curve_random": 0.07211764486959767,
+          "ratio": 78.88051290064637,
+          "random_source_seed": 31415,
+          "random_target_seed": 41416,
+          "losses": {
+            "geometric": {
+              "transfer_final": 2.62547587226436e-07,
+              "scratch_final": 1.2461229061955237e-06
+            },
+            "random": {
+              "transfer_final": 5.4020660172682256e-05,
+              "scratch_final": 3.249214842071524e-06
+            }
+          }
+        },
+        "both": {
+          "geometric": 2.1670533778218224,
+          "random": 0.0007246453529441076,
+          "curve_geometric": 6.76564515988881,
+          "curve_random": 0.0025971940102704153,
+          "ratio": 2990.501588076574,
+          "random_source_seed": 31415,
+          "random_target_seed": 41417,
+          "losses": {
+            "geometric": {
+              "transfer_final": 3.5824569977194187e-07,
+              "scratch_final": 7.765542591187113e-07
+            },
+            "random": {
+              "transfer_final": 0.00043538762838579714,
+              "scratch_final": 3.1550169410365925e-07
+            }
+          }
+        }
+      },
+      "ReLU depth=5": {
+        "dx_only": {
+          "geometric": 15.94778660701926,
+          "random": 0.0478718803760214,
+          "curve_geometric": 48.63327628991687,
+          "curve_random": 0.1119094453186944,
+          "ratio": 333.13474316112075,
+          "random_source_seed": 31415,
+          "random_target_seed": 41415,
+          "losses": {
+            "geometric": {
+              "transfer_final": 8.020883512926957e-08,
+              "scratch_final": 1.2807481652998831e-06
+            },
+            "random": {
+              "transfer_final": 1.0006214324675966e-05,
+              "scratch_final": 4.790210823557572e-07
+            }
+          }
+        },
+        "dy_only": {
+          "geometric": 27.59326818770051,
+          "random": 0.002919247579890275,
+          "curve_geometric": 41.44556859881875,
+          "curve_random": 0.05848281661051241,
+          "ratio": 9452.184676819767,
+          "random_source_seed": 31415,
+          "random_target_seed": 41416,
+          "losses": {
+            "geometric": {
+              "transfer_final": 7.927556566755811e-08,
+              "scratch_final": 2.1902312710153637e-06
+            },
+            "random": {
+              "transfer_final": 1.990816781471949e-05,
+              "scratch_final": 5.811716263792732e-08
+            }
+          }
+        },
+        "both": {
+          "geometric": 5.824405064330111,
+          "random": 0.017822591645620146,
+          "curve_geometric": 7.081277091267955,
+          "curve_random": 0.010148620706933219,
+          "ratio": 326.79899463900597,
+          "random_source_seed": 31415,
+          "random_target_seed": 41417,
+          "losses": {
+            "geometric": {
+              "transfer_final": 9.54545882336788e-08,
+              "scratch_final": 5.565486276282172e-07
+            },
+            "random": {
+              "transfer_final": 0.00031900848262012005,
+              "scratch_final": 5.6855596994864754e-06
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "ReLU depth=2": {
+      "dx_only": {
+        "geometric": {
+          "mean": 20.029182297009964,
+          "std": 16.404679274955143,
+          "ci95": [
+            11.276387449039781,
+            30.393018368580783
+          ],
+          "n": 10,
+          "values": [
+            13.842373872017335,
+            11.117575407724104,
+            4.472562734450036,
+            27.11556836527142,
+            25.1322230261567,
+            54.47515956370585,
+            16.429723353504308,
+            37.72966879560419,
+            1.761411958207606,
+            8.215555893458085
+          ]
+        },
+        "random": {
+          "mean": 2.922512685974764,
+          "std": 8.97969814579808,
+          "ci95": [
+            0.010301041188022612,
+            8.632906881762212
+          ],
+          "n": 10,
+          "values": [
+            0.0020526033325378155,
+            0.009717961800227505,
+            0.009436789996036001,
+            0.00865953914659815,
+            0.019401511930478826,
+            0.0009494254445686547,
+            28.474849599293094,
+            0.16604847802138908,
+            0.5294530357029102,
+            0.0045579150797981855
+          ]
+        },
+        "curve_geometric": {
+          "mean": 40.253270595141046,
+          "std": 39.84511762034509,
+          "ci95": [
+            22.07468178094785,
+            67.34327669860873
+          ],
+          "n": 10,
+          "values": [
+            28.670900917661278,
+            17.560625850800893,
+            22.42077173958777,
+            45.52641111233943,
+            31.976083017140365,
+            146.58090752098687,
+            54.93993677961953,
+            16.833352343383922,
+            7.761858071794842,
+            30.261858598095586
+          ]
+        },
+        "curve_random": {
+          "mean": 7.300909270764171,
+          "std": 22.52423505668213,
+          "ci95": [
+            0.0426861838212874,
+            21.609908962414032
+          ],
+          "n": 10,
+          "values": [
+            0.0050342369828663015,
+            0.026691828532604638,
+            0.0196475300602868,
+            0.02478458427926134,
+            0.10122369053773227,
+            0.011418459207789597,
+            71.40044862189794,
+            0.5043478329525545,
+            0.9013888888611086,
+            0.014107034329572006
+          ]
+        },
+        "ratio": {
+          "mean": 7219.902928976326,
+          "std": 17740.85850106332,
+          "ci95": [
+            760.2237693893014,
+            18787.718309751857
+          ],
+          "n": 10,
+          "values": [
+            6743.813077864135,
+            1144.0233581759394,
+            473.9495833788622,
+            3131.2945865940405,
+            1295.3744526032408,
+            57376.9684998892,
+            0.5769906982706061,
+            227.2208045654117,
+            3.32685212681129,
+            1802.481083867351
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 50.0,
+          "p": 0.009765625
+        }
+      },
+      "dy_only": {
+        "geometric": {
+          "mean": 8.20655721250533,
+          "std": 8.562280606362776,
+          "ci95": [
+            3.5452247297342323,
+            13.588951731325626
+          ],
+          "n": 10,
+          "values": [
+            11.66521471276132,
+            7.261294470225046,
+            1.9672878883967275,
+            3.4748426237515293,
+            1.105041458581613,
+            23.61812468538715,
+            2.6094540276878946,
+            0.6056306883435734,
+            7.148275613735376,
+            22.610405956183065
+          ]
+        },
+        "random": {
+          "mean": 0.24192666893838172,
+          "std": 0.6556015624527891,
+          "ci95": [
+            0.007754705083332947,
+            0.6619807031300953
+          ],
+          "n": 10,
+          "values": [
+            0.012240749252351375,
+            0.00036645246092345974,
+            0.027344373648076386,
+            0.24355270123621237,
+            0.0005529483011296737,
+            0.013057957571245777,
+            0.023259448339405867,
+            2.0958706041589092,
+            0.0011683413887497516,
+            0.0018531130268134074
+          ]
+        },
+        "curve_geometric": {
+          "mean": 16.70267284133218,
+          "std": 14.573647464812908,
+          "ci95": [
+            9.617866343632246,
+            26.449942453181627
+          ],
+          "n": 10,
+          "values": [
+            12.890623885849083,
+            20.02188574092669,
+            7.087136907817007,
+            10.344378200097065,
+            6.217569258462141,
+            27.074344746589293,
+            12.481797594171512,
+            3.932473942104667,
+            13.598928797232949,
+            53.37758934007139
+          ]
+        },
+        "curve_random": {
+          "mean": 0.6793586337161581,
+          "std": 1.975794883995522,
+          "ci95": [
+            0.023635290009787233,
+            1.9417874725960331
+          ],
+          "n": 10,
+          "values": [
+            0.015142316147558897,
+            0.004607748701770924,
+            0.03110693745167886,
+            0.25711955838292677,
+            0.008106254858719516,
+            0.07816544689667285,
+            0.07604767689016581,
+            6.2983757589703675,
+            0.016661263326316428,
+            0.008253375535402958
+          ]
+        },
+        "ratio": {
+          "mean": 4309.356052772016,
+          "std": 6678.571001149441,
+          "ci95": [
+            883.7517642249385,
+            8700.067136929414
+          ],
+          "n": 10,
+          "values": [
+            952.9820746244186,
+            19815.100901264268,
+            71.94488732934035,
+            14.267313007358856,
+            1998.453122070727,
+            1808.7150594304153,
+            112.1889899705012,
+            0.28896377816116264,
+            6118.310170928521,
+            12201.309045316444
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 53.0,
+          "p": 0.0029296875
+        }
+      },
+      "both": {
+        "geometric": {
+          "mean": 2.929255573090884,
+          "std": 2.3149289693239967,
+          "ci95": [
+            1.7291073643072759,
+            4.444882023081147
+          ],
+          "n": 10,
+          "values": [
+            8.458955805563152,
+            4.093049150477585,
+            1.432902579624511,
+            1.7318858442113592,
+            1.0058932823915072,
+            3.619996984368694,
+            3.2449387070962374,
+            3.6717200109786456,
+            0.5259482159666502,
+            1.507265150230499
+          ]
+        },
+        "random": {
+          "mean": 0.7066484384965604,
+          "std": 1.4152352753296686,
+          "ci95": [
+            0.025554286622212114,
+            1.6799038871281085
+          ],
+          "n": 10,
+          "values": [
+            3.039175371391113,
+            3.7074766616648147,
+            0.02269291098309005,
+            0.020888884613874337,
+            0.0011897676554198466,
+            0.14877724940295742,
+            0.004141745454075052,
+            0.12025658533562657,
+            0.0009959892407032384,
+            0.0008892192239301833
+          ]
+        },
+        "curve_geometric": {
+          "mean": 4.781077071396133,
+          "std": 4.030909375242828,
+          "ci95": [
+            2.897635708348669,
+            7.49451128296259
+          ],
+          "n": 10,
+          "values": [
+            15.509826015175797,
+            2.7763077498851856,
+            4.3088110536684425,
+            4.22126386768045,
+            1.917496317808276,
+            5.777079078383189,
+            4.207140521259038,
+            5.177821234577936,
+            1.2688415179320114,
+            2.6461833575910028
+          ]
+        },
+        "curve_random": {
+          "mean": 0.4350467894719623,
+          "std": 0.9797729206765107,
+          "ci95": [
+            0.06042542901896143,
+            1.0857130066514478
+          ],
+          "n": 10,
+          "values": [
+            3.18874007652009,
+            0.4466418554079732,
+            0.0571037657308564,
+            0.07268991177451822,
+            0.003665211844101599,
+            0.24110471303467876,
+            0.009198665675938104,
+            0.31264829912649145,
+            0.008309798834453054,
+            0.010365596770521339
+          ]
+        },
+        "ratio": {
+          "mean": 405.6838016623932,
+          "std": 562.4593630769433,
+          "ci95": [
+            109.81814280330676,
+            767.693445305385
+          ],
+          "n": 10,
+          "values": [
+            2.783306249751862,
+            1.1039986286870467,
+            63.14318045745391,
+            82.90944528316753,
+            845.4534742677964,
+            24.331656865969517,
+            783.471283962278,
+            30.532382053572608,
+            528.0661092168856,
+            1695.043179638369
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 55.0,
+          "p": 0.0009765625
+        }
+      },
+      "macro_geometric": {
+        "mean": 10.38833169420206,
+        "std": 6.9101334570285475,
+        "ci95": [
+          6.885881382200366,
+          14.929822114684379
+        ],
+        "n": 10,
+        "values": [
+          11.32218146344727,
+          7.490639676142244,
+          2.624251067490425,
+          10.774098944411437,
+          9.081052589043274,
+          27.2377604111539,
+          7.428038696096148,
+          14.002339831642137,
+          3.1452119293032106,
+          10.777742333290549
+        ]
+      },
+      "macro_random": {
+        "mean": 1.2903625978032356,
+        "std": 2.9223099339695398,
+        "ci95": [
+          0.16901282201643442,
+          3.206925440663354
+        ],
+        "n": 10,
+        "values": [
+          1.0178229079920007,
+          1.2391870253086552,
+          0.019824691542400814,
+          0.09103370833222829,
+          0.007048075962342783,
+          0.05426154413959061,
+          9.50075026436219,
+          0.7940585558386416,
+          0.1772057887774544,
+          0.002433415776847259
+        ]
+      },
+      "macro_ratio": {
+        "mean": 3978.314261136912,
+        "std": 5982.981351680929,
+        "ci95": [
+          1211.9645089236164,
+          8005.933779675042
+        ],
+        "n": 10,
+        "values": [
+          2566.526152912769,
+          6986.742752689632,
+          203.01255038855217,
+          1076.1571149615222,
+          1379.7603496472548,
+          19736.671738728528,
+          298.7457548770166,
+          86.01405013238183,
+          2216.567710757406,
+          5232.944436274055
+        ]
+      },
+      "macro_curve_geometric": {
+        "mean": 20.579006835956456,
+        "std": 15.35262327120655,
+        "ci95": [
+          13.197264409860065,
+          30.909168079201194
+        ],
+        "n": 10,
+        "values": [
+          19.02378360622872,
+          13.452939780537589,
+          11.27223990035774,
+          20.030684393372315,
+          13.37038286447026,
+          59.81077711531979,
+          23.876291631683358,
+          8.647882506688843,
+          7.5432094623199335,
+          28.761877098585988
+        ]
+      },
+      "macro_curve_random": {
+        "mean": 2.8051048979840973,
+        "std": 7.423937067890264,
+        "ci95": [
+          0.14586395676337813,
+          7.636244281156855
+        ],
+        "n": 10,
+        "values": [
+          1.0696388765501716,
+          0.15931381088078292,
+          0.03595274441427402,
+          0.11819801814556878,
+          0.037665052413517794,
+          0.11022953971304707,
+          23.82856498815468,
+          2.3717906303498046,
+          0.308786650340626,
+          0.010908668878498768
+        ]
+      }
+    },
+    "ReLU depth=3": {
+      "dx_only": {
+        "geometric": {
+          "mean": 38.55124280259788,
+          "std": 56.30735137963359,
+          "ci95": [
+            14.743392411683075,
+            76.8005721935387
+          ],
+          "n": 10,
+          "values": [
+            192.79939219946016,
+            8.73724654041107,
+            16.315082253402537,
+            34.665622356463,
+            27.62968042354144,
+            7.433296624529184,
+            7.599750731863208,
+            4.275233192712408,
+            49.47875408719278,
+            36.57836961640304
+          ]
+        },
+        "random": {
+          "mean": 6.863312499815896,
+          "std": 21.065892178637853,
+          "ci95": [
+            0.08717915546991208,
+            20.240760966142652
+          ],
+          "n": 10,
+          "values": [
+            0.09578120466304142,
+            0.009620102286979685,
+            0.032017540700513984,
+            0.16157018356472322,
+            0.0015671502785678398,
+            0.0017124398432038462,
+            66.81333492922259,
+            0.8332854136237692,
+            0.41396437405120257,
+            0.2702716599243607
+          ]
+        },
+        "curve_geometric": {
+          "mean": 52.909101601763915,
+          "std": 27.508334614452643,
+          "ci95": [
+            37.95981283307679,
+            69.69342227257397
+          ],
+          "n": 10,
+          "values": [
+            68.30241000204786,
+            39.420496351249675,
+            43.659042046341064,
+            43.90001971019181,
+            80.64418023870245,
+            23.354339033855503,
+            39.35207228067589,
+            17.190249599409295,
+            107.22115254141798,
+            66.04705421374766
+          ]
+        },
+        "curve_random": {
+          "mean": 3.5751832878815173,
+          "std": 8.68418289700475,
+          "ci95": [
+            0.05768362008063449,
+            9.348548057350209
+          ],
+          "n": 10,
+          "values": [
+            0.018622755110891377,
+            0.02647136025898605,
+            0.007074382710886275,
+            0.14845644469188138,
+            0.011126633711876452,
+            0.014335919813296568,
+            27.790443389472646,
+            5.37473482958056,
+            2.3091160660672796,
+            0.05145109739687157
+          ]
+        },
+        "ratio": {
+          "mean": 2587.6658204988494,
+          "std": 5456.213997600409,
+          "ci95": [
+            342.9506622969998,
+            6170.850692924166
+          ],
+          "n": 10,
+          "values": [
+            2012.9146702261426,
+            908.228019718011,
+            509.5670012589045,
+            214.55457665628555,
+            17630.52276373833,
+            4340.763396713373,
+            0.11374601701744841,
+            5.130574857427699,
+            119.52418414904568,
+            135.33927165395764
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 46.0,
+          "p": 0.0322265625
+        }
+      },
+      "dy_only": {
+        "geometric": {
+          "mean": 32.5296413855727,
+          "std": 73.02587769060234,
+          "ci95": [
+            6.24321869668087,
+            79.76148402005106
+          ],
+          "n": 10,
+          "values": [
+            15.962225120670691,
+            4.755387670634573,
+            5.772549848724643,
+            3.214265172917121,
+            239.264812107374,
+            11.26491293687892,
+            2.9938334452868305,
+            1.375862397253486,
+            15.743143309392035,
+            24.949421846594714
+          ]
+        },
+        "random": {
+          "mean": 3.169484205965071,
+          "std": 9.239307377719374,
+          "ci95": [
+            0.027065396985080106,
+            9.058969137943778
+          ],
+          "n": 10,
+          "values": [
+            0.007700590076959845,
+            0.0008417461106503288,
+            0.008442089222923652,
+            0.756305948588109,
+            0.0018554970510992993,
+            1.3898911176342592,
+            0.03575522871093709,
+            29.431794951146603,
+            0.0010637309408998233,
+            0.06119116016827053
+          ]
+        },
+        "curve_geometric": {
+          "mean": 20.846688584252224,
+          "std": 11.550301232886204,
+          "ci95": [
+            14.425161133813203,
+            27.776037173407108
+          ],
+          "n": 10,
+          "values": [
+            26.315288912769542,
+            13.65527174094278,
+            12.047227665407167,
+            9.548686225609229,
+            36.2511743113967,
+            19.566268843452644,
+            14.771779912485231,
+            7.041367670548754,
+            28.832819259579075,
+            40.43700130033111
+          ]
+        },
+        "curve_random": {
+          "mean": 5.2686647024523925,
+          "std": 16.385042607543486,
+          "ci95": [
+            0.027523834582711657,
+            15.659328055977937
+          ],
+          "n": 10,
+          "values": [
+            0.0049347332178059965,
+            0.006058943110950928,
+            0.027568825207554874,
+            0.4553591157229449,
+            0.008135176376696229,
+            0.033935819705434335,
+            0.18291893630866216,
+            51.89960139910102,
+            0.010915028094003307,
+            0.057219047678857486
+          ]
+        },
+        "ratio": {
+          "mean": 15265.902877894016,
+          "std": 40212.354888644215,
+          "ci95": [
+            645.3708117987395,
+            41544.101987758244
+          ],
+          "n": 10,
+          "values": [
+            2072.8573724686257,
+            5649.431634459731,
+            683.7821335353394,
+            4.2499535783006825,
+            128949.1670551045,
+            8.104888788153778,
+            83.73134629112074,
+            0.04674748514430006,
+            14799.928463190014,
+            407.729184039214
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 46.0,
+          "p": 0.0322265625
+        }
+      },
+      "both": {
+        "geometric": {
+          "mean": 6.547155743603807,
+          "std": 5.62809724679607,
+          "ci95": [
+            3.570818519710864,
+            10.015941081101523
+          ],
+          "n": 10,
+          "values": [
+            14.130307632554176,
+            3.886291996756694,
+            0.7041272357152781,
+            4.952408317999822,
+            5.199001310266491,
+            2.0118886528732474,
+            1.3746621160370267,
+            17.98521547164951,
+            8.498438102355513,
+            6.729216599830314
+          ]
+        },
+        "random": {
+          "mean": 0.488303590891093,
+          "std": 1.0207334112625361,
+          "ci95": [
+            0.05191568527400741,
+            1.192948452850888
+          ],
+          "n": 10,
+          "values": [
+            0.664027181059517,
+            3.284227943519022,
+            0.01954192378863238,
+            0.04527685710329409,
+            0.01046619126250126,
+            0.13204746627033712,
+            0.008803816755996488,
+            0.7171695009023482,
+            0.00034049235125003597,
+            0.0011345358980321364
+          ]
+        },
+        "curve_geometric": {
+          "mean": 6.680641323156712,
+          "std": 3.6555489393079634,
+          "ci95": [
+            4.673488148100397,
+            8.869102139026554
+          ],
+          "n": 10,
+          "values": [
+            5.173533265469026,
+            4.948834540858884,
+            2.4961470762124462,
+            3.816766664070268,
+            10.603980726723405,
+            7.37289636098,
+            4.973527118010423,
+            3.3899140212394565,
+            13.188152388956816,
+            10.8426610690464
+          ]
+        },
+        "curve_random": {
+          "mean": 1.7785956299344228,
+          "std": 4.491267797815448,
+          "ci95": [
+            0.12923278212205108,
+            4.733611341424133
+          ],
+          "n": 10,
+          "values": [
+            1.4781959224629972,
+            14.464826323265696,
+            0.03695742631298421,
+            0.006830646889246838,
+            0.011523793424945519,
+            0.5660836251594844,
+            0.01334203621608114,
+            1.1995497797375767,
+            0.0024205662160028864,
+            0.006226179659211987
+          ]
+        },
+        "ratio": {
+          "mean": 3175.1581198343256,
+          "std": 7871.2810219606845,
+          "ci95": [
+            67.68261394448838,
+            8187.512060181945
+          ],
+          "n": 10,
+          "values": [
+            21.279712688688416,
+            1.1833198132021963,
+            36.031623074986584,
+            109.38056711320309,
+            496.7424280902895,
+            15.236101897106858,
+            156.14387924263914,
+            25.07805399771263,
+            24959.255546358065,
+            5931.249966067366
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 55.0,
+          "p": 0.0009765625
+        }
+      },
+      "macro_geometric": {
+        "mean": 25.876013310591464,
+        "std": 30.899115014790475,
+        "ci95": [
+          10.172599664822023,
+          46.02274955578335
+        ],
+        "n": 10,
+        "values": [
+          74.29730831756167,
+          5.792975402600779,
+          7.597253112614152,
+          14.277431949126646,
+          90.69783128039398,
+          6.903366071427118,
+          3.989415431062355,
+          7.8787703538718015,
+          24.573445166313444,
+          22.75233602094269
+        ]
+      },
+      "macro_random": {
+        "mean": 3.50703343222402,
+        "std": 7.318100720915351,
+        "ci95": [
+          0.22532379666629415,
+          8.032604965048472
+        ],
+        "n": 10,
+        "values": [
+          0.25583632526650607,
+          1.098229930638884,
+          0.020000517904023338,
+          0.32105099641870877,
+          0.004629612864056133,
+          0.5078836745826,
+          22.285964658229844,
+          10.327416621890906,
+          0.1384561991144508,
+          0.11086578533022112
+        ]
+      },
+      "macro_ratio": {
+        "mean": 7009.575606075729,
+        "std": 15284.237368851049,
+        "ci95": [
+          754.7762133924429,
+          16944.319123287434
+        ],
+        "n": 10,
+        "values": [
+          1369.0172517944854,
+          2186.280991330315,
+          409.7935859564102,
+          109.39503244926311,
+          49025.47741564437,
+          1454.7014624662113,
+          79.99632385025912,
+          10.085125446761543,
+          13292.902731232374,
+          2158.106140586846
+        ]
+      },
+      "macro_curve_geometric": {
+        "mean": 26.81214383639095,
+        "std": 13.320151547609917,
+        "ci95": [
+          19.440009051434863,
+          34.77822489843816
+        ],
+        "n": 10,
+        "values": [
+          33.26374406009548,
+          19.341534211017112,
+          19.400805595986892,
+          19.08849086662377,
+          42.499778425607516,
+          16.764501412762716,
+          19.69912643705718,
+          9.207177097065836,
+          49.74737472998462,
+          39.10890552770839
+        ]
+      },
+      "macro_curve_random": {
+        "mean": 3.540814540089444,
+        "std": 6.375764173390002,
+        "ci95": [
+          0.42077496911116813,
+          7.793993845399343
+        ],
+        "n": 10,
+        "values": [
+          0.5005844702638982,
+          4.832452208878544,
+          0.023866878077141787,
+          0.20354873576802437,
+          0.010261867837839401,
+          0.2047851215594051,
+          9.32890145399913,
+          19.491295336139718,
+          0.7741505534590952,
+          0.038298774911647016
+        ]
+      }
+    },
+    "ReLU depth=4": {
+      "dx_only": {
+        "geometric": {
+          "mean": 73.45449378520112,
+          "std": 200.97515738541097,
+          "ci95": [
+            7.088422988642969,
+            201.86089375608884
+          ],
+          "n": 10,
+          "values": [
+            2.4706374120134185,
+            5.675898699138602,
+            7.249673602784903,
+            26.68204736951511,
+            13.013582880192535,
+            7.6557142879532,
+            7.744404342138729,
+            12.496344716404264,
+            6.431467815293284,
+            645.1251667265772
+          ]
+        },
+        "random": {
+          "mean": 2.2633163881594514,
+          "std": 4.980346194700881,
+          "ci95": [
+            0.2720517479976098,
+            5.562518554945889
+          ],
+          "n": 10,
+          "values": [
+            0.0016070735786997332,
+            0.06949418210510101,
+            0.010442461604194443,
+            0.41047321247872176,
+            0.0008042579292945921,
+            0.001829050370179472,
+            16.13760272575478,
+            2.998078226240436,
+            1.0724556775897567,
+            1.9303770139433494
+          ]
+        },
+        "curve_geometric": {
+          "mean": 37.386781507207765,
+          "std": 14.673187448691076,
+          "ci95": [
+            29.36490211280531,
+            46.61484439243135
+          ],
+          "n": 10,
+          "values": [
+            17.825137764960715,
+            28.053611851026066,
+            37.33817776941753,
+            60.10082102635157,
+            65.56956368093162,
+            34.07866575517183,
+            30.46997597746643,
+            28.794979096777148,
+            32.63783876486126,
+            38.99904338511344
+          ]
+        },
+        "curve_random": {
+          "mean": 10.331900986384856,
+          "std": 30.271615624418825,
+          "ci95": [
+            0.11227523225204229,
+            29.737707254359897
+          ],
+          "n": 10,
+          "values": [
+            0.0030411054771016625,
+            0.09447418910374919,
+            0.030409779785453887,
+            0.3039467892351553,
+            0.011495850566168508,
+            0.011883496214152767,
+            96.37092163559818,
+            1.3864521495408377,
+            5.043303523063736,
+            0.06308134526400432
+          ]
+        },
+        "ratio": {
+          "mean": 2308.9597793810144,
+          "std": 5044.189526827905,
+          "ci95": [
+            221.46486124605073,
+            5602.190717657775
+          ],
+          "n": 10,
+          "values": [
+            1537.3516751343882,
+            81.67444409068793,
+            694.249479495138,
+            65.00313918633107,
+            16180.855404833992,
+            4185.62221916271,
+            0.4798980662555952,
+            4.16811829878694,
+            5.996954418804242,
+            334.196461123055
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 49.0,
+          "p": 0.013671875
+        }
+      },
+      "dy_only": {
+        "geometric": {
+          "mean": 19.717308221241062,
+          "std": 26.48603071830441,
+          "ci95": [
+            6.75131537560014,
+            37.63787266347162
+          ],
+          "n": 10,
+          "values": [
+            82.61340637190135,
+            8.541963165950625,
+            5.24858164621746,
+            6.92142028256037,
+            5.390340806305393,
+            8.978921736931465,
+            4.987021731924864,
+            17.005340161845755,
+            52.74161894337844,
+            4.744467365394853
+          ]
+        },
+        "random": {
+          "mean": 3.1310255751480964,
+          "std": 7.214427883714791,
+          "ci95": [
+            0.10631667876471747,
+            7.673957284147713
+          ],
+          "n": 10,
+          "values": [
+            0.5714745801413386,
+            0.004896175956893111,
+            0.23925393659775815,
+            0.35434422503794455,
+            0.0004202268882412081,
+            0.006766249522934483,
+            22.57881439937831,
+            7.493263985247285,
+            0.000874451059598824,
+            0.06014752165066012
+          ]
+        },
+        "curve_geometric": {
+          "mean": 26.974715871527216,
+          "std": 18.254961931892385,
+          "ci95": [
+            18.406742404084756,
+            38.77791385336471
+          ],
+          "n": 10,
+          "values": [
+            15.715595275826583,
+            22.922088733230456,
+            18.235758003256024,
+            21.522139614483713,
+            16.28232048104,
+            19.71285559303147,
+            13.675071413462852,
+            42.10531802386097,
+            73.62213225324696,
+            25.953879323833174
+          ]
+        },
+        "curve_random": {
+          "mean": 3.519565778552959,
+          "std": 10.183294561752533,
+          "ci95": [
+            0.0854276954831423,
+            10.040004028650458
+          ],
+          "n": 10,
+          "values": [
+            0.0039701250957407015,
+            0.017876927615832965,
+            0.353088545999097,
+            0.6657201432899202,
+            0.0035418448777872757,
+            0.015559990339789477,
+            1.585450960210561,
+            32.46661959875866,
+            0.011712004472603644,
+            0.07211764486959767
+          ]
+        },
+        "ratio": {
+          "mean": 7648.021823991972,
+          "std": 18921.540772457804,
+          "ci95": [
+            235.96909895316642,
+            19922.927644469306
+          ],
+          "n": 10,
+          "values": [
+            144.561821694699,
+            1744.6192838439238,
+            21.937284370989577,
+            19.533041013624235,
+            12827.212333186382,
+            1327.0160335937117,
+            0.22087172708413297,
+            2.2694169316734167,
+            60313.96764065698,
+            78.88051290064637
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 47.0,
+          "p": 0.0244140625
+        }
+      },
+      "both": {
+        "geometric": {
+          "mean": 14.441071887626185,
+          "std": 32.50635985949415,
+          "ci95": [
+            2.9732729479384603,
+            35.48266005984144
+          ],
+          "n": 10,
+          "values": [
+            2.203256701789315,
+            2.4122242295524776,
+            106.60058364793765,
+            5.922957947722232,
+            2.5611700602612433,
+            2.235759715538908,
+            3.772677706286234,
+            5.202693655670314,
+            11.332341833681673,
+            2.1670533778218224
+          ]
+        },
+        "random": {
+          "mean": 0.9642916188609071,
+          "std": 1.4414615807216518,
+          "ci95": [
+            0.22049211466353383,
+            1.8976138461049386
+          ],
+          "n": 10,
+          "values": [
+            4.139373599892436,
+            1.164633764782034,
+            0.07180990429967625,
+            0.0015737832359190864,
+            0.007663407958103916,
+            2.8538066668431896,
+            1.1368143652328968,
+            0.257370609965579,
+            0.009145441046291721,
+            0.0007246453529441076
+          ]
+        },
+        "curve_geometric": {
+          "mean": 8.118830004713704,
+          "std": 4.031038247038533,
+          "ci95": [
+            6.014559360393792,
+            10.644451850234137
+          ],
+          "n": 10,
+          "values": [
+            6.829454079509266,
+            6.492878130530618,
+            6.3808384149334945,
+            8.884860244439198,
+            6.537973601860839,
+            3.769464239134966,
+            4.88715196671956,
+            14.640067007379548,
+            15.999967202740752,
+            6.76564515988881
+          ]
+        },
+        "curve_random": {
+          "mean": 1.3697043433817444,
+          "std": 2.970474561369289,
+          "ci95": [
+            0.12079988469281022,
+            3.394917992341281
+          ],
+          "n": 10,
+          "values": [
+            9.479665962326067,
+            2.740128696109759,
+            0.135219688514276,
+            0.013107779784253858,
+            0.0054719432019206486,
+            0.595781349363594,
+            0.06791432302909751,
+            0.6510778329996143,
+            0.0060786644785901355,
+            0.0025971940102704153
+          ]
+        },
+        "ratio": {
+          "mean": 983.875283943176,
+          "std": 1385.5717718225371,
+          "ci95": [
+            248.48873619075977,
+            1845.3973585631022
+          ],
+          "n": 10,
+          "values": [
+            0.5322681436131643,
+            2.0712298597978673,
+            1484.4830185906537,
+            3763.51548052403,
+            334.2077103088426,
+            0.7834306862607855,
+            3.318640071179492,
+            20.214793190040805,
+            1239.1246799807675,
+            2990.501588076574
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 51.0,
+          "p": 0.0068359375
+        }
+      },
+      "macro_geometric": {
+        "mean": 35.87095796468945,
+        "std": 64.81049884935554,
+        "ci95": [
+          10.45673611158646,
+          78.8493268478199
+        ],
+        "n": 10,
+        "values": [
+          29.095766828568028,
+          5.543362031547235,
+          39.69961296564667,
+          13.17547519993257,
+          6.988364582253058,
+          6.290131913474524,
+          5.501367926783275,
+          11.568126177973445,
+          23.501809530784467,
+          217.34556248993127
+        ]
+      },
+      "macro_random": {
+        "mean": 2.119544527389485,
+        "std": 4.063167992554817,
+        "ci95": [
+          0.41444383977503674,
+          4.82336510007781
+        ],
+        "n": 10,
+        "values": [
+          1.5708184178708249,
+          0.4130080409480093,
+          0.10716876750054294,
+          0.25546374025086177,
+          0.002962630925213239,
+          0.9541339889121012,
+          13.284410496788661,
+          3.5829042738177663,
+          0.36082518989854906,
+          0.6637497269823179
+        ]
+      },
+      "macro_ratio": {
+        "mean": 3646.9522957720537,
+        "std": 6593.369274898073,
+        "ci95": [
+          628.3524646820572,
+          7947.310796168967
+        ],
+        "n": 10,
+        "values": [
+          560.8152549909001,
+          609.4549859314699,
+          733.5565941522605,
+          1282.683886907995,
+          9780.758482776406,
+          1837.8072278142274,
+          1.3398032881730735,
+          8.884109473500388,
+          20519.69642501885,
+          1134.5261873667584
+        ]
+      },
+      "macro_curve_geometric": {
+        "mean": 24.160109127816227,
+        "std": 8.139873368419012,
+        "ci95": [
+          19.62827770967429,
+          29.079257530269732
+        ],
+        "n": 10,
+        "values": [
+          13.456729040098857,
+          19.156192904929046,
+          20.651591395869016,
+          30.16927362842483,
+          29.46328592127749,
+          19.186995195779424,
+          16.34406645254961,
+          28.513454709339218,
+          40.753312740282986,
+          23.906189289611806
+        ]
+      },
+      "macro_curve_random": {
+        "mean": 5.0737237027731865,
+        "std": 10.308720841841534,
+        "ci95": [
+          0.5574648839191076,
+          11.75141537082398
+        ],
+        "n": 10,
+        "values": [
+          3.1622257309663033,
+          0.9508266042764472,
+          0.17290600476627563,
+          0.32759157076977646,
+          0.006836546215292144,
+          0.20774161197251206,
+          32.674762306279284,
+          11.50138319376637,
+          1.68703139733831,
+          0.0459320613812908
+        ]
+      }
+    },
+    "ReLU depth=5": {
+      "dx_only": {
+        "geometric": {
+          "mean": 1084.1041241281375,
+          "std": 2702.251523720843,
+          "ci95": [
+            16.400953265659677,
+            2923.4461233303155
+          ],
+          "n": 10,
+          "values": [
+            31.799626536170745,
+            20.57559956351892,
+            2.4387459641308884,
+            4.723153588071662,
+            1641.119467250495,
+            8634.080401925787,
+            2.331575813145761,
+            8.573527640275666,
+            479.4513563927603,
+            15.94778660701926
+          ]
+        },
+        "random": {
+          "mean": 11.586849444841464,
+          "std": 33.75005091169119,
+          "ci95": [
+            0.18532304848276224,
+            33.192460295852875
+          ],
+          "n": 10,
+          "values": [
+            0.0755745354279461,
+            0.11897320723802607,
+            0.03217202966178884,
+            6.249694566647595,
+            0.013186913533616932,
+            0.27569659528078294,
+            107.48412508552137,
+            0.1093260823737776,
+            1.4618735523537094,
+            0.0478718803760214
+          ]
+        },
+        "curve_geometric": {
+          "mean": 33.196574135253,
+          "std": 26.430336856271712,
+          "ci95": [
+            19.990449685536397,
+            50.60861794102275
+          ],
+          "n": 10,
+          "values": [
+            97.776969346467,
+            32.92552978613829,
+            11.004543361825993,
+            12.836771195134544,
+            48.5274371251111,
+            25.897528527319576,
+            18.324595755126303,
+            18.687479034725275,
+            17.351610930765105,
+            48.63327628991687
+          ]
+        },
+        "curve_random": {
+          "mean": 7.5708642608828445,
+          "std": 21.67431470990735,
+          "ci95": [
+            0.13316723606202868,
+            21.548544605612726
+          ],
+          "n": 10,
+          "values": [
+            0.01797685320998805,
+            0.07901870382828154,
+            0.07970270238009737,
+            0.30488245898296396,
+            0.10099539095368867,
+            0.010814297072084878,
+            69.15516340374714,
+            2.058878751114114,
+            3.7893006022214055,
+            0.1119094453186944
+          ]
+        },
+        "ratio": {
+          "mean": 15717.776093286706,
+          "std": 39438.67566619873,
+          "ci95": [
+            140.46835045865853,
+            40608.42545129125
+          ],
+          "n": 10,
+          "values": [
+            420.7717098626669,
+            172.94313588654992,
+            75.80329815022802,
+            0.7557415066652833,
+            124450.61163264522,
+            31317.326896985007,
+            0.021692280709252998,
+            78.42161217413117,
+            327.97047021475703,
+            333.13474316112075
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 47.0,
+          "p": 0.0244140625
+        }
+      },
+      "dy_only": {
+        "geometric": {
+          "mean": 9.42304772724917,
+          "std": 8.82864862998392,
+          "ci95": [
+            4.718205348375168,
+            15.083294140896488
+          ],
+          "n": 10,
+          "values": [
+            8.149510078854606,
+            9.387418519545484,
+            1.6075061789300877,
+            3.425923895843701,
+            7.5311237002164635,
+            22.651885984899117,
+            1.9264660267966165,
+            8.640411828228244,
+            3.3169628714768673,
+            27.59326818770051
+          ]
+        },
+        "random": {
+          "mean": 43.76207096495361,
+          "std": 137.3965725158131,
+          "ci95": [
+            0.15156984443559296,
+            130.72548423876597
+          ],
+          "n": 10,
+          "values": [
+            0.0537490307369925,
+            0.31154633361526457,
+            0.4961725802261749,
+            434.7980905205229,
+            0.534257731800427,
+            0.004734242243714988,
+            0.19297831594758844,
+            1.2261495641171722,
+            0.0001120827458869563,
+            0.002919247579890275
+          ]
+        },
+        "curve_geometric": {
+          "mean": 17.116316522672214,
+          "std": 12.516475924671136,
+          "ci95": [
+            10.531077398882037,
+            25.142973771921632
+          ],
+          "n": 10,
+          "values": [
+            10.88012563232535,
+            15.762016605740849,
+            13.77725794830938,
+            8.582991880872344,
+            14.972297679881395,
+            38.10824931078735,
+            4.930644732033662,
+            15.42341127287296,
+            7.280601565080109,
+            41.44556859881875
+          ]
+        },
+        "curve_random": {
+          "mean": 2.290619698262959,
+          "std": 6.53594368786053,
+          "ci95": [
+            0.09754982829123175,
+            6.4714320469555044
+          ],
+          "n": 10,
+          "values": [
+            0.008310042404290865,
+            0.018591576412704258,
+            0.4732546151498825,
+            0.9873650226747352,
+            0.011741263341773077,
+            0.02982221709714064,
+            0.4479775858287637,
+            20.869403867379468,
+            0.0012479757303197018,
+            0.05848281661051241
+          ]
+        },
+        "ratio": {
+          "mean": 4404.68519385022,
+          "std": 9392.933089118598,
+          "ci95": [
+            53.374725057507554,
+            10332.386821276205
+          ],
+          "n": 10,
+          "values": [
+            151.62152604332627,
+            30.13169311799716,
+            3.239812602851496,
+            0.00787934439118979,
+            14.096424348277072,
+            4784.690841813571,
+            9.982810847626787,
+            7.046784568850426,
+            29593.84948899554,
+            9452.184676819767
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 45.0,
+          "p": 0.0419921875
+        }
+      },
+      "both": {
+        "geometric": {
+          "mean": 7.2797375585719,
+          "std": 4.966197155365319,
+          "ci95": [
+            4.553835982721937,
+            10.38982976661793
+          ],
+          "n": 10,
+          "values": [
+            17.181895642967046,
+            8.269514443218917,
+            2.2876862112930456,
+            2.0894273575169655,
+            6.591880974746836,
+            12.268769284079942,
+            11.090560608220324,
+            4.581770128533282,
+            2.611465870812518,
+            5.824405064330111
+          ]
+        },
+        "random": {
+          "mean": 17.499507650810592,
+          "std": 53.85003052227135,
+          "ci95": [
+            0.11136659993243532,
+            51.65208815018384
+          ],
+          "n": 10,
+          "values": [
+            2.84982127181603,
+            0.5373666539107946,
+            170.73942772429905,
+            0.005965792689765319,
+            0.6117596445612445,
+            0.13229040966100095,
+            0.06075230085651131,
+            0.03932738662411446,
+            0.000542732041789622,
+            0.017822591645620146
+          ]
+        },
+        "curve_geometric": {
+          "mean": 9.172497538434545,
+          "std": 5.910679336701404,
+          "ci95": [
+            6.113843718707123,
+            13.002310034938736
+          ],
+          "n": 10,
+          "values": [
+            6.375456603780355,
+            7.429590945581403,
+            3.2564872984607134,
+            5.640044552986643,
+            10.907550964610795,
+            22.25840766211905,
+            16.7229357299705,
+            5.452309610431482,
+            6.600914925136545,
+            7.081277091267955
+          ]
+        },
+        "curve_random": {
+          "mean": 1.2165944184133994,
+          "std": 1.9884665633372736,
+          "ci95": [
+            0.19709708205803633,
+            2.5141011828754123
+          ],
+          "n": 10,
+          "values": [
+            5.637957476320653,
+            3.9932283428801525,
+            0.37155075354501027,
+            0.01244044076693114,
+            0.022633309847979663,
+            1.4606051407785523,
+            0.030354774446413216,
+            0.617557881687722,
+            0.00946744315364818,
+            0.010148620706933219
+          ]
+        },
+        "ratio": {
+          "mean": 591.2741623997665,
+          "std": 1488.5408711818448,
+          "ci95": [
+            64.29931143886715,
+            1551.9399665048948
+          ],
+          "n": 10,
+          "values": [
+            6.029113408720921,
+            15.388960929184858,
+            0.013398699069003206,
+            350.23465131097174,
+            10.775279200374554,
+            92.74118438551213,
+            182.5537540736004,
+            116.50329478220499,
+            4811.70299256902,
+            326.79899463900597
+          ]
+        },
+        "wilcoxon_greater": {
+          "statistic": 45.0,
+          "p": 0.0419921875
+        }
+      },
+      "macro_geometric": {
+        "mean": 366.9356364713195,
+        "std": 902.7889585394494,
+        "ci95": [
+          12.092340358355948,
+          981.3788192554406
+        ],
+        "n": 10,
+        "values": [
+          19.043677419330802,
+          12.744177508761107,
+          2.111312784784674,
+          3.4128349471441095,
+          551.7474906418195,
+          2889.6670190649215,
+          5.116200816054234,
+          7.265236532345731,
+          161.79326171168324,
+          16.455153286349958
+        ]
+      },
+      "macro_random": {
+        "mean": 24.28280935353522,
+        "std": 47.455623433097976,
+        "ci95": [
+          0.5231736111486723,
+          55.77058979286785
+        ],
+        "n": 10,
+        "values": [
+          0.9930482793269896,
+          0.32262873158802846,
+          57.08925744472901,
+          147.01791695995342,
+          0.3864014299650962,
+          0.13757374906183295,
+          35.91261856744182,
+          0.4582676777050214,
+          0.48750945571379534,
+          0.022871239867177273
+        ]
+      },
+      "macro_ratio": {
+        "mean": 6904.578483178897,
+        "std": 13063.416233012966,
+        "ci95": [
+          1073.086834506319,
+          15507.127757653929
+        ],
+        "n": 10,
+        "values": [
+          192.80744977157136,
+          72.82126331124398,
+          26.35216981738284,
+          116.99942405400941,
+          41491.82777873129,
+          12064.919641061364,
+          64.18608573397881,
+          67.3238971750622,
+          11577.84098392644,
+          3370.7061382066313
+        ]
+      },
+      "macro_curve_geometric": {
+        "mean": 19.82846273211992,
+        "std": 10.582969397961135,
+        "ci95": [
+          13.808665031066626,
+          26.273183207345266
+        ],
+        "n": 10,
+        "values": [
+          38.34418386085756,
+          18.70571244582018,
+          9.346096202865361,
+          9.019935876331177,
+          24.802428589867763,
+          28.754728500075327,
+          13.32605873904349,
+          13.187733306009905,
+          10.411042473660586,
+          32.38670732666786
+        ]
+      },
+      "macro_curve_random": {
+        "mean": 3.692692792519735,
+        "std": 7.238539217940918,
+        "ci95": [
+          0.5843864876864431,
+          8.371812579932753
+        ],
+        "n": 10,
+        "values": [
+          1.888081457311644,
+          1.3636128743737128,
+          0.30816935702499676,
+          0.43489597414154346,
+          0.04512332138114714,
+          0.5004138849825926,
+          23.211165254674103,
+          7.848613500060435,
+          1.2666720070351245,
+          0.06018029421204668
+        ]
+      }
+    }
+  },
+  "pairwise_geometric": {
+    "dx_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": -18.52206050558792
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": -53.42531148819116
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 18.0,
+        "p": 0.375,
+        "mean_diff": -1064.0749418311275
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 18.0,
+        "p": 0.375,
+        "mean_diff": -34.90325098260324
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 24.0,
+        "p": 0.76953125,
+        "mean_diff": -1045.5528813255398
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 19.0,
+        "p": 0.431640625,
+        "mean_diff": -1010.6496303429361
+      }
+    },
+    "dy_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": -24.32308417306737
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 14.0,
+        "p": 0.193359375,
+        "mean_diff": -11.510751008735728
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 23.0,
+        "p": 0.6953125,
+        "mean_diff": -1.2164905147438396
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": 12.812333164331644
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 23.0,
+        "p": 0.6953125,
+        "mean_diff": 23.106593658323536
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 18.0,
+        "p": 0.375,
+        "mean_diff": 10.294260493991889
+      }
+    },
+    "both": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 10.0,
+        "p": 0.083984375,
+        "mean_diff": -3.617900170512923
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 17.0,
+        "p": 0.322265625,
+        "mean_diff": -11.511816314535304
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 0.0,
+        "p": 0.001953125,
+        "mean_diff": -4.350481985481014
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 23.0,
+        "p": 0.6953125,
+        "mean_diff": -7.89391614402238
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 22.0,
+        "p": 0.625,
+        "mean_diff": -0.7325818149680914
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": 7.161334329054289
+      }
+    },
+    "macro_mean": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": -15.487681616389404
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 19.0,
+        "p": 0.431640625,
+        "mean_diff": -25.482626270487394
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 14.0,
+        "p": 0.193359375,
+        "mean_diff": -356.5473047771174
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 27.0,
+        "p": 1.0,
+        "mean_diff": -9.99494465409799
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": -341.059623160728
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": -331.06467850663006
+      }
+    }
+  },
+  "pairwise_random": {
+    "dx_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 10.0,
+        "p": 0.083984375,
+        "mean_diff": -3.9407998138411306
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": 0.6591962978153127
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 5.0,
+        "p": 0.01953125,
+        "mean_diff": -8.6643367588667
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": 4.599996111656445
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": -4.723536945025567
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": -9.323533056682013
+      }
+    },
+    "dy_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 11.0,
+        "p": 0.10546875,
+        "mean_diff": -2.9275575370266895
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 7.0,
+        "p": 0.037109375,
+        "mean_diff": -2.889098906209715
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 13.0,
+        "p": 0.16015625,
+        "mean_diff": -43.52014429601522
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": 0.038458630816974745
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": -40.59258675898853
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": -40.63104538980551
+      }
+    },
+    "both": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": 0.21834484760546738
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 14.0,
+        "p": 0.193359375,
+        "mean_diff": -0.2576431803643466
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 27.0,
+        "p": 1.0,
+        "mean_diff": -16.79285921231403
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": -0.4759880279698141
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": -17.0112040599195
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 19.0,
+        "p": 0.431640625,
+        "mean_diff": -16.535216031949687
+      }
+    },
+    "macro_mean": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 18.0,
+        "p": 0.375,
+        "mean_diff": -2.2166708344207846
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 8.0,
+        "p": 0.048828125,
+        "mean_diff": -0.8291819295862496
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 14.0,
+        "p": 0.193359375,
+        "mean_diff": -22.992446755731983
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": 1.3874889048345354
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 17.0,
+        "p": 0.322265625,
+        "mean_diff": -20.7757759213112
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 23.0,
+        "p": 0.6953125,
+        "mean_diff": -22.16326482614573
+      }
+    }
+  },
+  "pairwise_ratio": {
+    "dx_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 14.0,
+        "p": 0.193359375,
+        "mean_diff": 4632.237108477477
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 14.0,
+        "p": 0.193359375,
+        "mean_diff": 4910.943149595311
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 13.0,
+        "p": 0.16015625,
+        "mean_diff": -8497.873164310378
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 14.0,
+        "p": 0.193359375,
+        "mean_diff": 278.7060411178345
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 27.0,
+        "p": 1.0,
+        "mean_diff": -13130.110272787857
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": -13408.81631390569
+      }
+    },
+    "dy_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": -10956.546825121997
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": -3338.6657712199567
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 19.0,
+        "p": 0.431640625,
+        "mean_diff": -95.32914107820416
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 18.0,
+        "p": 0.375,
+        "mean_diff": 7617.8810539020415
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 25.0,
+        "p": 0.845703125,
+        "mean_diff": 10861.217684043793
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": 3243.336630141751
+      }
+    },
+    "both": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": -2769.4743181719327
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": -578.1914822807829
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 27.0,
+        "p": 1.0,
+        "mean_diff": -185.59036073737332
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 17.0,
+        "p": 0.322265625,
+        "mean_diff": 2191.28283589115
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 22.0,
+        "p": 0.625,
+        "mean_diff": 2583.8839574345593
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 25.0,
+        "p": 0.845703125,
+        "mean_diff": 392.6011215434095
+      }
+    },
+    "macro_mean": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": -3031.2613449388177
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 24.0,
+        "p": 0.76953125,
+        "mean_diff": 331.3619653648574
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 19.0,
+        "p": 0.431640625,
+        "mean_diff": -2926.264222041986
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 23.0,
+        "p": 0.6953125,
+        "mean_diff": 3362.6233103036748
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": 104.99712289683184
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": -3257.626187406843
+      }
+    }
+  },
+  "pairwise_curve_geometric": {
+    "dx_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": -12.655831006622869
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": 2.866489087933288
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 27.0,
+        "p": 1.0,
+        "mean_diff": 7.056696459888042
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": 15.522320094556159
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 9.0,
+        "p": 0.064453125,
+        "mean_diff": 19.712527466510913
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 14.0,
+        "p": 0.193359375,
+        "mean_diff": 4.190207371954755
+      }
+    },
+    "dy_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 19.0,
+        "p": 0.431640625,
+        "mean_diff": -4.144015742920044
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 12.0,
+        "p": 0.130859375,
+        "mean_diff": -10.27204303019504
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": -0.4136436813400358
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 22.0,
+        "p": 0.625,
+        "mean_diff": -6.128027287274996
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 22.0,
+        "p": 0.625,
+        "mean_diff": 3.7303720615800087
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": 9.858399348855006
+      }
+    },
+    "both": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 19.0,
+        "p": 0.431640625,
+        "mean_diff": -1.8995642517605795
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 10.0,
+        "p": 0.083984375,
+        "mean_diff": -3.337752933317572
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 10.0,
+        "p": 0.083984375,
+        "mean_diff": -4.391420467038411
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": -1.4381886815569924
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": -2.4918562152778323
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 26.0,
+        "p": 0.921875,
+        "mean_diff": -1.0536675337208397
+      }
+    },
+    "macro_mean": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": -6.233137000434499
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 17.0,
+        "p": 0.322265625,
+        "mean_diff": -3.581102291859775
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 24.0,
+        "p": 0.76953125,
+        "mean_diff": 0.7505441038365319
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": 2.652034708574723
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 13.0,
+        "p": 0.16015625,
+        "mean_diff": 6.983681104271031
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 18.0,
+        "p": 0.375,
+        "mean_diff": 4.331646395696308
+      }
+    }
+  },
+  "pairwise_curve_random": {
+    "dx_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": 3.725725982882654
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 8.0,
+        "p": 0.048828125,
+        "mean_diff": -3.0309917156206825
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 12.0,
+        "p": 0.130859375,
+        "mean_diff": -0.26995499011867446
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 15.0,
+        "p": 0.232421875,
+        "mean_diff": -6.756717698503335
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 12.0,
+        "p": 0.130859375,
+        "mean_diff": -3.9956809730013285
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 25.0,
+        "p": 0.845703125,
+        "mean_diff": 2.7610367255020085
+      }
+    },
+    "dy_only": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 18.0,
+        "p": 0.375,
+        "mean_diff": -4.589306068736235
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 11.0,
+        "p": 0.10546875,
+        "mean_diff": -2.840207144836801
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 11.0,
+        "p": 0.10546875,
+        "mean_diff": -1.6112610645468013
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": 1.7490989238994346
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 19.0,
+        "p": 0.431640625,
+        "mean_diff": 2.978045004189435
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 27.0,
+        "p": 1.0,
+        "mean_diff": 1.2289460802900003
+      }
+    },
+    "both": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 24.0,
+        "p": 0.76953125,
+        "mean_diff": -1.3435488404624605
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 10.0,
+        "p": 0.083984375,
+        "mean_diff": -0.934657553909782
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 6.0,
+        "p": 0.02734375,
+        "mean_diff": -0.7815476289414374
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 22.0,
+        "p": 0.625,
+        "mean_diff": 0.4088912865526786
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 17.0,
+        "p": 0.322265625,
+        "mean_diff": 0.562001211521023
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 22.0,
+        "p": 0.625,
+        "mean_diff": 0.15310992496834466
+      }
+    },
+    "macro_mean": {
+      "ReLU depth=2 vs ReLU depth=3": {
+        "statistic": 20.0,
+        "p": 0.4921875,
+        "mean_diff": -0.735709642105347
+      },
+      "ReLU depth=2 vs ReLU depth=4": {
+        "statistic": 1.0,
+        "p": 0.00390625,
+        "mean_diff": -2.268618804789089
+      },
+      "ReLU depth=2 vs ReLU depth=5": {
+        "statistic": 6.0,
+        "p": 0.02734375,
+        "mean_diff": -0.8875878945356372
+      },
+      "ReLU depth=3 vs ReLU depth=4": {
+        "statistic": 19.0,
+        "p": 0.431640625,
+        "mean_diff": -1.532909162683742
+      },
+      "ReLU depth=3 vs ReLU depth=5": {
+        "statistic": 17.0,
+        "p": 0.322265625,
+        "mean_diff": -0.15187825243029027
+      },
+      "ReLU depth=4 vs ReLU depth=5": {
+        "statistic": 21.0,
+        "p": 0.556640625,
+        "mean_diff": 1.3810309102534515
+      }
+    }
+  },
+  "provenance": {
+    "source": "experiment_2d_fairness_sweeps.run_relu_depth_sweep",
+    "comparison": "2D ReLU depth sweep with independent-seed random controls",
+    "pre_epochs": 1500,
+    "ft_epochs": 300,
+    "random_seed_rule": "source seed=s; target seed=s+10000+direction_index",
+    "ci": "bootstrap percentile 95% CI for the mean",
+    "wilcoxon": "paired signed-rank test, alternative geometric > random within architecture",
+    "curve_metric": "exp(mean_t log((L_scratch(t)+eps)/(L_transfer(t)+eps))) over the fine-tuning horizon",
+    "depths": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "files": {
+    "json": "experiments/fairness_sweeps_2d/relu_depth_sweep.json"
+  }
+}

@@ -1,0 +1,436 @@
+\documentclass[10pt]{article} % For LaTeX2e
+\usepackage{tmlr}
+% If accepted, instead use the following line for the camera-ready submission:
+%\usepackage[accepted]{tmlr}
+% To de-anonymize and remove mentions to TMLR (for example for posting to preprint servers), instead use the following:
+%\usepackage[preprint]{tmlr}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\IfFileExists{math_commands.tex}{\input{math_commands.tex}}{}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{multirow}
+\microtypesetup{expansion=false}
+
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CY}{\mathrm{CY}}
+\newcommand{\WP}{\mathrm{WP}}
+
+\title{Architecture-Dependent Transfer Learning in Implicit Neural Representations}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the tmlr package is used without the [accepted] or [preprint] options.
+% Non-anonymous submissions will be rejected without review.
+
+% \author{\name Author Name \email author@example.com \\
+%       \addr Affiliation}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\def\month{MM}  % Insert correct month for camera-ready version
+\def\year{YYYY} % Insert correct year for camera-ready version
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}} % Insert correct link to OpenReview for camera-ready version
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We investigate transfer learning efficiency as a probe of representational continuity in Implicit Neural Representations (INRs) trained on toy parameterized targets and on a realistic PDE benchmark. Using a 1D surrogate family $g_t(x)=\sqrt{x^2+t^2}$, a two-parameter family of 1D cosine mixtures, and a 2D Navier-Stokes lid-driven cavity benchmark ($Re \in \{100, 400, 1000\}$), we study transfer dynamics together with limited static diagnostics. The toy experiments use independent-seed random controls; the Navier-Stokes benchmark uses an alternate same-family source control rather than a random null.
+
+In a 10-seed 1D architecture sweep, Fourier Features achieve the largest mean geometric transfer advantage, $33.1\times$ (bootstrap 95\% CI $[26.5,40.5]$), followed by SIREN at $23.0\times$ ($[18.9,27.7]$) and ReLU at $10.7\times$ ($[6.3,15.7]$). Transfer \emph{specificity} is even more architecture-dependent: random-control transfer is $1.96\times$ ($[0.15,4.48]$) for Fourier Features and $0.41\times$ ($[0.06,0.84]$) for ReLU, but $14.24\times$ ($[10.35,20.01]$) for SIREN, indicating that SIREN reuses weights strongly even on independent-seed random targets while ReLU remains much more selective.
+
+On the two-parameter 1D family, the architecture ranking changes qualitatively at the default hyperparameter settings. ReLU exhibits the clearest geometric-vs-random separation, with geometric transfer of $38.6\times$, $32.5\times$, and $6.5\times$ versus random-control transfer of $6.9\times$, $3.2\times$, and $0.5\times$ across the three tested directions, under pre-specified one-sided paired Wilcoxon tests with $p$-values $0.0322$, $0.0322$, and $0.0010$. Default SIREN is weakly specific: geometric transfer is substantial, but random-control transfer is similarly large and none of the paired tests reaches the $0.05$ threshold. Fourier Features also show geometric-vs-random separation, but their absolute geometric transfer remains weak at the default scale $\sigma=10$, at only $1.76\times$, $0.18\times$, and $0.52\times$. A coarse 10-seed sigma sweep with independent random controls shows that this failure is strongly hyperparameter-dependent: low-frequency feature scales can restore large absolute transfer, but very small scales can also destroy specificity. Fairness-oriented 10-seed within-family sweeps weaken the strongest family-level claim in this setting: smaller SIREN initialization scale can also produce clear specificity, while ReLU remains the most robust family across the tested width, depth, and fine-tuning-learning-rate changes. Cross-architecture static diagnostics remain weak: participation ratio and Hessian sharpness show little geometric-vs-random separation, and independent-seed CKA is not specificity-selective even when shared-seed CKA is large. A heuristic quadratic-loss prediction, $A_{\text{transfer}} \propto 1/\Delta t^2$, is also \textbf{not observed} in a 1D cross-architecture scaling audit: fitted slopes are $0.026 \pm 0.010$ for SIREN, $0.308 \pm 0.032$ for ReLU, and $0.590 \pm 0.070$ for Fourier Features, and $H_0\!:\text{slope}=1$ is rejected in all three cases.
+
+The Navier-Stokes benchmark shows a broadly consistent architecture pattern on a physically realistic system under an alternate-source control. ReLU shows the clearest advantage for the designated source Reynolds number over the alternate same-family source ($9.8\times$ vs $3.3\times$ for $100\to400$, $p=0.020$; $11.4\times$ vs $5.5\times$ for $400\to1000$, $p=0.064$). SIREN transfers substantially ($3.2$--$4.0\times$) but shows little separation from the alternate-source condition (all paired $p \geq 0.13$). Fourier Features transfer weakly ($1.7$--$2.8\times$) and show little separation from the alternate-source condition (all $p \geq 0.32$).
+\end{abstract}
+
+\section{Introduction}
+
+Implicit Neural Representations (INRs) have emerged as a powerful paradigm for representing continuous signals, with applications in neural rendering and scientific computing. A central question is whether these networks exploit parameter-space continuity, or merely fit each target independently. We study this question first on two deliberately simple toy families and then on a limited steady PDE benchmark.
+
+\subsection{Related Work}
+
+Several adjacent literatures study \emph{families} of functions or PDE solutions, but typically with a different objective from ours. In operator learning, DeepONet, Fourier Neural Operators (FNOs), and Physics-Informed Neural Operators (PINOs) aim to learn a single map from input functions or PDE parameters to solution functions across a family of tasks~\cite{lu2021deeponet,li2021fno,li2021pino}. In physics-informed learning, PINNs and parameterized PINN variants such as HyperPINN similarly target amortized solution across PDE instances, parameters, or geometries~\cite{raissi2019physics,deavilabelbuteperes2021hyperpinn}. In the INR literature, modulated or conditional neural fields pursue related cross-instance generalization by conditioning a shared representation on latent codes or feature-wise modulation~\cite{mehta2021modulated}.
+
+Our objective is narrower and more diagnostic. We do \emph{not} propose a new conditional solver, neural operator, or physics-informed architecture. Instead, we train separate supervised regressors for separate targets and use transfer from a pretrained source model as a \emph{probe} of representational continuity. This design isolates weight reuse and its specificity under explicit null models, but it also localizes the scope of the conclusions: the paper is about transfer behavior under a fixed optimization protocol, not about the best achievable surrogate accuracy for a parameterized PDE family.
+
+\subsection{Key Findings and Contributions}
+
+Our investigation leads to four main conclusions:
+
+\begin{enumerate}
+    \item \textbf{Architecture controls both transfer magnitude and transfer specificity.} In the 10-seed 1D sweep, Fourier Features have the largest mean geometric transfer, but the sharper distinction is that ReLU exhibits near-zero random-control transfer, Fourier random transfer remains far below its geometric transfer, and SIREN transfers strongly on random targets as well.
+    
+    \item \textbf{The two-parameter architecture picture differs qualitatively from 1D.} At the default settings on the two-parameter 1D family, ReLU shows the clearest specificity, default SIREN is weakly specific, and Fourier Features separate geometric from random mainly because both transfers are small in absolute terms. Fairness sweeps show that this ranking is partly hyperparameter-contingent, especially for SIREN.
+
+    \item \textbf{A broadly similar architecture pattern appears on a realistic PDE benchmark.} On a 10-seed Navier-Stokes lid-driven cavity experiment ($Re \in \{100, 400, 1000\}$) using an alternate same-family source control, ReLU again shows the clearest source-conditioned advantage, SIREN again transfers broadly, and Fourier Features again transfer weakly.
+
+    \item \textbf{Simple theory fails in the implemented 1D probe.} In a three-architecture 1D scaling audit, the toy prediction $A \propto 1/\Delta t^2$ is rejected for SIREN, ReLU, and Fourier Features.
+\end{enumerate}
+
+\section{Methods}
+
+\subsection{Target Functions}
+
+\textbf{1D Geometric:} Family $g_t(x) = \sqrt{x^2 + t^2}$, smooth for $t>0$ and approaching $|x|$ as $t \to 0$.
+
+\textbf{Two-Parameter 1D Family:} We define a two-parameter \emph{family of 1D target functions} using exponentially damped cosine modes:
+\begin{equation}
+c_n(x,y) = e^{-\pi n^2 y} \cos(2\pi n x), \quad n = 1, 2, 3
+\end{equation}
+over the parameter rectangle $(x_{\mathrm{par}},y_{\mathrm{par}}) \in [-0.5, 0.5] \times [0.1, 2.0]$. For each parameter pair we define the 1D signal
+\begin{equation}
+f_{x_{\mathrm{par}},y_{\mathrm{par}}}(\xi) = c_1(x_{\mathrm{par}},y_{\mathrm{par}})\cos(2\pi \xi)
++ c_2(x_{\mathrm{par}},y_{\mathrm{par}})\cos(4\pi \xi)
++ c_3(x_{\mathrm{par}},y_{\mathrm{par}})\cos(6\pi \xi),
+\end{equation}
+evaluated on $\xi \in [-1,1]$. This is \emph{not} a modular form or heat kernel on an elliptic curve; it is a smooth toy family chosen for its multi-scale structure. No modular invariance is assumed or exploited.
+
+To avoid terminological ambiguity, we refer to this experiment as a \emph{two-parameter 1D family} rather than a ``2D toy.'' The parameter space $(x_{\mathrm{par}},y_{\mathrm{par}})$ is two-dimensional, but the represented signal remains a one-dimensional function of $\xi$.
+
+\textbf{Random controls:} In both toy settings, random controls are built by phase-randomizing the Fourier representation of the corresponding geometric target while preserving the Fourier magnitudes, then matching the random target to the geometric target mean and standard deviation. Source and target random controls use \textbf{independent} seeds, with source seed $s$ and target seed $s+10000$ (plus a direction offset in 2D).
+
+\subsection{Architectures}
+
+We compare three architectures in the toy studies:
+\begin{itemize}
+    \item \textbf{SIREN~\cite{sitzmann2020implicit}:} first-layer frequency $\omega_0 = 30$, hidden-layer frequency $\omega_0 = 1$, 3 hidden layers of width 128, with the corresponding SIREN-style initialization used in the implementation
+    \item \textbf{ReLU MLP:} 3 hidden layers of width 128 with ReLU activations
+    \item \textbf{Fourier Features~\cite{tancik2020fourier}:} 64 random Fourier frequencies with $\sigma = 10$, followed by the same 3-layer width-128 ReLU MLP
+\end{itemize}
+
+These settings define the \emph{default} architecture comparison reported in the main two-parameter 1D family table and figures. In a fairness-oriented re-analysis of the two-parameter experiment, we additionally sweep SIREN first-layer frequency $\omega_0$ and a global SIREN initialization scale, and we sweep ReLU width, depth, and fine-tuning learning rate while keeping the remaining protocol fixed. In the current implementation, both toy and Navier--Stokes Fourier embeddings use the Tancik-style convention $\gamma(v)=[\sin(2\pi Bv),\cos(2\pi Bv)]$; the toy studies use 64 sampled frequencies, whereas the Navier--Stokes benchmark uses 128.
+
+\subsection{Transfer Learning Protocol}
+
+Transfer advantage is defined as
+\begin{equation}
+A_{\text{transfer}} = L_{\text{scratch}} / L_{\text{transfer}}
+\end{equation}
+after $E_{\text{ft}} = 300$ epochs of fine-tuning.
+
+\textbf{Toy training details:} The 1D sweep trains on the full 1000-point grid $x \in [-1,1]$; the two-parameter toy sweep trains on the full 500-point grid $\xi \in [-1,1]$. All toy runs use Adam with no scheduler, no weight decay, and no early stopping. Pretraining and scratch runs use learning rate $10^{-3}$; fine-tuning uses learning rate $10^{-4}$. Pretraining runs for 1500 epochs and both fine-tuning and scratch training run for 300 epochs. The reported transfer advantage is therefore a fixed-budget final-loss ratio, not a compute-aware metric and not an equal-total-training-cost comparison. Because scratch and fine-tuning do not use learning-rate-matched optimization, these ratios should be interpreted as outcomes of a fixed protocol rather than as optimizer-controlled causal estimates of initialization quality alone. For Fourier features, fine-tuning reuses the pretrained random projection matrix because the whole model is copied, whereas scratch training samples a fresh projection; the reported Fourier transfer therefore combines reuse of the trainable MLP weights with reuse of the fixed random feature map.
+
+The saved revision artifacts also record an auxiliary curve-aware statistic over the full fine-tuning trajectory, $A_{\mathrm{curve}} = \exp\!\big(\mathrm{mean}_t \log((L_{\mathrm{scratch}}(t)+\varepsilon)/(L_{\mathrm{transfer}}(t)+\varepsilon))\big)$, but the headline tables in this manuscript use the terminal ratio $A_{\mathrm{transfer}}$.
+
+\textbf{Statistical summaries:} The 10-seed 1D architecture sweep and the 10-seed two-parameter sweep report bootstrap percentile 95\% confidence intervals for the mean. In 1D we use one-sided paired Wilcoxon signed-rank tests for within-architecture geometric-versus-random comparisons (alternative: geometric $>$ random) and two-sided paired Wilcoxon tests for pairwise geometric-transfer comparisons across architectures. In the two-parameter family we again use one-sided paired Wilcoxon signed-rank tests for geometric-versus-random transfer within each architecture and direction, together with two-sided pairwise architecture comparisons on geometric transfer. We report unadjusted $p$-values throughout and therefore use them as localized evidence for pre-specified comparisons rather than as a family-wise error-controlled testing program. As a sensitivity check, a Benjamini--Hochberg correction over the 24 primary Wilcoxon comparisons reported in the main text retains the largest reported passing value at $p=0.020$, which is below the corresponding rank-10 critical value $10 \times 0.05 / 24 \approx 0.0208$; the retained set contains five of the six 1D comparisons (all except the Fourier-versus-SIREN geometric comparison), the two-parameter ReLU ``both'' comparison, all three two-parameter Fourier comparisons, and the NS ReLU $100\!\to\!400$ contrast, but not the remaining borderline effects. For the fairness sweeps, because the per-seed ratio $A_{\mathrm{geo}}/(A_{\mathrm{rand}}+10^{-10})$ becomes unstable when $A_{\mathrm{rand}}$ is very small, we interpret those sweeps primarily through macro geometric/random means, curve-aware analogues, and the paired Wilcoxon tests rather than through the ratio summary.
+
+\textbf{Reproducibility:} The revision experiments are driven by explicit scripts and seed lists already present in the repository, with saved manifests and JSON outputs for the reported reruns. [AUTHOR CHECK: insert anonymous repository URL and commit hash for code, manifests, and seed lists before submission.]
+
+\section{Results}
+
+\subsection{Static Diagnostics Remain Weak}
+
+Table~\ref{tab:static} summarizes a cross-architecture diagnostic rerun on the 1D toy family. The activation-cloud participation ratio, computed on 20 parameter values times 500 spatial samples for a total of 10,000 activation vectors, shows essentially no geometric-versus-random separation within any architecture: SIREN gives $94.68$ versus $94.71$, ReLU gives $14.74$ versus $14.98$, and Fourier Features give $15.43$ versus $15.42$. The corresponding parameter-manifold participation ratios are similarly close in each case.
+
+Hessian sharpness, measured as the spectral norm $\lambda_{\max}(H)$ following Foret et al.~\cite{foret2021sharpness}, is likewise weakly informative. Across five seeds, SIREN gives $143.3 \pm 16.5$ for geometric targets and $151.4 \pm 17.9$ for random targets, with an exploratory one-sided two-sample $t$-test at $p = 0.375$. ReLU gives $18.7 \pm 0.7$ versus $20.3 \pm 0.8$ with $p = 0.093$, and Fourier gives $14.1 \pm 0.9$ versus $14.1 \pm 0.9$ with $p = 0.500$. We therefore do not treat sharpness as discriminative evidence.
+
+Independent-seed CKA is architecture-dependent, but it is not specificity-selective. On a separate 15-point diagnostics grid, the Mantel Spearman correlation between pairwise CKA distances and pairwise log-parameter distances is $\rho = 0.290$ for SIREN geometric targets and $\rho = 0.270$ for SIREN random targets; ReLU gives $\rho = 0.474$ and $\rho = 0.449$, and Fourier gives $\rho = -0.112$ and $\rho = 0.268$. In every architecture, the shared-seed geometric baseline is much larger, with $\rho = 0.754$ for SIREN, $\rho = 0.749$ for ReLU, and $\rho = 0.757$ for Fourier. The correct conclusion is therefore not that CKA is always uncorrelated with parameter distance, but that under the valid independent-seed null this Mantel statistic does not cleanly separate structured transfer from random-control transfer.
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-architecture static diagnostics on the 1D toy family. The participation ratio is computed on the full activation cloud rather than on one mean-pooled vector per parameter value. Sharpness entries are mean $\pm$ standard error over five seeds.}
+\label{tab:static}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Architecture} & \textbf{PR Geo} & \textbf{PR Rand} & \textbf{Sharpness Geo} & \textbf{Sharpness Rand} & \textbf{Sharpness $p$} \\
+\midrule
+SIREN & $94.68$ & $94.71$ & $143.3 \pm 16.5$ & $151.4 \pm 17.9$ & $0.375$ \\
+ReLU MLP & $14.74$ & $14.98$ & $18.7 \pm 0.7$ & $20.3 \pm 0.8$ & $0.093$ \\
+Fourier Features & $15.43$ & $15.42$ & $14.1 \pm 0.9$ & $14.1 \pm 0.9$ & $0.500$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Architecture Dependence in 1D}
+
+Table~\ref{tab:arch} and Figure~\ref{fig:architecture} summarize the 10-seed 1D architecture sweep. Two patterns are clear. First, \emph{absolute geometric transfer} differs strongly across architectures: Fourier Features have the largest mean advantage at $33.1\times$, SIREN is intermediate at $23.0\times$, and ReLU is lower at $10.7\times$. Second, \emph{transfer specificity} differs even more sharply: ReLU random-control transfer is close to zero, Fourier random-control transfer is much smaller than its geometric transfer but not negligible, and SIREN random-control transfer remains large.
+
+\begin{table}[htbp]
+\centering
+\caption{10-seed architecture comparison for $t=0.5 \to 0.55$. Entries are mean transfer advantages with bootstrap 95\% confidence intervals. Wilcoxon $p$-values are from one-sided paired signed-rank tests of whether geometric transfer exceeds random-control transfer within each architecture.}
+\label{tab:arch}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Architecture} & \textbf{Geometric} & \textbf{Random} & \textbf{Wilcoxon $p$} \\
+\midrule
+Fourier Features & $33.1\times\ [26.5, 40.5]$ & $1.96\times\ [0.15, 4.48]$ & $0.0010$ \\
+ReLU MLP & $10.7\times\ [6.3, 15.7]$ & $0.41\times\ [0.06, 0.84]$ & $0.0010$ \\
+SIREN & $23.0\times\ [18.9, 27.7]$ & $14.24\times\ [10.35, 20.01]$ & $0.0137$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_architecture.png}
+\caption{Architecture-dependent transfer magnitude and specificity in 1D over 10 seeds. Left: geometric transfer advantage. Right: independent-seed random-control transfer advantage. Error bars denote bootstrap 95\% confidence intervals for the mean. Fourier Features have the largest mean geometric transfer, while SIREN shows much less specificity because it also transfers strongly on random targets.}
+\label{fig:architecture}
+\end{figure}
+
+Paired geometric-transfer tests still separate both Fourier and SIREN from ReLU, with SIREN exceeding ReLU ($p = 0.0098$) and Fourier exceeding ReLU ($p = 0.0020$). The Fourier-versus-SIREN gap is much weaker after the rerun ($p = 0.0488$). The central issue is not merely that one architecture has a larger transfer number than another. Rather, architecture determines both how large transfer is on the structured target family and how much of that reuse survives a properly independent random null model. ReLU and Fourier show strong geometric-vs-random separation; SIREN does not.
+
+\subsection{Two-Parameter 1D Family: Architecture Dependence Changes Character}
+
+Table~\ref{tab:2d_specificity} summarizes the paired 10-seed sweep on the two-parameter 1D family across all three architectures at the default settings. Three different regimes emerge.
+
+First, \textbf{SIREN} again shows substantial geometric transfer, but weak specificity: its geometric transfer lies between $18.0\times$ and $21.3\times$, while random-control transfer remains between $13.9\times$ and $17.4\times$, and none of the paired Wilcoxon tests reaches the $0.05$ threshold. Second, \textbf{ReLU} shows the clearest specificity in the two-parameter setting. Its geometric transfer is large for $x$-only and $y$-only adaptation, and even when both parameters vary it remains well above its random-control baseline; under the pre-specified one-sided within-architecture tests, all three comparisons satisfy $p \leq 0.0322$. Third, \textbf{Fourier Features} are the opposite of their 1D behavior: they still separate geometric from random in a statistical sense, but their absolute geometric transfer remains modest, ranging from $0.18\times$ to $1.76\times$ across the three directions.
+
+These results show that the two-parameter story is not a simple extension of the 1D ranking. In this toy family, explicit Fourier features excel in 1D but remain weak in absolute transfer at the default scale, ReLU becomes the clearest discriminator at the default settings, and default SIREN remains reusable but only weakly specific.
+
+Fairness-oriented within-family sweeps modify the family-level interpretation. For SIREN, the default setting is weakly specific, but reducing the initialization scale from $1$ to $0.5$ changes the macro means from $22.96\times$ geometric versus $16.32\times$ random to $20.94\times$ versus $2.91\times$, and all three directional Wilcoxon tests become significant ($p = 0.0010$, $0.0010$, $0.0098$). Increasing $\omega_0$ to $100$ also improves specificity, giving macro means $20.23\times$ versus $10.04\times$ with all three directions significant. The sweep baseline at init-scale $1$ is not numerically identical to the default Table~\ref{tab:2d_specificity} SIREN baseline, because the fairness sweep uses a different architecture-index seed offset; we therefore interpret the sweep as a within-family sensitivity study rather than as a literal re-estimation of the default table. For ReLU, the family is more robust across the tested sweeps: width $128$ remains strong, and depth $4$ is the strongest clean setting among the tested ReLU variants, with macro means $35.87\times$ versus $2.12\times$ and all three directional tests significant ($p \leq 0.0244$). By contrast, some apparently dramatic terminal-ratio wins, such as ReLU depth $5$, are not stable across summaries: the macro terminal advantage rises to $366.94\times$, but the corresponding macro random transfer is still $24.28\times$ and the curve-aware macro advantage is only $19.83\times$, indicating heavy outlier sensitivity rather than a clean family-level improvement. The fairness sweeps therefore support a narrower claim than the default table alone: ReLU remains the most robust two-parameter family across the tested settings, but SIREN is more tunable and more specific under some settings than the default comparison suggests.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired 10-seed sweep on the two-parameter 1D family at the default architecture settings. Entries are mean transfer advantages with bootstrap 95\% confidence intervals. Wilcoxon $p$-values are from one-sided paired signed-rank tests of whether geometric transfer exceeds random-control transfer within each architecture and direction. The ratio column summarizes the per-seed quantity $A_{\mathrm{geo}}/(A_{\mathrm{rand}}+10^{-10})$; it is \emph{not} the ratio of the reported geometric and random means. Because $A_{\mathrm{rand}}$ can be very small, this ratio is unstable and is included only as a secondary descriptive statistic.}
+\label{tab:2d_specificity}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Architecture} & \textbf{Direction} & \textbf{Geometric} & \textbf{Random} & \textbf{Per-seed ratio} & \textbf{Wilcoxon $p$} \\
+\midrule
+\multirow{3}{*}{SIREN} & $x$ only & $18.4\times\ [12.7, 24.0]$ & $13.9\times\ [9.9, 18.0]$ & $1.96\times\ [1.03, 3.00]$ & $0.2158$ \\
+ & $y$ only & $21.3\times\ [15.5, 27.7]$ & $15.1\times\ [11.8, 19.9]$ & $1.66\times\ [1.15, 2.17]$ & $0.0654$ \\
+ & both & $18.0\times\ [13.7, 23.2]$ & $17.4\times\ [12.5, 23.7]$ & $1.26\times\ [0.85, 1.77]$ & $0.5000$ \\
+\midrule
+\multirow{3}{*}{ReLU} & $x$ only & $38.6\times\ [14.7, 76.8]$ & $6.9\times\ [0.1, 20.2]$ & $2.59{\times}10^3\ [3.43{\times}10^2, 6.17{\times}10^3]$ & $0.0322$ \\
+ & $y$ only & $32.5\times\ [6.2, 79.8]$ & $3.2\times\ [0.0, 9.1]$ & $1.53{\times}10^4\ [6.45{\times}10^2, 4.15{\times}10^4]$ & $0.0322$ \\
+ & both & $6.5\times\ [3.6, 10.0]$ & $0.5\times\ [0.1, 1.2]$ & $3.18{\times}10^3\ [6.77{\times}10^1, 8.19{\times}10^3]$ & $0.0010$ \\
+\midrule
+\multirow{3}{*}{Fourier} & $x$ only & $1.76\times\ [0.74, 2.85]$ & $1.33{\times}10^{-2}\ [1.37{\times}10^{-3}, 3.56{\times}10^{-2}]$ & $1.55{\times}10^3\ [4.94{\times}10^2, 2.84{\times}10^3]$ & $0.0010$ \\
+ & $y$ only & $0.18\times\ [0.07, 0.33]$ & $9.90{\times}10^{-4}\ [1.75{\times}10^{-4}, 2.32{\times}10^{-3}]$ & $6.66{\times}10^3\ [3.29{\times}10^2, 1.87{\times}10^4]$ & $0.0010$ \\
+ & both & $0.52\times\ [0.02, 1.51]$ & $8.31{\times}10^{-3}\ [8.41{\times}10^{-4}, 2.01{\times}10^{-2}]$ & $2.56{\times}10^4\ [1.65{\times}10^1, 7.66{\times}10^4]$ & $0.0098$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Figure~\ref{fig:2d_specificity} visualizes the same paired comparison on the two-parameter 1D family. The clearest qualitative contrast is between ReLU, which separates geometric from random in all three directions under the pre-specified one-sided tests, and SIREN, whose geometric and random bars remain close.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_2d_specificity.png}
+\caption{Paired geometric-versus-random transfer comparison on the two-parameter 1D family across architectures over 10 seeds at the default architecture settings. Each panel shows mean transfer advantage, and error bars denote bootstrap 95\% confidence intervals for the mean. ReLU shows the clearest specificity, default SIREN remains weakly specific, and Fourier separates geometric from random mainly because both transfers are small in absolute terms.}
+\label{fig:2d_specificity}
+\end{figure}
+
+The surface $\Phi(x,y) = (c_1, c_2, c_3)$ visualization (Figure~\ref{fig:2d_surface}) shows the \emph{analytic} coefficient map, not learned neural representations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/fig_2d_surface.png}
+\caption{Analytic coefficient surface $\Phi: (x,y) \mapsto (c_1, c_2, c_3)$ for the two-parameter 1D family. This surface is computed directly from the closed-form coefficients, not from neural network representations.}
+\label{fig:2d_surface}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig_2d_collapse.png}
+\caption{Geometric transfer comparison in 1D and the default SIREN sweep on the two-parameter 1D family over 10 seeds. Bars show mean transfer advantage and error bars show bootstrap 95\% confidence intervals. Table~\ref{tab:2d_specificity} extends the comparison to ReLU and Fourier, revealing that the two-parameter architecture ranking differs qualitatively from the 1D ranking.}
+\label{fig:2d_collapse}
+\end{figure}
+
+\subsection{Scaling Law: Negative Result Across the Implemented 1D Architectures}
+
+We tested the heuristic prediction $A \propto 1/\Delta t^2$ in the implemented 1D setting for all three architectures, using $t_{\mathrm{source}}=0.5$, eight target offsets $\Delta t \in [0.01, 0.2]$, and three seeds averaged at each offset. The regression therefore remains a limited probe: it averages over only three seeds per architecture and uses one optimization protocol throughout. It nevertheless supports a clear qualitative conclusion. The fitted relations are:
+\begin{itemize}
+    \item \textbf{SIREN:} slope $0.026 \pm 0.010$, $R^2 = 0.53$, $H_0\!:\text{slope}=1$ rejected at $p = 8.5\times 10^{-11}$
+    \item \textbf{ReLU MLP:} slope $0.308 \pm 0.032$, $R^2 = 0.94$, $H_0\!:\text{slope}=1$ rejected at $p = 6.1\times 10^{-7}$
+    \item \textbf{Fourier Features:} slope $0.590 \pm 0.070$, $R^2 = 0.92$, $H_0\!:\text{slope}=1$ rejected at $p = 1.1\times 10^{-3}$
+\end{itemize}
+
+The usual \texttt{linregress} $p$-value tests the irrelevant null $H_0\!:\text{slope}=0$; the relevant comparison for this ansatz is $H_0\!:\text{slope}=1$. Under that test, the ansatz is rejected for all three architectures. The rejection does \emph{not} imply that transfer is independent of $\Delta t$: ReLU and Fourier both decay with $\Delta t$, but substantially more slowly than the predicted quadratic law. We therefore treat this as a negative empirical result against a simple heuristic model, not as a theorem about transfer scaling in INRs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{experiments/scaling_law_architectures/scaling_law_architectures.png}
+\caption{Cross-architecture scaling-law audit of the prediction $A_{\text{transfer}} \propto 1/\Delta t^2$. Each panel plots $\log_{10} A$ versus $\log_{10}(1/\Delta t^2)$ for one architecture. The expected slope $1.0$ is rejected for SIREN, ReLU, and Fourier Features. ReLU and Fourier show clear decay with $\Delta t$, but much slower than the quadratic-law prediction.}
+\label{fig:scaling}
+\end{figure}
+
+\section{Navier-Stokes Benchmark}
+
+\subsection{Problem Setup}
+
+To assess whether the architecture-dependent transfer pattern established on toy families extends to a physically realistic setting, we apply the same INR transfer protocol to the steady lid-driven cavity problem. The target function family is parameterized by Reynolds number $Re \in \{100, 400, 1000\}$, which plays the role of the continuous parameter $t$ in the toy experiments. For each $Re$, we solve the steady incompressible Navier-Stokes equations
+\[
+  (\mathbf{u} \cdot \nabla)\mathbf{u} = -\nabla p + \tfrac{1}{Re}\nabla^2 \mathbf{u},
+  \quad \nabla \cdot \mathbf{u} = 0,
+\]
+on $\Omega = [0,1]^2$ using a stream-function/vorticity finite-difference solver ($129 \times 129$ uniform grid), with the lid $u_x = 1$ at $y=1$ and no-slip on the remaining walls. The converged velocity field $\mathbf{u}(x,y;Re) = (u_x, u_y)$ serves as the INR regression target.
+This is a steady, moderate-Reynolds-number laminar cavity benchmark, not a turbulent or time-dependent flow setting.
+
+Each architecture maps $(x,y) \in [0,1]^2$ to $(u_x, u_y)$. All NS models use width 256 and depth 4; SIREN uses first-layer $\omega_0=30$, and the Fourier model uses 128 Fourier frequencies with $\sigma=10$. Training uses Adam at learning rate $10^{-4}$ throughout, with mini-batches of 2048 grid points sampled uniformly with replacement from the fixed $129 \times 129$ cavity grid. The transfer protocol matches the toy experiments only in broad structure: pretrain at source $Re_0$ for 50{,}000 gradient steps, then fine-tune at target $Re_1$ for 10{,}000 steps; scratch training also uses 10{,}000 steps. We test three directions $(Re_0, Re_1) \in \{(100,400),\,(400,1000),\,(100,1000)\}$; the remaining Reynolds number $Re_\perp$ serves as an alternate same-family source condition (pretrained at $Re_\perp$, fine-tuned at $Re_1$ with the same seed), not an independent random baseline. All experiments use $n=10$ seeds with bootstrap 95\% confidence intervals and paired \emph{two-sided} Wilcoxon signed-rank tests. The NS experiment records per-seed transfer advantage in decibels,
+$A_{\mathrm{dB}} = 10 \log_{10}(\mathrm{MSE}_{\mathrm{scratch}} / \mathrm{MSE}_{\mathrm{transfer}})$.
+For comparability with the toy experiments, Table~\ref{tab:ns} reports the corresponding linear-ratio equivalents $10^{\bar A_{\mathrm{dB}}/10}$ obtained from the mean dB values, while the Wilcoxon tests are applied to the underlying per-seed dB values. Because the alternate-source condition is neither an independent random null nor a distance-matched control, the NS section should be interpreted as a source-choice comparison rather than as a geometric-versus-random specificity test.
+
+\subsection{Results}
+
+Table~\ref{tab:ns} reports converted linear-ratio equivalents, while Figure~\ref{fig:ns} shows the underlying dB values. Three patterns emerge.
+
+\textbf{SIREN transfers substantially but shows little separation from the alternate-source condition.} Designated-source transfer ranges from $3.2\times$ to $4.0\times$ across all three directions, confirming that SIREN weights are reused across the Reynolds-number family. However, alternate-source transfer is similarly large ($3.7$--$3.9\times$), and none of the paired Wilcoxon tests reaches the $0.05$ threshold (all $p \geq 0.13$). This is consistent with the SIREN pattern from the toy experiments: weight reuse is real but not sharply selective.
+
+\textbf{ReLU MLP shows the clearest source-conditioned advantage.} For $100\to400$, designated-source transfer ($9.8\times$, 95\% CI $[3.6,19.6]$) exceeds alternate-source transfer ($3.3\times$, CI $[1.7,6.7]$), with $p=0.020$. For $400\to1000$ the separation is similar ($11.4\times$ vs $5.5\times$) and borderline significant ($p=0.064$). For $100\to1000$, both designated-source ($14.7\times$) and alternate-source ($11.2\times$) transfer are large and comparable ($p=0.695$), suggesting that across the widest Reynolds gap the pretrained representation is useful regardless of which same-family source was used. Overall, ReLU provides the clearest separation between the designated and alternate source conditions on this benchmark.
+
+\textbf{Fourier Features are weakly transferring and show little separation from the alternate-source condition.} Designated-source transfer is modest ($1.7$--$2.8\times$) and never reliably exceeds alternate-source transfer (all $p \geq 0.32$). The CI for $400\to1000$ includes $1\times$, indicating that fine-tuning from a Fourier pretrain provides limited or unreliable benefit over training from scratch.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llccl}
+\hline
+Architecture & Direction & Designated-source transfer & Alternate-source transfer & $p$ \\
+\hline
+\multirow{3}{*}{SIREN}
+  & $100\to400$  & $3.67\times$ $[3.13,\,4.23]$ & $3.74\times$ $[3.02,\,4.59]$ & $0.770$ \\
+  & $400\to1000$ & $3.97\times$ $[2.83,\,5.37]$ & $3.66\times$ $[2.78,\,4.66]$ & $0.625$ \\
+  & $100\to1000$ & $3.19\times$ $[2.84,\,3.60]$ & $3.87\times$ $[3.24,\,4.58]$ & $0.131$ \\
+\hline
+\multirow{3}{*}{ReLU MLP}
+  & $100\to400$  & $9.76\times$  $[3.61,\,19.65]$ & $3.30\times$ $[1.67,\,6.70]$  & $0.020^*$ \\
+  & $400\to1000$ & $11.36\times$ $[5.79,\,21.67]$ & $5.46\times$ $[2.20,\,12.51]$ & $0.064$ \\
+  & $100\to1000$ & $14.66\times$ $[7.59,\,26.02]$ & $11.22\times$ $[5.27,\,23.04]$ & $0.695$ \\
+\hline
+\multirow{3}{*}{Fourier Features}
+  & $100\to400$  & $2.83\times$ $[1.63,\,5.32]$ & $4.13\times$ $[2.13,\,7.87]$ & $0.322$ \\
+  & $400\to1000$ & $1.73\times$ $[0.97,\,2.60]$ & $1.64\times$ $[0.97,\,3.02]$ & $0.922$ \\
+  & $100\to1000$ & $2.54\times$ $[1.74,\,3.67]$ & $2.80\times$ $[1.33,\,5.62]$ & $0.625$ \\
+\hline
+\end{tabular}
+\caption{10-seed Navier-Stokes benchmark (lid-driven cavity, $Re \in \{100,400,1000\}$). The underlying experiment records per-seed transfer advantage in dB, $A_{\mathrm{dB}} = 10 \log_{10}(\mathrm{MSE}_{\mathrm{scratch}}/\mathrm{MSE}_{\mathrm{transfer}})$. For comparability with the toy experiments, each table entry reports the linear-ratio equivalent of the mean dB value, $10^{\bar A_{\mathrm{dB}}/10}$, rather than the mean of per-seed linear ratios. The alternate-source condition pretrains on $Re_\perp$, the third Reynolds number in $\{100,400,1000\}$; it is not an independent random baseline. The Wilcoxon $p$-value is the paired two-sided test on the per-seed dB values comparing designated-source and alternate-source transfer. $^*p < 0.05$.}
+\label{tab:ns}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{experiments/ns/ns_transfer_comparison.png}
+\caption{NS benchmark: designated-source vs.\ alternate-source transfer advantage across architectures and Reynolds-number directions over 10 seeds, shown in the underlying dB metric used by the experiment. Error bars are bootstrap 95\% confidence intervals for the mean. ReLU shows the clearest separation between the two source conditions; SIREN transfers substantially but similarly from both sources; Fourier Features transfer weakly in both conditions.}
+\label{fig:ns}
+\end{figure}
+
+\subsection{Comparison with Toy Results}
+
+The NS benchmark is broadly consistent with the two-parameter 1D family rather than a literal replication of it, but its control is different. It compares transfer from a designated source Reynolds number against transfer from the third same-family source rather than against an independent random null. Interpreted that way, ReLU again shows the clearest separation between source conditions, SIREN remains broadly reusable, and Fourier remains weak in absolute transfer. The absolute designated-source transfer for ReLU ($9.8$--$14.7\times$) falls in a broadly similar range to the two-parameter ReLU values for analogous directions, despite the substantially increased problem complexity (steady NS versus a cosine toy family). SIREN shows comparable transfer from both sources: $3.2$--$4.0\times$ from the designated source and $3.7$--$3.9\times$ from the alternate same-family source. The weak NS Fourier result at $\sigma=10$ is at least qualitatively compatible with the toy sigma sweep, which shows that the default toy setting $\sigma=10$ is poor while smaller values can perform much better. That said, the sigma ablation was run only on the toy family, so it does not by itself determine the optimal NS bandwidth.
+
+\section{Discussion}
+
+\subsection{Architecture Controls Magnitude and Specificity}
+
+The 1D sweep shows that two different quantities must be distinguished: \emph{how much} transfer occurs, and \emph{what that transfer means}. Fourier Features have the largest mean geometric transfer in the current 10-seed 1D sweep, which is consistent with the hypothesis that explicit frequency encoding is well matched to the spectral structure of $g_t(x) = \sqrt{x^2 + t^2}$. But specificity is a separate issue. SIREN still shows substantial transfer on independent-seed random targets, ReLU remains close to zero on the random control, and Fourier retains nonzero random transfer that is nonetheless much smaller than its geometric transfer.
+
+The two-parameter sweep sharpens this point by showing that there is no single universal architecture ranking. At the default settings, ReLU, not Fourier, shows the clearest geometric-vs-random separation. Fourier still separates geometric from random, but mainly because both transfers are small in absolute terms. Default SIREN remains reusable, but that reuse is only weakly specific. The fairness sweeps show that this is not a rigid family-level property: smaller SIREN initialization scale and, more moderately, larger $\omega_0$ can restore clear specificity, whereas ReLU remains the most robust family across the tested width, depth, and fine-tuning-learning-rate sweeps. Architecture therefore affects both weight reuse and the degree to which that reuse reflects genuine target-family continuity, and these effects depend on both the dimensionality of the parameter family and the operating point inside each architecture family.
+
+The Navier-Stokes benchmark shows that this two-parameter architecture picture is not obviously an artifact of the simple cosine toy family. On a physically realistic steady-flow system with a one-dimensional parameter ($Re$), the qualitative pattern is similar under the alternate-source control: ReLU is the clearest discriminator between source conditions, SIREN is broadly reusable from either source, and Fourier Features provide weak transfer in both conditions. That ReLU designated-source transfer reaches $9.8$--$14.7\times$ on NS solutions, comparable in order of magnitude to the two-parameter results, provides only preliminary evidence that the architecture pattern may extend beyond simple test cases, because the NS control is weaker than the toy random null and is not distance-matched.
+
+\subsection{Proper Null Models Matter}
+
+Independent-seed random controls are essential for assessing transfer specificity. In the 10-seed 1D sweep, the effect of this null model is not universal across architectures. For ReLU, independent-seed random controls drive transfer close to zero. For Fourier, random-control transfer remains far below geometric transfer but is no longer negligible in mean. For SIREN, substantial random transfer survives. The correct conclusion is therefore not that ``random transfer vanishes,'' but that null-model separation itself is architecture-dependent.
+
+\subsection{What the 2D Result Actually Says}
+
+The two-parameter experiment supports a more structured statement than either a universal success or a universal failure story. At the default settings, ReLU shows clear specificity under the independent-seed null model, default SIREN shows substantial but weakly specific transfer, and Fourier shows poor absolute transfer despite statistically significant geometric-vs-random separation. The fairness sweeps narrow the claim further: the main table should be interpreted as a default-configuration comparison, not as a statement that every SIREN setting is weakly specific or that every large terminal ratio inside the ReLU family represents a robust improvement. Smaller SIREN initialization scale can restore strong specificity, while some apparently extreme ReLU wins are largely terminal-ratio outliers and look much more modest under the curve-aware summary. The two-parameter result is therefore not “transfer collapses in higher-dimensional parameter space,” nor “all architectures exploit parameter continuity equally well.” It is that the nature of transfer becomes strongly architecture-dependent and qualitatively different from the 1D case.
+
+A coarse 10-seed Fourier-feature-scale ablation with independent random controls shows that the weak two-parameter Fourier result is strongly hyperparameter-dependent. With the default scale $\sigma = 10$, the macro-mean geometric transfer is only $0.59\times$ and the macro-mean random transfer is $0.08\times$. Lowering the scale to $\sigma = 1$ raises the macro-mean geometric transfer to $50.0\times$ while keeping macro-mean random transfer at $6.3\times$; $\sigma = 2$ gives $39.2\times$ and $3.1\times$. By contrast, $\sigma = 0.5$ produces even larger geometric transfer ($63.0\times$) but also very large random-control transfer ($49.0\times$), so specificity deteriorates sharply. The paired macro geometric comparisons versus $\sigma = 10$ are significant for $\sigma \in \{0.5,1,2\}$ (all $p = 0.00195$). The revised ablation therefore suggests a genuine magnitude-specificity tradeoff inside the toy Fourier family: the default $\sigma = 10$ is a poor operating point for this toy problem, but smaller $\sigma$ is not uniformly better. This toy-only ablation does not by itself determine the optimal NS bandwidth, because the NS benchmark differs in input dimensionality, feature count, width, and control condition.
+
+\subsection{Revised Theoretical Picture}
+
+Our results suggest the following revised picture:
+\begin{enumerate}
+    \item Transfer performance depends strongly on architecture, and transfer specificity depends on architecture even more strongly.
+    \item The two-parameter architecture ranking differs qualitatively from the 1D ranking at the default settings: ReLU is the clearest discriminator, default SIREN is weakly specific, and Fourier has poor absolute transfer. Fairness sweeps weaken the strongest family-level version of this claim by showing that tuned SIREN can also become clearly specific.
+    \item A broadly similar architecture pattern appears on a physically realistic PDE benchmark. On the Navier-Stokes lid-driven cavity family ($Re \in \{100,400,1000\}$) under an alternate same-family source control, ReLU again shows the clearest source-conditioned advantage, SIREN again transfers broadly, and Fourier again transfers weakly.
+    \item Static diagnostics remain weakly informative: PR and Hessian sharpness do not separate the targets, and independent-seed CKA is not specificity-selective.
+    \item Simple theoretical models do not capture the observed transfer dynamics: the slope-$1$ scaling ansatz is rejected for all three implemented 1D architectures.
+\end{enumerate}
+
+\section{Conclusion}
+
+The experiments support four localized claims. First, 1D transfer is strongly architecture-dependent in both magnitude and specificity. Second, transfer on the two-parameter 1D family is also architecture-dependent, but in a qualitatively different way: at the default settings ReLU provides the clearest specificity, default SIREN is weakly specific, and default Fourier Features have poor absolute geometric transfer. Fairness sweeps show that this second claim is partly hyperparameter-contingent: ReLU remains the most robust family across the tested settings, but SIREN can become much more selective under smaller initialization scale. Third, a broadly similar pattern appears on the Navier-Stokes lid-driven cavity benchmark ($Re \in \{100,400,1000\}$) under an alternate same-family source control, suggesting that the effect is not restricted to toy function families. Fourth, the heuristic scaling prediction $A_{\text{transfer}} \propto 1/\Delta t^2$ is not supported in the implemented 1D probe for SIREN, ReLU, or Fourier Features.
+
+These findings caution against treating architecture-independent transfer as a default assumption, against interpreting transfer magnitude without an explicit null model, and against trusting simplified scaling arguments without direct empirical validation. The revised diagnostics also suggest that common static probes are at best incomplete summaries of transfer behavior: they can respond strongly to induced correlations while still failing to distinguish structured reuse from random-control reuse.
+
+\paragraph{Limitations.} The main 1D, two-parameter, and NS transfer studies use 10 seeds with bootstrap confidence intervals and paired Wilcoxon tests, but we report unadjusted $p$-values in the main tables and use the BH result only as a sensitivity check. The toy transfer metric is a fixed-budget final-loss ratio; the curve-aware auxiliary statistic is reported in the saved artifacts but not used as a headline metric, and neither statistic accounts for pretraining cost or time-to-target performance. In the toy protocol, scratch and fine-tuning use different learning rates, so the reported transfer ratios reflect a fixed optimization protocol rather than a learning-rate-controlled comparison. For Fourier features, the copied transfer model reuses the pretrained random projection matrix whereas the scratch model samples a fresh one, so Fourier transfer combines reuse of trainable weights with reuse of the fixed random feature map. The scaling-law audit averages over only 3 seeds per architecture and uses one optimization protocol, and the reported regression standard errors are computed on the mean-over-seeds curve rather than from a full seed-level uncertainty propagation. The two-parameter toy geometry is a simple cosine family, and the large specificity ratios for ReLU and some Fourier settings are partly driven by very small random-control denominators, so they should not be read as absolute transfer gains. A small fairness-oriented sweep over SIREN and ReLU settings shows substantial within-family sensitivity, so architecture-level claims beyond the default configurations should be treated cautiously; moreover, the init-scale sweep baseline at SIREN init-scale $1$ uses a different seed offset from the default table and should not be compared to it as a literal replication. The coarse Fourier-scale ablation varies only one hyperparameter within one architecture family, and the SIREN/ReLU fairness sweeps are still limited to a small grid, so none of these sweeps by itself establishes fair architecture-family optimality. The toy and NS experiments now share the same $2\pi$ Fourier phase convention, but the toy sigma ablation is still not a calibrated NS hyperparameter study because the two settings differ in input dimensionality, feature count, width, and control condition. The NS benchmark covers only three Reynolds numbers and one geometry, and its alternate-source condition is not an independent random null or a distance-matched control; generalization to other PDE families, geometries, or time-dependent problems remains open. Static diagnostics were extended across architectures, but only on the 1D toy family rather than on the two-parameter or NS settings. The two-parameter surface visualization shows analytic coefficients, not learned representations.
+
+\begin{thebibliography}{9}
+\bibitem{sitzmann2020implicit}
+V.~Sitzmann, J.~Martel, A.~Bergman, D.~Lindell, and G.~Wetzstein.
+\newblock Implicit neural representations with periodic activation functions.
+\newblock In \emph{NeurIPS}, 2020.
+
+\bibitem{tancik2020fourier}
+M.~Tancik, P.~Srinivasan, B.~Mildenhall, S.~Fridovich-Keil, N.~Raghavan,
+  U.~Singhal, R.~Ramamoorthi, J.~Barron, and R.~Ng.
+\newblock Fourier features let networks learn high frequency functions in
+  low dimensional domains.
+\newblock In \emph{NeurIPS}, 2020.
+
+\bibitem{foret2021sharpness}
+P.~Foret, A.~Kleiner, H.~Mobahi, and B.~Neyshabur.
+\newblock Sharpness-aware minimization for efficiently improving generalization.
+\newblock In \emph{ICLR}, 2021.
+
+\bibitem{raissi2019physics}
+M.~Raissi, P.~Perdikaris, and G.~E.~Karniadakis.
+\newblock Physics-informed neural networks: A deep learning framework for
+  solving forward and inverse problems involving nonlinear partial differential
+  equations.
+\newblock \emph{Journal of Computational Physics}, 378:686--707, 2019.
+
+\bibitem{lu2021deeponet}
+L.~Lu, P.~Jin, G.~Pang, Z.~Zhang, and G.~E.~Karniadakis.
+\newblock Learning nonlinear operators via {D}eep{ON}et based on the universal
+  approximation theorem of operators.
+\newblock \emph{Nature Machine Intelligence}, 3(3):218--229, 2021.
+
+\bibitem{li2021fno}
+Z.~Li, N.~Kovachki, K.~Azizzadenesheli, B.~Liu, K.~Bhattacharya, A.~Stuart,
+  and A.~Anandkumar.
+\newblock Fourier neural operator for parametric partial differential
+  equations.
+\newblock In \emph{ICLR}, 2021.
+
+\bibitem{li2021pino}
+Z.~Li, H.~Zheng, N.~Kovachki, D.~Jin, H.~Chen, B.~Liu,
+  K.~Azizzadenesheli, and A.~Anandkumar.
+\newblock Physics-informed neural operator for learning partial differential
+  equations.
+\newblock arXiv:2111.03794, 2021.
+
+\bibitem{deavilabelbuteperes2021hyperpinn}
+F.~de~Avila Belbute-Peres, Y.-F.~Chen, and F.~Sha.
+\newblock {H}yper{PINN}: Learning parameterized differential equations with
+  physics-informed hypernetworks.
+\newblock arXiv:2111.01008, 2021.
+
+\bibitem{mehta2021modulated}
+I.~Mehta, M.~Gharbi, C.~Barnes, E.~Shechtman, R.~Ramamoorthi, and
+  M.~Chandraker.
+\newblock Modulated periodic activations for generalizable local functional
+  representations.
+\newblock In \emph{ICCV}, 2021.
+\end{thebibliography}
+
+\end{document}

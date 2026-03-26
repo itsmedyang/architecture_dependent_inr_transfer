@@ -1,0 +1,36 @@
+{
+  "dx_only": 22.802819742644065,
+  "dy_only": 17.687632267868615,
+  "both": 26.836467855553867,
+  "provenance": {
+    "source": "generate_figures.run_2d_experiment",
+    "source_point": [
+      0.0,
+      0.5
+    ],
+    "targets": {
+      "dx_only": {
+        "point": [
+          0.1,
+          0.5
+        ],
+        "advantage": 22.802819742644065
+      },
+      "dy_only": {
+        "point": [
+          0.0,
+          0.6
+        ],
+        "advantage": 17.687632267868615
+      },
+      "both": {
+        "point": [
+          0.1,
+          0.6
+        ],
+        "advantage": 26.836467855553867
+      }
+    },
+    "note": "Regenerated on 2026-03-10 after fixing transfer to use the copied source model and proper SIREN initialization."
+  }
+}

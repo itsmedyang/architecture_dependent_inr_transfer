@@ -1,0 +1,13 @@
+{
+  "figure": "2d_surface",
+  "x_range": [
+    -0.5,
+    0.5
+  ],
+  "y_range": [
+    0.1,
+    2.0
+  ],
+  "grid_size": 50,
+  "description": "Heat kernel coefficient surface visualization"
+}

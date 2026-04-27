@@ -1,0 +1,76 @@
+{
+  "timestamp": "20260426_022230",
+  "root": "C:/Users/58dya/OneDrive/\u6587\u6863/Neural Hilbert/architecture_dependent_inr_transfer",
+  "files": {
+    "pde_transfer": "experiments/pde_transfer/pde_transfer_smoke.json",
+    "pde_transfer_summary": "experiments/pde_transfer/pde_transfer_smoke.svg"
+  },
+  "headline_metrics": {
+    "pde_transfer": {
+      "heat": {
+        "SIREN": {
+          "macro_geometric_mean": 2.265133544607523,
+          "macro_control_mean": 1.8114154333137724,
+          "macro_specificity_mean": 1.3839733097951492,
+          "wilcoxon_p": 0.5
+        },
+        "ReLU MLP": {
+          "macro_geometric_mean": 1.3667747981578247,
+          "macro_control_mean": 1.1728469897811382,
+          "macro_specificity_mean": 1.1768119433397712,
+          "wilcoxon_p": 0.25
+        },
+        "Fourier Features": {
+          "macro_geometric_mean": 0.9639253587157035,
+          "macro_control_mean": 1.053568414531863,
+          "macro_specificity_mean": 0.9145612740861071,
+          "wilcoxon_p": 1.0
+        }
+      },
+      "burgers": {
+        "SIREN": {
+          "macro_geometric_mean": 1.3369440311385656,
+          "macro_control_mean": 1.628111306836951,
+          "macro_specificity_mean": 0.8803622095923456,
+          "wilcoxon_p": 0.75
+        },
+        "ReLU MLP": {
+          "macro_geometric_mean": 0.7934828291632852,
+          "macro_control_mean": 1.0964099343022482,
+          "macro_specificity_mean": 0.7249919582476642,
+          "wilcoxon_p": 1.0
+        },
+        "Fourier Features": {
+          "macro_geometric_mean": 1.001724226642645,
+          "macro_control_mean": 1.0157993863747417,
+          "macro_specificity_mean": 0.987023210438059,
+          "wilcoxon_p": 0.75
+        }
+      },
+      "nls": {
+        "SIREN": {
+          "macro_geometric_mean": 1.300741764992842,
+          "macro_control_mean": 1.4054693680686545,
+          "macro_specificity_mean": 0.929885772063718,
+          "wilcoxon_p": 1.0
+        },
+        "ReLU MLP": {
+          "macro_geometric_mean": 0.7994000847095372,
+          "macro_control_mean": 0.7383510873920844,
+          "macro_specificity_mean": 1.123802933595746,
+          "wilcoxon_p": 0.5
+        },
+        "Fourier Features": {
+          "macro_geometric_mean": 0.9543124836112831,
+          "macro_control_mean": 1.0526257978394735,
+          "macro_specificity_mean": 0.912676144653859,
+          "wilcoxon_p": 0.75
+        }
+      }
+    }
+  },
+  "provenance": {
+    "source": "run_revision_experiments",
+    "description": "Master runner for reviewer-facing revision experiments"
+  }
+}

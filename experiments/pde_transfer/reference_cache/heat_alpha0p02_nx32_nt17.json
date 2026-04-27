@@ -1,0 +1,12 @@
+{
+  "equation": "u_t = alpha u_xx",
+  "boundary": "periodic on [0, 1)",
+  "initial_condition": "sin(2*pi*x) + 0.5*sin(4*pi*x)",
+  "reference_solver": "closed-form Fourier-series solution",
+  "pde": "heat",
+  "parameter_name": "alpha",
+  "parameter": 0.02,
+  "nx": 32,
+  "nt": 17,
+  "output_dim": 1
+}

@@ -1,0 +1,276 @@
+{
+  "seeds": [
+    42
+  ],
+  "architectures": [
+    "SIREN"
+  ],
+  "pdes": {
+    "heat": {
+      "parameter_name": "alpha",
+      "source": 0.05,
+      "targets": [
+        0.02,
+        0.1
+      ],
+      "controls": {
+        "0.02": 0.1,
+        "0.1": 0.02
+      }
+    }
+  },
+  "profile": {
+    "name": "paper",
+    "nx": 128,
+    "nt": 101,
+    "hidden": 128,
+    "depth": 3,
+    "pre_steps": 1500,
+    "ft_steps": 300,
+    "batch_size": 4096,
+    "lr_pre": 0.001,
+    "lr_ft": 0.0001,
+    "lr_scratch": 0.001,
+    "burgers_dt": 0.0005,
+    "nls_dt": 0.0005
+  },
+  "raw": {
+    "42": {
+      "heat": {
+        "SIREN": {
+          "0.05->0.02": {
+            "source": 0.05,
+            "target": 0.02,
+            "control_source": 0.1,
+            "geometric_advantage": 9.494233575369748,
+            "control_advantage": 4.007734348599138,
+            "specificity_ratio": 2.368977768869833,
+            "mse": {
+              "transfer": 3.222565138989156e-05,
+              "control": 7.634185309899915e-05,
+              "scratch": 0.0003059578709083028
+            },
+            "curve": {
+              "geometric": {
+                "curve_advantage": 14.097887104691695,
+                "mean_log_gap": 2.6460249354242946
+              },
+              "control": {
+                "curve_advantage": 4.13819619405529,
+                "mean_log_gap": 1.4202599909725502
+              }
+            }
+          },
+          "0.05->0.1": {
+            "source": 0.05,
+            "target": 0.1,
+            "control_source": 0.02,
+            "geometric_advantage": 11.882237934539743,
+            "control_advantage": 3.2549229260995234,
+            "specificity_ratio": 3.650543562570605,
+            "mse": {
+              "transfer": 2.3633237042934586e-05,
+              "control": 8.62741640003601e-05,
+              "scratch": 0.00028081575758976513
+            },
+            "curve": {
+              "geometric": {
+                "curve_advantage": 23.054416782456048,
+                "mean_log_gap": 3.137857368546509
+              },
+              "control": {
+                "curve_advantage": 2.9617543197052316,
+                "mean_log_gap": 1.0857817683492559
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "heat": {
+      "SIREN": {
+        "0.05->0.02": {
+          "geometric_advantage": {
+            "mean": 9.494233575369748,
+            "std": 0.0,
+            "ci95": [
+              9.494233575369748,
+              9.494233575369748
+            ],
+            "n": 1,
+            "values": [
+              9.494233575369748
+            ]
+          },
+          "control_advantage": {
+            "mean": 4.007734348599138,
+            "std": 0.0,
+            "ci95": [
+              4.007734348599138,
+              4.007734348599138
+            ],
+            "n": 1,
+            "values": [
+              4.007734348599138
+            ]
+          },
+          "specificity_ratio": {
+            "mean": 2.368977768869833,
+            "std": 0.0,
+            "ci95": [
+              2.368977768869833,
+              2.368977768869833
+            ],
+            "n": 1,
+            "values": [
+              2.368977768869833
+            ]
+          },
+          "wilcoxon_geometric_gt_control": {
+            "statistic": NaN,
+            "p": NaN
+          }
+        },
+        "0.05->0.1": {
+          "geometric_advantage": {
+            "mean": 11.882237934539743,
+            "std": 0.0,
+            "ci95": [
+              11.882237934539743,
+              11.882237934539743
+            ],
+            "n": 1,
+            "values": [
+              11.882237934539743
+            ]
+          },
+          "control_advantage": {
+            "mean": 3.2549229260995234,
+            "std": 0.0,
+            "ci95": [
+              3.2549229260995234,
+              3.2549229260995234
+            ],
+            "n": 1,
+            "values": [
+              3.2549229260995234
+            ]
+          },
+          "specificity_ratio": {
+            "mean": 3.650543562570605,
+            "std": 0.0,
+            "ci95": [
+              3.650543562570605,
+              3.650543562570605
+            ],
+            "n": 1,
+            "values": [
+              3.650543562570605
+            ]
+          },
+          "wilcoxon_geometric_gt_control": {
+            "statistic": NaN,
+            "p": NaN
+          }
+        },
+        "macro": {
+          "geometric_advantage": {
+            "mean": 10.688235754954746,
+            "std": 1.6885740758721397,
+            "ci95": [
+              9.494233575369748,
+              11.882237934539743
+            ],
+            "n": 2,
+            "values": [
+              9.494233575369748,
+              11.882237934539743
+            ]
+          },
+          "control_advantage": {
+            "mean": 3.6313286373493305,
+            "std": 0.5323180618041686,
+            "ci95": [
+              3.2549229260995234,
+              4.007734348599138
+            ],
+            "n": 2,
+            "values": [
+              4.007734348599138,
+              3.2549229260995234
+            ]
+          },
+          "specificity_ratio": {
+            "mean": 3.009760665720219,
+            "std": 0.9062038632625361,
+            "ci95": [
+              2.368977768869833,
+              3.650543562570605
+            ],
+            "n": 2,
+            "values": [
+              2.368977768869833,
+              3.650543562570605
+            ]
+          },
+          "wilcoxon_geometric_gt_control": {
+            "statistic": 3.0,
+            "p": 0.25
+          }
+        }
+      }
+    }
+  },
+  "reference_meta": {
+    "heat": {
+      "0.02": {
+        "equation": "u_t = alpha u_xx",
+        "boundary": "periodic on [0, 1)",
+        "initial_condition": "sin(2*pi*x) + 0.5*sin(4*pi*x)",
+        "reference_solver": "closed-form Fourier-series solution",
+        "pde": "heat",
+        "parameter_name": "alpha",
+        "parameter": 0.02,
+        "nx": 128,
+        "nt": 101,
+        "output_dim": 1
+      },
+      "0.05": {
+        "equation": "u_t = alpha u_xx",
+        "boundary": "periodic on [0, 1)",
+        "initial_condition": "sin(2*pi*x) + 0.5*sin(4*pi*x)",
+        "reference_solver": "closed-form Fourier-series solution",
+        "pde": "heat",
+        "parameter_name": "alpha",
+        "parameter": 0.05,
+        "nx": 128,
+        "nt": 101,
+        "output_dim": 1
+      },
+      "0.1": {
+        "equation": "u_t = alpha u_xx",
+        "boundary": "periodic on [0, 1)",
+        "initial_condition": "sin(2*pi*x) + 0.5*sin(4*pi*x)",
+        "reference_solver": "closed-form Fourier-series solution",
+        "pde": "heat",
+        "parameter_name": "alpha",
+        "parameter": 0.1,
+        "nx": 128,
+        "nt": 101,
+        "output_dim": 1
+      }
+    }
+  },
+  "provenance": {
+    "source": "experiment_pde_transfer.run_pde_suite",
+    "metric": "advantage = MSE_scratch / MSE_transfer on full reference grid",
+    "control": "same-family control pretraining from the opposite target parameter",
+    "elapsed_seconds": 16.3504741191864
+  },
+  "files": {
+    "results_json": "experiments/pde_transfer/pde_transfer_paper.json",
+    "summary_svg": "experiments/pde_transfer/pde_transfer_paper.svg"
+  }
+}

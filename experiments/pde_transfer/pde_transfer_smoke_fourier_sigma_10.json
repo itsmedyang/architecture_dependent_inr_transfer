@@ -1,0 +1,791 @@
+{
+  "seeds": [
+    42
+  ],
+  "architectures": [
+    "Fourier Features"
+  ],
+  "pdes": {
+    "heat": {
+      "parameter_name": "alpha",
+      "source": 0.05,
+      "targets": [
+        0.02,
+        0.1
+      ],
+      "controls": {
+        "0.02": 0.1,
+        "0.1": 0.02
+      }
+    }
+  },
+  "profile": {
+    "name": "smoke",
+    "nx": 32,
+    "nt": 17,
+    "hidden": 24,
+    "depth": 2,
+    "pre_steps": 8,
+    "ft_steps": 4,
+    "batch_size": 512,
+    "lr_pre": 0.001,
+    "lr_ft": 0.0001,
+    "lr_scratch": 0.001,
+    "burgers_dt": 0.002,
+    "nls_dt": 0.002
+  },
+  "experiment_options": {
+    "fourier_sigma": 10.0,
+    "matched_optimizer_control": true,
+    "fourier_feature_ablation": true,
+    "save_curves": false
+  },
+  "raw": {
+    "42": {
+      "heat": {
+        "Fourier Features": {
+          "0.05->0.02": {
+            "source": 0.05,
+            "target": 0.02,
+            "control_source": 0.1,
+            "geometric_advantage": 1.105752878214996,
+            "control_advantage": 1.101841757340118,
+            "specificity_ratio": 1.0035496212117754,
+            "mse": {
+              "transfer": 0.27578115463256836,
+              "control": 0.2767600732691148,
+              "scratch": 0.30494580549352307
+            },
+            "curve": {
+              "geometric": {
+                "curve_advantage": 1.1043861776838153,
+                "mean_log_gap": 0.09928968531627147
+              },
+              "control": {
+                "curve_advantage": 1.079092575737987,
+                "mean_log_gap": 0.0761204803138294
+              }
+            },
+            "time_to_threshold": {
+              "threshold": "default scratch final mini-batch loss",
+              "threshold_value": 0.30548638105392456,
+              "geometric_steps": 1,
+              "control_steps": 1,
+              "scratch_steps": 1,
+              "max_steps": 4
+            },
+            "matched_optimizer_control": {
+              "description": "Scratch target training uses the fine-tuning learning rate.",
+              "lr_scratch_matched": 0.0001,
+              "geometric_advantage": 0.9989630834272241,
+              "control_advantage": 0.9954296851012511,
+              "specificity_ratio": 1.0035496212116781,
+              "mse": {
+                "matched_scratch": 0.2754951925838695,
+                "transfer": 0.27578115463256836,
+                "control": 0.2767600732691148
+              },
+              "curve": {
+                "geometric": {
+                  "curve_advantage": 0.9903003672432854,
+                  "mean_log_gap": -0.009746980614511125
+                },
+                "control": {
+                  "curve_advantage": 0.96761965663498,
+                  "mean_log_gap": -0.0329161856169532
+                }
+              },
+              "time_to_threshold": {
+                "threshold": "matched-lr scratch final mini-batch loss",
+                "threshold_value": 0.2666544020175934,
+                "geometric_steps": 4,
+                "control_steps": null,
+                "scratch_steps": 4,
+                "max_steps": 4
+              }
+            },
+            "fourier_feature_ablation": {
+              "source_weights_resampled_B": {
+                "description": "Copy source MLP weights but resample the fixed Fourier projection before fine-tuning.",
+                "advantage": 1.0934109020212701,
+                "mse": 0.27889405979829673,
+                "curve": {
+                  "curve_advantage": 1.1327801795647399,
+                  "mean_log_gap": 0.12467494695108605
+                },
+                "time_to_threshold": 1,
+                "matched_optimizer_advantage": 0.9878130526771594,
+                "matched_optimizer_curve": {
+                  "curve_advantage": 1.0157611988422086,
+                  "mean_log_gap": 0.015638281020303457
+                }
+              },
+              "source_B_random_weights": {
+                "description": "Reuse only the source Fourier projection; initialize MLP weights randomly.",
+                "advantage": 0.9822701154897744,
+                "mse": 0.31045004900764017,
+                "curve": {
+                  "curve_advantage": 0.9951841008708597,
+                  "mean_log_gap": -0.004827532937879575
+                },
+                "time_to_threshold": 3,
+                "matched_optimizer_advantage": 0.8874058595371721,
+                "matched_optimizer_curve": {
+                  "curve_advantage": 0.8923791337501219,
+                  "mean_log_gap": -0.11386419886866217
+                }
+              }
+            }
+          },
+          "0.05->0.1": {
+            "source": 0.05,
+            "target": 0.1,
+            "control_source": 0.02,
+            "geometric_advantage": 1.1091317308401756,
+            "control_advantage": 1.0774820246836838,
+            "specificity_ratio": 1.0293737672002035,
+            "mse": {
+              "transfer": 0.08510856067433077,
+              "control": 0.08760851972243365,
+              "scratch": 0.09439660521114573
+            },
+            "curve": {
+              "geometric": {
+                "curve_advantage": 1.0380608607161004,
+                "mean_log_gap": 0.03735441569933928
+              },
+              "control": {
+                "curve_advantage": 1.254996150272133,
+                "mean_log_gap": 0.22713250506679772
+              }
+            },
+            "time_to_threshold": {
+              "threshold": "default scratch final mini-batch loss",
+              "threshold_value": 0.09164847433567047,
+              "geometric_steps": 4,
+              "control_steps": 1,
+              "scratch_steps": 4,
+              "max_steps": 4
+            },
+            "matched_optimizer_control": {
+              "description": "Scratch target training uses the fine-tuning learning rate.",
+              "lr_scratch_matched": 0.0001,
+              "geometric_advantage": 1.1181921097469179,
+              "control_advantage": 1.086283860513809,
+              "specificity_ratio": 1.0293737672002112,
+              "mse": {
+                "matched_scratch": 0.09516772101907169,
+                "transfer": 0.08510856067433077,
+                "control": 0.08760851972243365
+              },
+              "curve": {
+                "geometric": {
+                  "curve_advantage": 1.0542698712069705,
+                  "mean_log_gap": 0.052848462133695095
+                },
+                "control": {
+                  "curve_advantage": 1.274592540556735,
+                  "mean_log_gap": 0.24262655150115353
+                }
+              },
+              "time_to_threshold": {
+                "threshold": "matched-lr scratch final mini-batch loss",
+                "threshold_value": 0.11054746061563492,
+                "geometric_steps": 1,
+                "control_steps": 1,
+                "scratch_steps": 1,
+                "max_steps": 4
+              }
+            },
+            "fourier_feature_ablation": {
+              "source_weights_resampled_B": {
+                "description": "Copy source MLP weights but resample the fixed Fourier projection before fine-tuning.",
+                "advantage": 1.09765319319813,
+                "mse": 0.08599857021780576,
+                "curve": {
+                  "curve_advantage": 1.2580725652180809,
+                  "mean_log_gap": 0.22958083961789222
+                },
+                "time_to_threshold": 2,
+                "matched_optimizer_advantage": 1.1066198051541658,
+                "matched_optimizer_curve": {
+                  "curve_advantage": 1.2777169928037895,
+                  "mean_log_gap": 0.24507488605224803
+                }
+              },
+              "source_B_random_weights": {
+                "description": "Reuse only the source Fourier projection; initialize MLP weights randomly.",
+                "advantage": 0.8272185424937866,
+                "mse": 0.11411326071795296,
+                "curve": {
+                  "curve_advantage": 0.8470358680790437,
+                  "mean_log_gap": -0.16601223802594
+                },
+                "time_to_threshold": null,
+                "matched_optimizer_advantage": 0.833976002609006,
+                "matched_optimizer_curve": {
+                  "curve_advantage": 0.8602620803286466,
+                  "mean_log_gap": -0.1505181915915842
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "heat": {
+      "Fourier Features": {
+        "0.05->0.02": {
+          "geometric_advantage": {
+            "mean": 1.105752878214996,
+            "std": 0.0,
+            "ci95": [
+              1.105752878214996,
+              1.105752878214996
+            ],
+            "n": 1,
+            "values": [
+              1.105752878214996
+            ]
+          },
+          "control_advantage": {
+            "mean": 1.101841757340118,
+            "std": 0.0,
+            "ci95": [
+              1.101841757340118,
+              1.101841757340118
+            ],
+            "n": 1,
+            "values": [
+              1.101841757340118
+            ]
+          },
+          "specificity_ratio": {
+            "mean": 1.0035496212117754,
+            "std": 0.0,
+            "ci95": [
+              1.0035496212117754,
+              1.0035496212117754
+            ],
+            "n": 1,
+            "values": [
+              1.0035496212117754
+            ]
+          },
+          "wilcoxon_geometric_gt_control": {
+            "statistic": NaN,
+            "p": NaN
+          },
+          "matched_optimizer_control": {
+            "geometric_advantage": {
+              "mean": 0.9989630834272241,
+              "std": 0.0,
+              "ci95": [
+                0.9989630834272241,
+                0.9989630834272241
+              ],
+              "n": 1,
+              "values": [
+                0.9989630834272241
+              ]
+            },
+            "control_advantage": {
+              "mean": 0.9954296851012511,
+              "std": 0.0,
+              "ci95": [
+                0.9954296851012511,
+                0.9954296851012511
+              ],
+              "n": 1,
+              "values": [
+                0.9954296851012511
+              ]
+            },
+            "specificity_ratio": {
+              "mean": 1.0035496212116781,
+              "std": 0.0,
+              "ci95": [
+                1.0035496212116781,
+                1.0035496212116781
+              ],
+              "n": 1,
+              "values": [
+                1.0035496212116781
+              ]
+            },
+            "wilcoxon_geometric_gt_control": {
+              "statistic": NaN,
+              "p": NaN
+            }
+          },
+          "fourier_feature_ablation": {
+            "source_weights_resampled_B": {
+              "advantage": {
+                "mean": 1.0934109020212701,
+                "std": 0.0,
+                "ci95": [
+                  1.0934109020212701,
+                  1.0934109020212701
+                ],
+                "n": 1,
+                "values": [
+                  1.0934109020212701
+                ]
+              },
+              "curve_advantage": {
+                "mean": 1.1327801795647399,
+                "std": 0.0,
+                "ci95": [
+                  1.1327801795647399,
+                  1.1327801795647399
+                ],
+                "n": 1,
+                "values": [
+                  1.1327801795647399
+                ]
+              },
+              "matched_optimizer_advantage": {
+                "mean": 0.9878130526771594,
+                "std": 0.0,
+                "ci95": [
+                  0.9878130526771594,
+                  0.9878130526771594
+                ],
+                "n": 1,
+                "values": [
+                  0.9878130526771594
+                ]
+              }
+            },
+            "source_B_random_weights": {
+              "advantage": {
+                "mean": 0.9822701154897744,
+                "std": 0.0,
+                "ci95": [
+                  0.9822701154897744,
+                  0.9822701154897744
+                ],
+                "n": 1,
+                "values": [
+                  0.9822701154897744
+                ]
+              },
+              "curve_advantage": {
+                "mean": 0.9951841008708597,
+                "std": 0.0,
+                "ci95": [
+                  0.9951841008708597,
+                  0.9951841008708597
+                ],
+                "n": 1,
+                "values": [
+                  0.9951841008708597
+                ]
+              },
+              "matched_optimizer_advantage": {
+                "mean": 0.8874058595371721,
+                "std": 0.0,
+                "ci95": [
+                  0.8874058595371721,
+                  0.8874058595371721
+                ],
+                "n": 1,
+                "values": [
+                  0.8874058595371721
+                ]
+              }
+            }
+          }
+        },
+        "0.05->0.1": {
+          "geometric_advantage": {
+            "mean": 1.1091317308401756,
+            "std": 0.0,
+            "ci95": [
+              1.1091317308401756,
+              1.1091317308401756
+            ],
+            "n": 1,
+            "values": [
+              1.1091317308401756
+            ]
+          },
+          "control_advantage": {
+            "mean": 1.0774820246836838,
+            "std": 0.0,
+            "ci95": [
+              1.0774820246836838,
+              1.0774820246836838
+            ],
+            "n": 1,
+            "values": [
+              1.0774820246836838
+            ]
+          },
+          "specificity_ratio": {
+            "mean": 1.0293737672002035,
+            "std": 0.0,
+            "ci95": [
+              1.0293737672002035,
+              1.0293737672002035
+            ],
+            "n": 1,
+            "values": [
+              1.0293737672002035
+            ]
+          },
+          "wilcoxon_geometric_gt_control": {
+            "statistic": NaN,
+            "p": NaN
+          },
+          "matched_optimizer_control": {
+            "geometric_advantage": {
+              "mean": 1.1181921097469179,
+              "std": 0.0,
+              "ci95": [
+                1.1181921097469179,
+                1.1181921097469179
+              ],
+              "n": 1,
+              "values": [
+                1.1181921097469179
+              ]
+            },
+            "control_advantage": {
+              "mean": 1.086283860513809,
+              "std": 0.0,
+              "ci95": [
+                1.086283860513809,
+                1.086283860513809
+              ],
+              "n": 1,
+              "values": [
+                1.086283860513809
+              ]
+            },
+            "specificity_ratio": {
+              "mean": 1.0293737672002112,
+              "std": 0.0,
+              "ci95": [
+                1.0293737672002112,
+                1.0293737672002112
+              ],
+              "n": 1,
+              "values": [
+                1.0293737672002112
+              ]
+            },
+            "wilcoxon_geometric_gt_control": {
+              "statistic": NaN,
+              "p": NaN
+            }
+          },
+          "fourier_feature_ablation": {
+            "source_weights_resampled_B": {
+              "advantage": {
+                "mean": 1.09765319319813,
+                "std": 0.0,
+                "ci95": [
+                  1.09765319319813,
+                  1.09765319319813
+                ],
+                "n": 1,
+                "values": [
+                  1.09765319319813
+                ]
+              },
+              "curve_advantage": {
+                "mean": 1.2580725652180809,
+                "std": 0.0,
+                "ci95": [
+                  1.2580725652180809,
+                  1.2580725652180809
+                ],
+                "n": 1,
+                "values": [
+                  1.2580725652180809
+                ]
+              },
+              "matched_optimizer_advantage": {
+                "mean": 1.1066198051541658,
+                "std": 0.0,
+                "ci95": [
+                  1.1066198051541658,
+                  1.1066198051541658
+                ],
+                "n": 1,
+                "values": [
+                  1.1066198051541658
+                ]
+              }
+            },
+            "source_B_random_weights": {
+              "advantage": {
+                "mean": 0.8272185424937866,
+                "std": 0.0,
+                "ci95": [
+                  0.8272185424937866,
+                  0.8272185424937866
+                ],
+                "n": 1,
+                "values": [
+                  0.8272185424937866
+                ]
+              },
+              "curve_advantage": {
+                "mean": 0.8470358680790437,
+                "std": 0.0,
+                "ci95": [
+                  0.8470358680790437,
+                  0.8470358680790437
+                ],
+                "n": 1,
+                "values": [
+                  0.8470358680790437
+                ]
+              },
+              "matched_optimizer_advantage": {
+                "mean": 0.833976002609006,
+                "std": 0.0,
+                "ci95": [
+                  0.833976002609006,
+                  0.833976002609006
+                ],
+                "n": 1,
+                "values": [
+                  0.833976002609006
+                ]
+              }
+            }
+          }
+        },
+        "macro": {
+          "geometric_advantage": {
+            "mean": 1.1074423045275856,
+            "std": 0.002389209603894515,
+            "ci95": [
+              1.105752878214996,
+              1.1091317308401756
+            ],
+            "n": 2,
+            "values": [
+              1.105752878214996,
+              1.1091317308401756
+            ]
+          },
+          "control_advantage": {
+            "mean": 1.089661891011901,
+            "std": 0.01722493214925602,
+            "ci95": [
+              1.0774820246836838,
+              1.101841757340118
+            ],
+            "n": 2,
+            "values": [
+              1.101841757340118,
+              1.0774820246836838
+            ]
+          },
+          "specificity_ratio": {
+            "mean": 1.0164616942059894,
+            "std": 0.018260428746768875,
+            "ci95": [
+              1.0035496212117754,
+              1.0293737672002035
+            ],
+            "n": 2,
+            "values": [
+              1.0035496212117754,
+              1.0293737672002035
+            ]
+          },
+          "wilcoxon_geometric_gt_control": {
+            "statistic": 3.0,
+            "p": 0.25
+          },
+          "matched_optimizer_control": {
+            "geometric_advantage": {
+              "mean": 1.058577596587071,
+              "std": 0.08430765302492482,
+              "ci95": [
+                0.9989630834272241,
+                1.1181921097469179
+              ],
+              "n": 2,
+              "values": [
+                0.9989630834272241,
+                1.1181921097469179
+              ]
+            },
+            "control_advantage": {
+              "mean": 1.04085677280753,
+              "std": 0.06424360353333179,
+              "ci95": [
+                0.9954296851012511,
+                1.086283860513809
+              ],
+              "n": 2,
+              "values": [
+                0.9954296851012511,
+                1.086283860513809
+              ]
+            },
+            "specificity_ratio": {
+              "mean": 1.0164616942059448,
+              "std": 0.01826042874684314,
+              "ci95": [
+                1.0035496212116781,
+                1.0293737672002112
+              ],
+              "n": 2,
+              "values": [
+                1.0035496212116781,
+                1.0293737672002112
+              ]
+            },
+            "wilcoxon_geometric_gt_control": {
+              "statistic": 3.0,
+              "p": 0.25
+            }
+          },
+          "fourier_feature_ablation": {
+            "source_weights_resampled_B": {
+              "advantage": {
+                "mean": 1.0955320476097001,
+                "std": 0.0029997528589254334,
+                "ci95": [
+                  1.0934109020212701,
+                  1.09765319319813
+                ],
+                "n": 2,
+                "values": [
+                  1.0934109020212701,
+                  1.09765319319813
+                ]
+              },
+              "curve_advantage": {
+                "mean": 1.1954263723914105,
+                "std": 0.08859509552651752,
+                "ci95": [
+                  1.1327801795647399,
+                  1.2580725652180809
+                ],
+                "n": 2,
+                "values": [
+                  1.1327801795647399,
+                  1.2580725652180809
+                ]
+              },
+              "matched_optimizer_advantage": {
+                "mean": 1.0472164289156627,
+                "std": 0.08400906032724291,
+                "ci95": [
+                  0.9878130526771594,
+                  1.1066198051541658
+                ],
+                "n": 2,
+                "values": [
+                  0.9878130526771594,
+                  1.1066198051541658
+                ]
+              }
+            },
+            "source_B_random_weights": {
+              "advantage": {
+                "mean": 0.9047443289917805,
+                "std": 0.10963801869910396,
+                "ci95": [
+                  0.8272185424937866,
+                  0.9822701154897744
+                ],
+                "n": 2,
+                "values": [
+                  0.9822701154897744,
+                  0.8272185424937866
+                ]
+              },
+              "curve_advantage": {
+                "mean": 0.9211099844749517,
+                "std": 0.10475662002789633,
+                "ci95": [
+                  0.8470358680790437,
+                  0.9951841008708597
+                ],
+                "n": 2,
+                "values": [
+                  0.9951841008708597,
+                  0.8470358680790437
+                ]
+              },
+              "matched_optimizer_advantage": {
+                "mean": 0.860690931073089,
+                "std": 0.037780614151733324,
+                "ci95": [
+                  0.833976002609006,
+                  0.8874058595371721
+                ],
+                "n": 2,
+                "values": [
+                  0.8874058595371721,
+                  0.833976002609006
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "reference_meta": {
+    "heat": {
+      "0.02": {
+        "equation": "u_t = alpha u_xx",
+        "boundary": "periodic on [0, 1)",
+        "initial_condition": "sin(2*pi*x) + 0.5*sin(4*pi*x)",
+        "reference_solver": "closed-form Fourier-series solution",
+        "pde": "heat",
+        "parameter_name": "alpha",
+        "parameter": 0.02,
+        "nx": 32,
+        "nt": 17,
+        "output_dim": 1
+      },
+      "0.05": {
+        "equation": "u_t = alpha u_xx",
+        "boundary": "periodic on [0, 1)",
+        "initial_condition": "sin(2*pi*x) + 0.5*sin(4*pi*x)",
+        "reference_solver": "closed-form Fourier-series solution",
+        "pde": "heat",
+        "parameter_name": "alpha",
+        "parameter": 0.05,
+        "nx": 32,
+        "nt": 17,
+        "output_dim": 1
+      },
+      "0.1": {
+        "equation": "u_t = alpha u_xx",
+        "boundary": "periodic on [0, 1)",
+        "initial_condition": "sin(2*pi*x) + 0.5*sin(4*pi*x)",
+        "reference_solver": "closed-form Fourier-series solution",
+        "pde": "heat",
+        "parameter_name": "alpha",
+        "parameter": 0.1,
+        "nx": 32,
+        "nt": 17,
+        "output_dim": 1
+      }
+    }
+  },
+  "provenance": {
+    "source": "experiment_pde_transfer.run_pde_suite",
+    "metric": "advantage = MSE_scratch / MSE_transfer on full reference grid",
+    "control": "same-family control pretraining from the opposite target parameter",
+    "elapsed_seconds": 1.0427086353302002
+  },
+  "files": {
+    "results_json": "experiments/pde_transfer/pde_transfer_smoke_fourier_sigma_10.json",
+    "summary_svg": "experiments/pde_transfer/pde_transfer_smoke_fourier_sigma_10.svg"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "equation": "u_t + u u_x = nu u_xx",
+  "boundary": "periodic on [0, 1)",
+  "initial_condition": "sin(2*pi*x) + 0.25*sin(4*pi*x)",
+  "reference_solver": "pseudo-spectral RK4",
+  "energy_initial": 0.53125,
+  "energy_final": 0.03458991274237633,
+  "pde": "burgers",
+  "parameter_name": "nu",
+  "parameter": 0.02,
+  "nx": 128,
+  "nt": 101,
+  "output_dim": 1
+}

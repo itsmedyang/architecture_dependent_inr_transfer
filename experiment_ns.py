@@ -98,6 +98,7 @@ for _d in [OUT_DIR, CFD_DIR, CKPT_DIR]:
 #   scratch init   : seed + a*100_000 + d*100 + 20
 #   scratch batch  : seed + a*100_000 + d*100 + 21
 #   rand-ft batch  : seed + a*100_000 + d*100 + 30
+#   shuffled batch : seed + a*100_000 + d*100 + 40
 _ARCH_IDX = {"SIREN": 0, "ReLU MLP": 1, "Fourier Features": 2}
 _RE_IDX   = {100: 0, 400: 1, 1000: 2}
 _DIR_IDX  = {(100, 400): 0, (400, 1000): 1, (100, 1000): 2}
@@ -465,6 +466,27 @@ def make_model(arch_name: str, seed: int) -> nn.Module:
     return cls().to(DEVICE)
 
 
+def shuffle_trainable_weights(model: nn.Module, seed: int) -> None:
+    """
+    Shuffle trainable parameters in place while leaving fixed buffers such as
+    Fourier B untouched. This gives a randomized-source control that preserves
+    parameter marginals but destroys the learned source function.
+    """
+    set_seeds(seed)
+    params = [p for p in model.parameters() if p.requires_grad]
+    if not params:
+        return
+    flat = torch.cat([p.detach().reshape(-1).clone() for p in params])
+    perm = torch.randperm(flat.numel(), device=flat.device)
+    shuffled = flat[perm]
+    offset = 0
+    with torch.no_grad():
+        for p in params:
+            n = p.numel()
+            p.copy_(shuffled[offset : offset + n].reshape_as(p))
+            offset += n
+
+
 def train_steps(model: nn.Module,
                 coords: torch.Tensor, targets: torch.Tensor,
                 n_steps: int,
@@ -532,6 +554,8 @@ def _ft_seeds(seed: int, arch_name: str, Re0: int, Re1: int) -> dict[str, int]:
         "scr_init":   b + 20,
         "scr_batch":  b + 21,
         "rand_batch": b + 30,
+        "shuf_seed":  b + 40,
+        "shuf_batch": b + 41,
     }
 
 
@@ -591,7 +615,8 @@ def _load_pretrained(arch_name: str, seed: int, Re: int,
 def run_ns_experiment(seeds: list[int] | None = None,
                       t_pre: int = T_PRE,
                       t_ft:  int = T_FT,
-                      verbose: bool = True) -> dict:
+                      verbose: bool = True,
+                      shuffled_control: bool = False) -> dict:
     """
     Full NS INR transfer experiment.
 
@@ -614,6 +639,8 @@ def run_ns_experiment(seeds: list[int] | None = None,
     # ── Load / generate CFD data (cached on disk) ──────────────────────
     print("=" * 70)
     print("NS INR EXPERIMENT")
+    if shuffled_control:
+        print("  Shuffled-weight source control: enabled")
     print(f"  Device : {DEVICE}  |  Grid : {GRID_N}²  |  T_pre={t_pre}  T_ft={t_ft}")
     print("=" * 70)
     print("\nLoading CFD data…")
@@ -640,10 +667,15 @@ def run_ns_experiment(seeds: list[int] | None = None,
 
         for seed in seeds:
             seed_str = str(seed)
-            done_dirs = set(raw.get(seed_str, {}).get(arch_name, {}).keys())
+            arch_raw = raw.get(seed_str, {}).get(arch_name, {})
+            done_dirs = set(arch_raw.keys())
+            all_requested_done = done_dirs >= all_dir_labels and (
+                not shuffled_control
+                or all("A_shuf" in arch_raw.get(label, {}) for label in all_dir_labels)
+            )
 
             # Skip entirely if every direction is already recorded
-            if done_dirs >= all_dir_labels:
+            if all_requested_done:
                 print(f"  [skip] seed={seed} — all directions done.")
                 continue
 
@@ -678,13 +710,46 @@ def run_ns_experiment(seeds: list[int] | None = None,
                 label = DIRECTION_LABELS[(Re0, Re1)]
 
                 # Skip if this direction was already completed in a prior run
-                if label in done_dirs:
+                if label in done_dirs and (
+                    not shuffled_control
+                    or "A_shuf" in raw.get(seed_str, {}).get(arch_name, {}).get(label, {})
+                ):
                     if verbose:
                         print(f"    [skip] {label} already done.")
                     continue
 
                 coords1, targets1 = datasets[Re1]
                 s = _ft_seeds(seed, arch_name, Re0, Re1)
+
+                existing_result = raw.get(seed_str, {}).get(arch_name, {}).get(label)
+                if (
+                    shuffled_control
+                    and existing_result is not None
+                    and "A_shuf" not in existing_result
+                    and "mse_scr" in existing_result
+                ):
+                    model_shuf = copy.deepcopy(pretrained[Re0])
+                    shuffle_trainable_weights(model_shuf, seed=s["shuf_seed"])
+                    train_steps(model_shuf, coords1, targets1, t_ft, lr=LR,
+                                batch_seed=s["shuf_batch"])
+                    mse_shuf = eval_mse(model_shuf, coords1, targets1)
+                    del model_shuf
+                    eps = 1e-30
+                    A_shuf = 10.0 * math.log10(
+                        (existing_result["mse_scr"] + eps) / (mse_shuf + eps)
+                    )
+                    existing_result.update({
+                        "mse_shuf": float(mse_shuf),
+                        "A_shuf": float(A_shuf),
+                    })
+                    raw[seed_str][arch_name][label] = existing_result
+                    _save_partial_raw(raw)
+                    if verbose:
+                        print(
+                            f"    {label}: added shuffled control "
+                            f"A_shuf={A_shuf:+.2f} dB  shuf={mse_shuf:.3e}"
+                        )
+                    continue
 
                 # a. Geometric fine-tune (Re0 → Re1)
                 model_geo = copy.deepcopy(pretrained[Re0])
@@ -707,26 +772,57 @@ def run_ns_experiment(seeds: list[int] | None = None,
                 mse_rnd = eval_mse(model_rnd, coords1, targets1)
                 del model_rnd
 
+                mse_shuf = None
+                if shuffled_control:
+                    model_shuf = copy.deepcopy(pretrained[Re0])
+                    shuffle_trainable_weights(model_shuf, seed=s["shuf_seed"])
+                    train_steps(model_shuf, coords1, targets1, t_ft, lr=LR,
+                                batch_seed=s["shuf_batch"])
+                    mse_shuf = eval_mse(model_shuf, coords1, targets1)
+                    del model_shuf
+
                 # Transfer advantages in dB: A > 0 ⟺ transfer beats scratch
                 eps = 1e-30
                 A_geo  = 10.0 * math.log10((mse_scr + eps) / (mse_geo  + eps))
                 A_rand = 10.0 * math.log10((mse_scr + eps) / (mse_rnd  + eps))
+                A_shuf = (
+                    10.0 * math.log10((mse_scr + eps) / (mse_shuf + eps))
+                    if mse_shuf is not None
+                    else None
+                )
 
-                raw[seed_str][arch_name][label] = {
+                result = {
                     "mse_geo":  float(mse_geo),
                     "mse_rnd":  float(mse_rnd),
                     "mse_scr":  float(mse_scr),
                     "A_geo":    float(A_geo),
                     "A_rand":   float(A_rand),
                 }
+                if mse_shuf is not None and A_shuf is not None:
+                    result.update({
+                        "mse_shuf": float(mse_shuf),
+                        "A_shuf": float(A_shuf),
+                    })
+                raw[seed_str][arch_name][label] = result
                 # ← Save partial results immediately after each direction
                 _save_partial_raw(raw)
 
                 if verbose:
-                    print(f"    {label}: "
-                          f"A_geo={A_geo:+.2f} dB  "
-                          f"A_rand={A_rand:+.2f} dB  "
-                          f"(scr={mse_scr:.3e}  geo={mse_geo:.3e}  rnd={mse_rnd:.3e})")
+                    msg = (
+                        f"    {label}: "
+                        f"A_geo={A_geo:+.2f} dB  "
+                        f"A_rand={A_rand:+.2f} dB"
+                    )
+                    if A_shuf is not None:
+                        msg += f"  A_shuf={A_shuf:+.2f} dB"
+                    msg += (
+                        f"  (scr={mse_scr:.3e}  geo={mse_geo:.3e}  "
+                        f"rnd={mse_rnd:.3e}"
+                    )
+                    if mse_shuf is not None:
+                        msg += f"  shuf={mse_shuf:.3e}"
+                    msg += ")"
+                    print(msg)
 
             # Free GPU memory before next seed
             for m in pretrained.values():
@@ -768,6 +864,12 @@ def run_ns_experiment(seeds: list[int] | None = None,
             "wilcoxon_alt":   "greater (A_geo > A_rand) for main test; two-sided for pairwise",
         },
     }
+    if shuffled_control:
+        out["pairwise_A_shuf"] = _pairwise_wilcoxon(raw, seeds, "A_shuf")
+        out["provenance"]["shuffled_control"] = (
+            "Copy designated-source checkpoint, shuffle trainable parameters, "
+            "then fine-tune to target with the same budget."
+        )
 
     outfile = OUT_DIR / "ns_results.json"
     with open(outfile, "w", encoding="utf-8") as f:
@@ -825,6 +927,7 @@ def _aggregate(raw: dict, seeds: list[int]) -> dict:
             A_geo_vals  = [raw[str(s)][arch_name][label]["A_geo"]  for s in seeds]
             A_rand_vals = [raw[str(s)][arch_name][label]["A_rand"] for s in seeds]
             diff_vals   = [g - r for g, r in zip(A_geo_vals, A_rand_vals)]
+            has_shuffled = all("A_shuf" in raw[str(s)][arch_name][label] for s in seeds)
 
             def _wilcoxon(alt: str):
                 # Guard: wilcoxon requires at least one non-zero difference
@@ -843,6 +946,24 @@ def _aggregate(raw: dict, seeds: list[int]) -> dict:
                 "wilcoxon_two_sided": _wilcoxon("two-sided"),
                 "re_distance":        round(abs(math.log(Re1 / Re0)), 6),
             }
+            if has_shuffled:
+                A_shuf_vals = [raw[str(s)][arch_name][label]["A_shuf"] for s in seeds]
+                shuf_diff_vals = [g - sh for g, sh in zip(A_geo_vals, A_shuf_vals)]
+
+                def _wilcoxon_shuf(alt: str):
+                    diffs = [g - sh for g, sh in zip(A_geo_vals, A_shuf_vals)]
+                    if len(set(np.round(diffs, 10))) > 1:
+                        stat, p = sp_stats.wilcoxon(
+                            A_geo_vals, A_shuf_vals, alternative=alt)
+                        return {"statistic": float(stat), "p": float(p)}
+                    return {"statistic": float("nan"), "p": float("nan")}
+
+                summary[arch_name][label].update({
+                    "A_shuf": _summarize(A_shuf_vals),
+                    "A_geo_minus_shuf": _summarize(shuf_diff_vals),
+                    "wilcoxon_geo_gt_shuf": _wilcoxon_shuf("greater"),
+                    "wilcoxon_geo_ne_shuf": _wilcoxon_shuf("two-sided"),
+                })
     return summary
 
 
@@ -1016,6 +1137,11 @@ if __name__ == "__main__":
     parser.add_argument("--t-pre",  type=int, default=None)
     parser.add_argument("--t-ft",   type=int, default=None)
     parser.add_argument("--verbose", action="store_true", default=True)
+    parser.add_argument(
+        "--shuffled-control",
+        action="store_true",
+        help="Add a shuffled-weight source control for NS specificity.",
+    )
     args = parser.parse_args()
 
     if args.experiment == "cfd":
@@ -1028,6 +1154,7 @@ if __name__ == "__main__":
             t_pre=args.t_pre or 5_000,
             t_ft=args.t_ft  or 1_000,
             verbose=args.verbose,
+            shuffled_control=args.shuffled_control,
         )
         print_summary(out)
 
@@ -1037,6 +1164,7 @@ if __name__ == "__main__":
             t_pre=args.t_pre or T_PRE,
             t_ft=args.t_ft  or T_FT,
             verbose=args.verbose,
+            shuffled_control=args.shuffled_control,
         )
         print_summary(out)
         plot_ns_results(out, save=True)

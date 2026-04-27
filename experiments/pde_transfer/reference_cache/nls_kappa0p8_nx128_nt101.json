@@ -1,0 +1,14 @@
+{
+  "equation": "i u_t + 0.5 u_xx + kappa |u|^2 u = 0",
+  "boundary": "periodic on [-10, 10)",
+  "initial_condition": "sech(x)",
+  "reference_solver": "Strang split-step Fourier",
+  "mass_initial": 1.9999999916883997,
+  "mass_max_relative_drift": 6.00852703423858e-13,
+  "pde": "nls",
+  "parameter_name": "kappa",
+  "parameter": 0.8,
+  "nx": 128,
+  "nt": 101,
+  "output_dim": 2
+}

@@ -24,7 +24,42 @@ python experiment_scaling_law.py               # Scaling law (H0: slope=1 test)
 python experiment_critical_control.py          # CKA with independent seeds
 ```
 
-### 3. Generate figures
+### 3. Optional PDE suite
+Use the conda GPU Python directly on this machine:
+
+```powershell
+& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_pde_transfer.py --profile smoke --pdes heat burgers nls
+& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_pde_transfer.py --profile quick --pdes heat burgers nls
+```
+
+Reviewer-response PDE controls:
+
+```powershell
+& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_pde_transfer.py --profile smoke --pdes heat burgers nls --matched-optimizer-control --fourier-feature-ablation --save-curves --output-suffix reviewer_controls_smoke
+& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_pde_transfer.py --profile quick --pdes heat burgers nls --matched-optimizer-control --fourier-feature-ablation --save-curves --output-suffix reviewer_controls
+& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_pde_transfer.py --profile quick --pdes heat burgers nls --fourier-sigma-sweep --fourier-sigmas 0.5 1 2 5 10 --matched-optimizer-control --fourier-feature-ablation --output-suffix reviewer_sigma
+```
+
+Optional NS shuffled-weight null:
+
+```powershell
+& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_ns.py --experiment pilot --t-pre 5000 --t-ft 1000 --shuffled-control
+& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_ns.py --experiment full --shuffled-control
+```
+
+This suite covers:
+
+- heat equation with closed-form Fourier reference solution,
+- viscous Burgers with pseudo-spectral RK4 reference solver,
+- nonlinear focusing cubic NLS with split-step Fourier reference solver.
+
+To attach the PDE-suite outputs to a revision manifest:
+
+```powershell
+& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' run_revision_experiments.py --quick --with-pde-suite --pde-profile smoke --skip-1d --skip-2d --skip-sigma --skip-diagnostics --skip-scaling
+```
+
+### 4. Generate figures
 ```bash
 python generate_figures.py
 ```

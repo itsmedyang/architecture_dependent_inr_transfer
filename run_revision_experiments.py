@@ -17,6 +17,8 @@ The first two regenerate the saved multiseed JSONs with the new curve-aware
 metrics. The latter three produce the genuinely new reviewer-facing experiments.
 Optional flags add the family-fairness sweeps requested in review:
 SIREN omega/init-scale sweeps and ReLU width/depth/fine-tune-LR sweeps.
+PDE-specific flags add matched optimizer controls, Fourier feature-map reuse
+ablations, saved target-phase curves, and Fourier sigma sweeps.
 """
 
 from __future__ import annotations
@@ -51,8 +53,10 @@ def load_json(path: Path) -> dict:
         return json.load(f)
 
 
-def latest_optional_file(pattern: str) -> Path | None:
-    matches = sorted(ROOT.glob(pattern))
+def latest_optional_file(pattern: str, exclude_contains: tuple[str, ...] = ()) -> Path | None:
+    matches = sorted(
+        path for path in ROOT.glob(pattern) if not any(token in path.name for token in exclude_contains)
+    )
     return matches[-1] if matches else None
 
 
@@ -74,6 +78,8 @@ def build_manifest(
     arch_1d: dict | None,
     arch_2d: dict | None,
     sigma_ablation: dict | None,
+    pde_transfer: dict | None,
+    pde_sigma_sweep: dict | None,
     fairness_sweeps: dict | None,
     cross_arch: dict | None,
     scaling_arch: dict | None,
@@ -113,6 +119,45 @@ def build_manifest(
     if sigma_ablation is not None:
         files["sigma_ablation_2d"] = "experiments/sigma_ablation_2d/2d_sigma_ablation.json"
         headline_metrics["sigma_ablation_2d"] = sigma_ablation.get("summary", {})
+
+    if pde_transfer is not None:
+        profile_name = pde_transfer.get("profile", {}).get("name", "unknown")
+        pde_files = pde_transfer.get("files", {})
+        files["pde_transfer"] = pde_files.get(
+            "results_json", f"experiments/pde_transfer/pde_transfer_{profile_name}.json"
+        )
+        files["pde_transfer_summary"] = pde_files.get(
+            "summary_svg", f"experiments/pde_transfer/pde_transfer_{profile_name}.svg"
+        )
+        headline_metrics["pde_transfer"] = {
+            pde_name: {
+                arch_name: {
+                    "macro_geometric_mean": vals.get("macro", {})
+                    .get("geometric_advantage", {})
+                    .get("mean"),
+                    "macro_control_mean": vals.get("macro", {})
+                    .get("control_advantage", {})
+                    .get("mean"),
+                    "macro_specificity_mean": vals.get("macro", {})
+                    .get("specificity_ratio", {})
+                    .get("mean"),
+                    "wilcoxon_p": vals.get("macro", {})
+                    .get("wilcoxon_geometric_gt_control", {})
+                    .get("p"),
+                }
+                for arch_name, vals in pde_summary.items()
+            }
+            for pde_name, pde_summary in pde_transfer.get("summary", {}).items()
+        }
+
+    if pde_sigma_sweep is not None:
+        pde_sigma_files = pde_sigma_sweep.get("files", {})
+        files["pde_fourier_sigma_sweep"] = pde_sigma_files.get(
+            "results_json", "experiments/pde_transfer/pde_fourier_sigma_unknown.json"
+        )
+        headline_metrics["pde_fourier_sigma_sweep"] = pde_sigma_sweep.get(
+            "summary_by_sigma", {}
+        )
 
     if fairness_sweeps:
         headline_metrics["fairness_sweeps_2d"] = {}
@@ -170,6 +215,10 @@ def build_from_saved(timestamp: str) -> tuple[Path, dict]:
     arch_1d_path = ROOT / "experiments" / "multiseed" / "architecture_multiseed.json"
     arch_2d_path = ROOT / "experiments" / "multiseed" / "2d_architecture_multiseed.json"
     sigma_path = ROOT / "experiments" / "sigma_ablation_2d" / "2d_sigma_ablation.json"
+    pde_path = latest_optional_file(
+        "experiments/pde_transfer/pde_transfer_*.json", exclude_contains=("fourier_sigma",)
+    )
+    pde_sigma_path = latest_optional_file("experiments/pde_transfer/pde_fourier_sigma_*.json")
     fairness_paths = {key: path for key, path in FAIRNESS_SWEEP_PATHS.items() if path.exists()}
     cross_arch_path = latest_optional_file("experiments/cross_arch_diagnostics_*/results.json")
     scaling_arch_path = ROOT / "experiments" / "scaling_law_architectures" / "scaling_law_architectures.json"
@@ -179,6 +228,8 @@ def build_from_saved(timestamp: str) -> tuple[Path, dict]:
         arch_1d=load_json(arch_1d_path) if arch_1d_path.exists() else None,
         arch_2d=load_json(arch_2d_path) if arch_2d_path.exists() else None,
         sigma_ablation=load_json(sigma_path) if sigma_path.exists() else None,
+        pde_transfer=load_json(pde_path) if pde_path is not None else None,
+        pde_sigma_sweep=load_json(pde_sigma_path) if pde_sigma_path is not None else None,
         fairness_sweeps={key: load_json(path) for key, path in fairness_paths.items()} or None,
         cross_arch=load_json(cross_arch_path) if cross_arch_path is not None else None,
         scaling_arch=load_json(scaling_arch_path) if scaling_arch_path.exists() else None,
@@ -199,6 +250,36 @@ def main():
     parser.add_argument("--skip-sigma", action="store_true", help="Skip the 2D Fourier sigma ablation")
     parser.add_argument("--skip-diagnostics", action="store_true", help="Skip cross-architecture diagnostics")
     parser.add_argument("--skip-scaling", action="store_true", help="Skip the cross-architecture scaling-law audit")
+    parser.add_argument("--with-pde-suite", action="store_true", help="Run optional heat/Burgers/NLS PDE transfer suite")
+    parser.add_argument("--pde-profile", choices=["smoke", "quick", "paper"], default=None)
+    parser.add_argument("--pdes", choices=["heat", "burgers", "nls"], nargs="+", default=None)
+    parser.add_argument(
+        "--pde-fourier-sigma",
+        type=float,
+        default=10.0,
+        help="Fourier feature scale for the ordinary PDE suite.",
+    )
+    parser.add_argument(
+        "--pde-matched-optimizer-control",
+        action="store_true",
+        help="Add PDE scratch baselines using the fine-tuning learning rate.",
+    )
+    parser.add_argument(
+        "--pde-fourier-feature-ablation",
+        action="store_true",
+        help="Add PDE Fourier B-reuse/weight-reuse ablations.",
+    )
+    parser.add_argument(
+        "--pde-save-curves",
+        action="store_true",
+        help="Save target-phase mini-batch loss curves for PDE experiments.",
+    )
+    parser.add_argument(
+        "--with-pde-fourier-sigma-sweep",
+        action="store_true",
+        help="Run Fourier-only sigma sweeps on the PDE suite.",
+    )
+    parser.add_argument("--pde-fourier-sigmas", type=float, nargs="+", default=None)
     parser.add_argument("--with-fairness", action="store_true", help="Run all optional reviewer-facing fairness sweeps")
     parser.add_argument("--with-siren-sweep", action="store_true", help="Run the optional 2D SIREN omega_0 and init-scale sweeps")
     parser.add_argument("--with-relu-sweeps", action="store_true", help="Run the optional 2D ReLU width/depth/ft-lr sweeps")
@@ -227,6 +308,7 @@ def main():
     from experiment_cross_architecture_diagnostics import main as run_cross_arch_diagnostics
     from experiment_scaling_law_architectures import run_scaling_architectures, save_results as save_scaling_arch_results
     from experiment_2d_fairness_sweeps import run_fairness_sweeps
+    from experiment_pde_transfer import run_pde_fourier_sigma_sweep, run_pde_suite
 
     timestamp = args.timestamp or datetime.now().strftime("%Y%m%d_%H%M%S")
     run_dir = RUNS_DIR / timestamp
@@ -253,6 +335,19 @@ def main():
     relu_ft_lrs = args.relu_ft_lrs
     if relu_ft_lrs is None:
         relu_ft_lrs = [1e-4, 3e-4] if args.quick else [3e-5, 1e-4, 3e-4]
+    pde_profile = args.pde_profile or ("smoke" if args.quick else "quick")
+    pdes = args.pdes or ["heat", "burgers", "nls"]
+    pde_fourier_sigmas = args.pde_fourier_sigmas
+    if pde_fourier_sigmas is None:
+        pde_fourier_sigmas = [1.0, 10.0] if args.quick else [0.5, 1.0, 2.0, 5.0, 10.0]
+    pde_output_suffix = None
+    if (
+        args.pde_matched_optimizer_control
+        or args.pde_fourier_feature_ablation
+        or args.pde_save_curves
+        or args.pde_fourier_sigma != 10.0
+    ):
+        pde_output_suffix = "reviewer_controls"
     run_siren_sweep = args.with_fairness or args.with_siren_sweep
     run_relu_sweeps = args.with_fairness or args.with_relu_sweeps
 
@@ -269,10 +364,24 @@ def main():
         print(f"ReLU widths: {relu_widths}")
         print(f"ReLU depths: {relu_depths}")
         print(f"ReLU ft lrs: {relu_ft_lrs}")
+    if args.with_pde_suite:
+        print(f"PDE suite profile: {pde_profile}")
+        print(f"PDE suite families: {pdes}")
+        print(f"PDE Fourier sigma: {args.pde_fourier_sigma:g}")
+    if args.with_pde_fourier_sigma_sweep:
+        print(f"PDE Fourier sigma sweep profile: {pde_profile}")
+        print(f"PDE Fourier sigma sweep families: {pdes}")
+        print(f"PDE Fourier sigmas: {pde_fourier_sigmas}")
+    if args.pde_matched_optimizer_control:
+        print("PDE matched optimizer control: enabled")
+    if args.pde_fourier_feature_ablation:
+        print("PDE Fourier feature-map ablation: enabled")
 
     arch_1d = None
     arch_2d = None
     sigma_ablation = None
+    pde_transfer = None
+    pde_sigma_sweep = None
     fairness_sweeps = {}
     cross_arch = None
     scaling_arch = None
@@ -285,6 +394,8 @@ def main():
         - int(args.skip_sigma)
         - int(args.skip_diagnostics)
         - int(args.skip_scaling)
+        + int(args.with_pde_suite)
+        + int(args.with_pde_fourier_sigma_sweep)
         + int(run_siren_sweep)
         + int(run_relu_sweeps)
     )
@@ -302,6 +413,34 @@ def main():
     if not args.skip_sigma:
         print(f"\n[{step}/{total}] 2D Fourier sigma ablation with random controls")
         sigma_ablation = run_sigma_ablation(seeds=seeds, sigmas=sigmas)
+        step += 1
+
+    if args.with_pde_suite:
+        print(f"\n[{step}/{total}] Heat/Burgers/NLS PDE transfer suite")
+        pde_transfer = run_pde_suite(
+            pdes=pdes,
+            seeds=seeds if pde_profile != "smoke" else seeds[:1],
+            profile_name=pde_profile,
+            fourier_sigma=args.pde_fourier_sigma,
+            matched_optimizer_control=args.pde_matched_optimizer_control,
+            fourier_feature_ablation=args.pde_fourier_feature_ablation,
+            save_curves=args.pde_save_curves,
+            output_suffix=pde_output_suffix,
+        )
+        step += 1
+
+    if args.with_pde_fourier_sigma_sweep:
+        print(f"\n[{step}/{total}] PDE Fourier sigma sweep")
+        pde_sigma_sweep = run_pde_fourier_sigma_sweep(
+            pdes=pdes,
+            sigmas=pde_fourier_sigmas,
+            seeds=seeds if pde_profile != "smoke" else seeds[:1],
+            profile_name=pde_profile,
+            matched_optimizer_control=args.pde_matched_optimizer_control,
+            fourier_feature_ablation=args.pde_fourier_feature_ablation,
+            save_curves=args.pde_save_curves,
+            output_suffix="reviewer_sigma",
+        )
         step += 1
 
     if run_siren_sweep:
@@ -368,6 +507,8 @@ def main():
         arch_1d=arch_1d,
         arch_2d=arch_2d,
         sigma_ablation=sigma_ablation,
+        pde_transfer=pde_transfer,
+        pde_sigma_sweep=pde_sigma_sweep,
         fairness_sweeps=fairness_sweeps or None,
         cross_arch=cross_arch,
         scaling_arch=scaling_arch,

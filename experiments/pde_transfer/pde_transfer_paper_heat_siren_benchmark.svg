@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="310" viewBox="0 0 340 310">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#222}.title{font-size:16px;font-weight:700}.label{font-size:11px}.tick{font-size:10px;fill:#555}.legend{font-size:11px}</style>
+<text x="170.0" y="24" text-anchor="middle" class="title">heat</text>
+<line x1="48" y1="54" x2="48" y2="224" stroke="#333" stroke-width="1"/>
+<line x1="48" y1="224" x2="288" y2="224" stroke="#333" stroke-width="1"/>
+<line x1="48" y1="210.2" x2="288" y2="210.2" stroke="#777" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="40" y="228" text-anchor="end" class="tick">0</text>
+<text x="40" y="214.2" text-anchor="end" class="tick">1x</text>
+<text x="40" y="58" text-anchor="end" class="tick">12.3x</text>
+<rect x="157.0" y="76.2" width="18" height="147.8" fill="#4682b4"><title>heat SIREN source: 10.7x</title></rect>
+<rect x="170.0" y="173.8" width="18" height="50.2" fill="#f08080"><title>heat SIREN control: 3.63x</title></rect>
+<text x="168.0" y="242" text-anchor="middle" class="label">SIREN</text>
+<rect x="48" y="263" width="10" height="10" fill="#4682b4"/><text x="63" y="272" class="legend">source transfer</text>
+<rect x="174" y="263" width="10" height="10" fill="#f08080"/><text x="189" y="272" class="legend">control transfer</text>
+</svg>

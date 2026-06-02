@@ -3004,5 +3004,5 @@
       "curve_metric": "exp(mean_t log((L_scratch(t)+eps)/(L_transfer(t)+eps))) over the fine-tuning horizon"
     }
   },
-  "description": "2D all-architecture geometric-vs-random transfer comparison with bootstrap 95% CIs"
+  "description": "Two-parameter 1D family structured-vs-random transfer comparison with bootstrap 95% CIs"
 }

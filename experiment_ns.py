@@ -1073,10 +1073,10 @@ def plot_ns_results(out: dict, save: bool = True) -> None:
         rnd_errs_t = np.array(rnd_errs).T
 
         ax.bar(x - width / 2, geo_means, width,
-               label="Geometric", color="steelblue", edgecolor="k", linewidth=1.2,
+               label="Designated source", color="steelblue", edgecolor="k", linewidth=1.2,
                yerr=geo_errs_t, capsize=4, error_kw={"elinewidth": 1.5})
         ax.bar(x + width / 2, rnd_means, width,
-               label="Random control", color="coral", edgecolor="k", linewidth=1.2,
+               label="Alternate source", color="coral", edgecolor="k", linewidth=1.2,
                yerr=rnd_errs_t, capsize=4, error_kw={"elinewidth": 1.5})
 
         ax.axhline(0, color="red", linestyle="--", linewidth=1.0, alpha=0.6,
@@ -1088,15 +1088,15 @@ def plot_ns_results(out: dict, save: bool = True) -> None:
         ax.grid(axis="y", alpha=0.3)
         ax.legend(fontsize=9)
 
-        # Annotate Wilcoxon p-values above each geometric bar
+        # Annotate the designated-versus-alternate source comparison reported in the paper
         for xi, arch_name in zip(x, arch_names):
-            w = out["summary"][arch_name][label]["wilcoxon_greater"]
+            w = out["summary"][arch_name][label]["wilcoxon_two_sided"]
             p = w["p"]
             ann = f"p={p:.3f}" if not math.isnan(p) else ""
             ax.text(xi - width / 2, geo_means[list(arch_names).index(arch_name)] + 0.3,
                     ann, ha="center", va="bottom", fontsize=7, color="navy")
 
-    fig.suptitle("NS Lid-Driven Cavity: Geometric vs Random-Control Transfer",
+    fig.suptitle("NS Lid-Driven Cavity: Designated vs Alternate Source Transfer",
                  fontsize=13, y=1.02)
     plt.tight_layout()
 

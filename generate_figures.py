@@ -538,8 +538,8 @@ def figure_scaling_law(quick=False):
 
 
 def figure_2d_transfer_collapse():
-    """Figure: 1D vs 2D geometric transfer comparison from multiseed data."""
-    print("Generating Figure: 1D vs 2D transfer comparison...")
+    """Figure: 1D vs two-parameter-family structured transfer comparison."""
+    print("Generating Figure: 1D vs two-parameter-family transfer comparison...")
 
     arch_data = load_architecture_multiseed_data()
     try:
@@ -557,7 +557,7 @@ def figure_2d_transfer_collapse():
             "specificity requires separate random-control evaluation."
         )
 
-    categories = ['1D\n(SIREN)', '1D\n(Fourier)', '2D\n(dx only)', '2D\n(dy only)', '2D\n(both)']
+    categories = ['1D\n(SIREN)', '1D\n(Fourier)', '2-param\n(x only)', '2-param\n(y only)', '2-param\n(both)']
     means = [
         arch_data['summary']['SIREN']['geometric']['mean'],
         arch_data['summary']['Fourier Features']['geometric']['mean'],
@@ -590,7 +590,7 @@ def figure_2d_transfer_collapse():
         capsize=5,
     )
     ax.set_ylabel('Transfer Advantage ($A_{transfer}$)', fontsize=12)
-    ax.set_title('Corrected Geometric Transfer in 1D and 2D (10 seeds)', fontsize=14)
+    ax.set_title('Structured Transfer in 1D and Two-Parameter Family (10 seeds)', fontsize=14)
     ax.grid(axis='y', alpha=0.3)
     ax.axhline(y=1.0, color='red', linestyle='--', alpha=0.5, label='No advantage')
     ax.legend()
@@ -628,24 +628,24 @@ def figure_2d_transfer_collapse():
 
 
 def figure_2d_specificity():
-    """Figure: 2D geometric-vs-random transfer comparison across architectures."""
-    print("Generating Figure: 2D specificity comparison...")
+    """Figure: two-parameter-family structured-vs-random transfer comparison."""
+    print("Generating Figure: two-parameter-family specificity comparison...")
 
     try:
         data = load_2d_architecture_multiseed_data()
         architectures = ["SIREN", "ReLU MLP", "Fourier Features"]
-        title = "2D Geometric vs Random-Control Transfer by Architecture (10 seeds)"
-        description = "2D all-architecture geometric-vs-random transfer comparison with bootstrap 95% CIs"
+        title = "Two-Parameter 1D Family: Structured vs Random Transfer by Architecture (10 seeds)"
+        description = "Two-parameter 1D family structured-vs-random transfer comparison with bootstrap 95% CIs"
         use_all_arch = True
     except Exception:
         data = load_2d_random_multiseed_data()
         architectures = ["SIREN"]
-        title = "2D Geometric vs Random-Control Transfer (SIREN, 10 seeds)"
-        description = "2D SIREN geometric-vs-random transfer comparison with bootstrap 95% CIs"
+        title = "Two-Parameter 1D Family: Structured vs Random Transfer (SIREN, 10 seeds)"
+        description = "Two-parameter 1D family structured-vs-random transfer comparison with bootstrap 95% CIs"
         use_all_arch = False
 
     directions = ["dx_only", "dy_only", "both"]
-    labels = ["dx only", "dy only", "both"]
+    labels = ["x only", "y only", "both"]
     width = 0.36
     fig, axes = plt.subplots(1, len(architectures), figsize=(5.2 * len(architectures), 5.5))
     if len(architectures) == 1:
@@ -674,7 +674,7 @@ def figure_2d_specificity():
             linewidth=1.2,
             yerr=geometric_yerr,
             capsize=5,
-            label="Geometric",
+            label="Structured target",
         )
         bars_rnd = ax.bar(
             x + width / 2,
@@ -708,10 +708,18 @@ def figure_2d_specificity():
                 )
 
     handles, labels_for_legend = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels_for_legend, loc="upper center", ncol=2, frameon=False)
-    fig.suptitle(title, fontsize=15, y=0.99)
+    fig.legend(
+        handles,
+        labels_for_legend,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.98),
+        ncol=2,
+        frameon=False,
+        fontsize=11,
+    )
+    fig.suptitle(title, fontsize=15, y=1.05)
 
-    plt.tight_layout(rect=(0, 0, 1, 0.93))
+    plt.tight_layout(rect=(0, 0, 1, 0.86))
     plt.savefig(OUT_DIR / "fig_2d_specificity.png", dpi=150, bbox_inches="tight")
 
     metadata = {

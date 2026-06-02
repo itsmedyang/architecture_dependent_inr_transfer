@@ -1,1 +1,23 @@
 papers/
+
+# Root-level manuscript draft outputs
+main_final_check*
+main_final_nn*
+
+# Paper audit renders
+papers/figure_audit-*.png
+papers/figure_audit_post-*.png
+
+# LaTeX and local build artifacts
+*.aux
+*.bbl
+*.blg
+*.out
+*.spl
+*.abs
+*.log
+
+# Local notes and non-essential docs
+*.md
+!README.md
+*.txt

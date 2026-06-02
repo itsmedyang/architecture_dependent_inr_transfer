@@ -1,22 +1,28 @@
-## Architecture-Dependent INR Transfer
+# Architecture-Dependent INR Transfer
 
-This folder is a curated cleanup of the former `Neural Hilbert` workspace.
-It keeps the files needed for the current paper, the current revision
-pipeline, the generated figures, the saved experiment summaries, and the
-latest saved model checkpoints.
+This repository is the code-and-artifacts bundle for the current
+architecture-dependent transfer study in implicit neural representations
+(INRs). It keeps the runnable experiment scripts, cached experiment outputs,
+generated figures, and the latest saved Navier-Stokes checkpoints needed to
+reproduce the current experiment pipeline.
 
-### Main entry points
+Paper drafts, LaTeX build outputs, audit renders, and local notes are
+intentionally kept out of Git.
 
-- Paper source: `main_final.tex`
-- Formatting reference: `template.tex`
-- Clean runner alias: `main.py`
-- Main experiment runner: `run_revision_experiments.py`
-- Figure regeneration: `generate_figures.py`
+## What Is Tracked
 
-### Included code
+- experiment runners used by the current study pipeline
+- saved JSON summaries and cached outputs for the reported experiments
+- regenerated paper figures under `figures/`
+- Navier-Stokes checkpoints and CFD cache files
 
-The top level keeps the runnable scripts used by the current revision
-pipeline:
+## Main Entry Points
+
+- `main.py`: lightweight runner alias
+- `run_revision_experiments.py`: main batch runner for combined experiment manifests
+- `generate_figures.py`: regenerate paper figures from saved outputs
+
+## Core Scripts
 
 - `run_revision_experiments.py`
 - `experiment_multiseed.py`
@@ -33,7 +39,7 @@ pipeline:
 - `seed_utils.py`
 - `generate_figures.py`
 
-### Included artifacts
+## Included Artifacts
 
 - `figures/`
 - `experiments/multiseed/`
@@ -46,63 +52,69 @@ pipeline:
 - `experiments/ns/`
 - `experiments/pde_transfer/`
 
-### Optional PDE suite
+## Optional PDE Suite
 
-`experiment_pde_transfer.py` adds heat, viscous Burgers, and nonlinear focusing
-NLS transfer experiments for the same SIREN/ReLU/Fourier architecture families.
-Run with the conda GPU environment:
+`experiment_pde_transfer.py` adds heat, viscous Burgers, and focusing cubic
+NLS transfer experiments for the same SIREN, ReLU, and Fourier-feature
+families.
 
-```powershell
-& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_pde_transfer.py --profile smoke --pdes heat burgers nls
-& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_pde_transfer.py --profile quick --pdes heat burgers nls
-```
-
-Reviewer-response controls for the PDE suite:
+Use your Python environment with the project dependencies installed:
 
 ```powershell
-& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_pde_transfer.py --profile quick --pdes heat burgers nls --matched-optimizer-control --fourier-feature-ablation --save-curves --output-suffix reviewer_controls
-& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_pde_transfer.py --profile quick --pdes heat burgers nls --fourier-sigma-sweep --fourier-sigmas 0.5 1 2 5 10 --matched-optimizer-control --fourier-feature-ablation --output-suffix reviewer_sigma
+<python> experiment_pde_transfer.py --profile smoke --pdes heat burgers nls
+<python> experiment_pde_transfer.py --profile quick --pdes heat burgers nls
 ```
 
-These add matched-learning-rate scratch baselines, Fourier projection-matrix
-reuse ablations, target-phase loss curves, and Fourier sigma sweeps for the
-heat/Burgers/NLS benchmarks.
-
-The Navier-Stokes script also has an optional shuffled-weight source control
-for a stronger null than the alternate-Re source:
+Additional control runs for the PDE suite:
 
 ```powershell
-& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_ns.py --experiment pilot --t-pre 5000 --t-ft 1000 --shuffled-control
-& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' experiment_ns.py --experiment full --shuffled-control
+<python> experiment_pde_transfer.py --profile quick --pdes heat burgers nls --matched-optimizer-control --fourier-feature-ablation --save-curves --output-suffix extended_controls
+<python> experiment_pde_transfer.py --profile quick --pdes heat burgers nls --fourier-sigma-sweep --fourier-sigmas 0.5 1 2 5 10 --matched-optimizer-control --fourier-feature-ablation --output-suffix sigma_controls
 ```
 
-To include it in a revision manifest without rerunning the legacy experiments:
+These options add matched-learning-rate scratch baselines, Fourier
+projection-matrix reuse ablations, saved target-phase loss curves, and
+Fourier sigma sweeps for the PDE benchmarks.
+
+## Navier-Stokes Controls
+
+The Navier-Stokes script supports an optional shuffled-weight source control
+as a stronger null than the alternate-Re source:
 
 ```powershell
-& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' run_revision_experiments.py --quick --with-pde-suite --pde-profile smoke --skip-1d --skip-2d --skip-sigma --skip-diagnostics --skip-scaling
+<python> experiment_ns.py --experiment pilot --t-pre 5000 --t-ft 1000 --shuffled-control
+<python> experiment_ns.py --experiment full --shuffled-control
 ```
 
-To include the reviewer-response PDE controls in a manifest:
+To include the PDE suite in a combined manifest without rerunning the legacy
+analytic experiments:
 
 ```powershell
-& 'C:\Users\58dya\anaconda3\envs\gpu\python.exe' run_revision_experiments.py --quick --with-pde-suite --with-pde-fourier-sigma-sweep --pde-profile smoke --pde-matched-optimizer-control --pde-fourier-feature-ablation --pde-save-curves --skip-1d --skip-2d --skip-sigma --skip-diagnostics --skip-scaling
+<python> run_revision_experiments.py --quick --with-pde-suite --pde-profile smoke --skip-1d --skip-2d --skip-sigma --skip-diagnostics --skip-scaling
 ```
 
-### Latest saved weights
+To include the extended PDE controls in a combined manifest:
+
+```powershell
+<python> run_revision_experiments.py --quick --with-pde-suite --with-pde-fourier-sigma-sweep --pde-profile smoke --pde-matched-optimizer-control --pde-fourier-feature-ablation --pde-save-curves --skip-1d --skip-2d --skip-sigma --skip-diagnostics --skip-scaling
+```
+
+## Saved Weights
 
 The only persisted model weights in the current project are the steady
 Navier-Stokes checkpoints in:
 
 - `experiments/ns/checkpoints/`
 
-This directory contains the latest saved `.pt` files copied from the source
-workspace, along with the matching cavity cache files in:
+The matching cavity cache files live in:
 
 - `experiments/ns/cfd_cache/`
 
-### Notes
+## Usage Notes
 
-- This cleanup does not rename the live original workspace in place. It
-  creates a new canonical bundle folder instead.
-- Relative paths were preserved on purpose, so run scripts from inside this
-  folder if you want them to behave exactly like the source workspace.
+- Run scripts from the repository root to preserve the expected relative
+  paths.
+- The tracked repository is meant to be the canonical code bundle, not the
+  full manuscript workspace.
+- If you keep local paper sources under `papers/`, they are intentionally
+  ignored by Git in this repo.
